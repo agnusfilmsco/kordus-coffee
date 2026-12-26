@@ -140,7 +140,7 @@ else{SB=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY,{aut
 
 function loginView(){root.innerHTML=`<div class="center">${MARK}<h1>Painel Kórdus</h1><p class="muted">Acesso da equipe.</p>
   <div class="login"><button class="dark" id="g">Entrar com Google</button><input class="f" id="em" type="email" placeholder="seu@email.com" aria-label="E-mail"><button id="mail">Receber link por e-mail</button><p class="muted" id="msg"></p></div></div>`;
-  $('#g').onclick=()=>SB.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.href.split('#')[0]}});
+  $('#g').onclick=()=>SB.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.href.split('#')[0].split('?')[0],queryParams:{prompt:'select_account'}}});
   $('#mail').onclick=async()=>{const e=$('#em').value.trim();if(!e)return;const {error}=await SB.auth.signInWithOtp({email:e,options:{emailRedirectTo:location.href.split('#')[0]}});$('#msg').textContent=error?'Não consegui enviar agora.':'Link enviado para '+e+'.'}}
 
 async function boot(){

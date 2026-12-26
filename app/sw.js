@@ -1,6 +1,6 @@
 // Kórdus · service worker: abre o app mesmo sem internet.
 // A cada atualização do app, troque o número da versão abaixo (v1 → v2…).
-const CACHE = 'kordus-v14';
+const CACHE = 'kordus-v15';
 const SHELL = ['./', './index.html', './config.js', './manifest.webmanifest', './icons/kordus-192.png', './icons/kordus-512.png', './brand/kordus-o-laranja.svg', './brand/kordus-palavra-papel.svg', './brand/kordus-palavra-preto.svg', './fonts/sans-400.woff2', './fonts/sans-500.woff2', './fonts/sans-600.woff2', './fonts/sans-700.woff2', './fonts/serif.woff2', './fonts/serif-italic.woff2'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && /^(kordus|agnus-coffee)-v/.test(k)).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
