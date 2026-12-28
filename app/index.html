@@ -720,6 +720,22 @@ nav.tabs button{font-size:10.5px;letter-spacing:-.01em}.est-total small{font-fam
 .divi-bar{display:flex;gap:3px;height:12px;margin:12px 0 14px}.divi-bar[hidden]{display:none}.divi-bar i{display:block;min-width:0;background:#633523;border-radius:4px;transition:flex .35s}.divi-bar i.fz{background:#C9C9C7}
 #divSave[hidden]{display:none}#segOnde{grid-template-columns:1fr 1fr}#segOnde button{white-space:nowrap}.divi .f2{align-items:end}.divi label{display:flex;align-items:center;gap:5px;min-height:20px}.divi input{width:100%;min-height:48px;font-size:20px}.divi #divTot{margin-top:10px}.divi .gchips button{min-height:38px}
 .salvo{display:flex;flex-direction:column;gap:2px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 14px;font-size:13px;color:var(--ink);overflow-wrap:anywhere}.salvo span{color:#5E5E5E;font-size:12.5px}.salvo b{font-weight:600}.salvo b.al{color:#B52A08}button.salvo{margin-top:10px;min-height:44px}
+.dose-b{padding:18px 16px 0}.dose-b .stepper{justify-content:center;gap:28px;text-align:center}.dose-b .stepper button{width:46px;height:46px}.dose-b .stepper .v{font-size:46px;line-height:1;min-width:104px}.dose-b #waterV{margin-top:6px}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);margin:18px -16px 0;border-top:1px solid var(--line)}.trio div{padding:13px 6px;text-align:center;min-width:0}.trio div+div{border-left:1px solid var(--line)}.trio b{display:block;font-size:16px;font-weight:600;margin-top:2px;font-variant-numeric:tabular-nums;transition:color .3s}.trio b.flash{color:var(--agnus)}
+.dob{border-bottom:1px solid var(--line)}.dose-b+.dob{margin-top:10px}.dob summary{display:flex;align-items:center;gap:12px;min-height:54px;cursor:pointer;list-style:none;font-weight:600}.dob summary::-webkit-details-marker{display:none}.dob summary::after{content:"";flex:0 0 8px;height:8px;border-right:1.5px solid #6B6B6B;border-bottom:1.5px solid #6B6B6B;transform:rotate(45deg) translate(-2px,-2px);transition:transform .25s}.dob[open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}
+.dob .dv{margin-left:auto;font-weight:400;font-size:13.5px;color:#5E5E5E;text-align:right}.dob .dv.al{color:#B52A08;font-weight:600}.dob-c{padding:2px 0 18px}.dob .slider{margin-top:18px}.dob .slider .ends{align-items:baseline}.dob .slider .now{font-size:20px;color:var(--ink)}.dob .changes:empty{display:none}.dob .changes{margin-top:14px}
+#timer{transition:transform .45s cubic-bezier(.2,.75,.2,1),background .35s,color .35s}
+#timer .tt{font-size:15px;color:#A8A8A8}#timer .tt b{color:var(--bone);font-weight:600}#timer .prog{margin:10px 20px 0}
+.tmain{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px 28px}.tmain [hidden],.tnext[hidden]{display:none}
+.tk{font-size:17px;font-weight:600;color:#C8C8C8}.tbig{font-size:min(46vw,23vh,190px);line-height:.95;font-weight:500;letter-spacing:-.055em;margin:6px 0 14px}.tbig.seg-u::after{content:'s';font-size:.26em;letter-spacing:0;font-weight:500;margin-left:.12em}.tmain h2{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.08;letter-spacing:-.01em}.tn{font-size:15px;color:#B5B5B5;margin-top:10px;max-width:30ch}
+.tnext{text-align:center;color:#A8A8A8;font-size:14px;padding:0 24px 18px}
+#timer .tctrl{grid-template-columns:52px 1fr 52px;gap:14px;padding:0 20px calc(20px + env(safe-area-inset-bottom))}#timer .tctrl .iconbtn{width:52px;height:52px}#timer .play{min-height:58px}#timer .play.pause{background:#242424;color:var(--bone)}
+#timer.agua{background:var(--agnus);color:var(--ink)}#timer.agua .tk,#timer.agua .tn,#timer.agua .tnext,#timer.agua .tt,#timer.agua .tt b{color:var(--ink)}#timer.agua .iconbtn{border-color:rgba(10,10,10,.45)}#timer.agua .prog i{background:rgba(10,10,10,.25)}#timer.agua .prog i b{background:var(--ink)}#timer.agua .play.pause{background:var(--ink);color:var(--bone)}
+@media (max-height:600px){.tmain h2{font-size:27px}.tbig{margin:2px 0 8px}}
+/* sem faixa clara: o fundo da página acompanha a tela aberta, e o app instalado ocupa a altura toda */
+@media (max-width:480px){html,body{background:var(--bone)}html:has(.layer.dark.open),html:has(.layer.dark.open) body,html:has(.ob.open),html:has(.ob.open) body,html:has(.landing:not(.gone)),html:has(.landing:not(.gone)) body{background:#0A0A0A}html:has(#timer.agua.open),html:has(#timer.agua.open) body{background:var(--agnus)}#app{box-shadow:none}}
+@media (display-mode:standalone){html,body,#app{height:100vh}}
+#app{overflow:clip}.lbody,.sheet,main#view{scrollbar-width:none}.lbody::-webkit-scrollbar,.sheet::-webkit-scrollbar,main#view::-webkit-scrollbar{display:none}
 .mail,.sheet h3.mail{overflow-wrap:anywhere}.sheet h3.mail{font-size:27px}.cta.mail{text-transform:none;height:auto;min-height:52px;padding:12px 16px;line-height:1.25}
 .ob-hero .seal{width:auto;height:118px}.ob-hero h1{margin:10px 0 12px}.ob-w{display:block;width:min(70vw,290px);height:auto}.ob-hero .it{font-style:normal;font-size:23px;color:inherit}
 </style>
@@ -818,7 +834,7 @@ let CASA=null,lastCasaSnap='',casaT=0,casaCh=null,SB=null,USER=null,RADAR=[],MAR
 const KEY='agnus-coffee-v1';
 const DEF={onboarded:false,methods:['v60'],scale:'tem',palate:0,grinder:'comandante',grinders:[],grinderId:null,coffeeId:'dropit-allday',diary:[],waitlist:false,events:[],encontro:{r:null,em:0},favorites:['kasuya','hoffmann-press'],caffeine:[],name:'',stock:{},casaId:null,sound:'som',myRecipes:[],subscribed:false,myCoffees:[],profile:{weight:'',height:'',preg:false},locais:[{id:'casa',nome:'Casa'}],locAtivo:'casa',cafeNotas:{},compartilhar:false,preClube:false};
 let S;
-const APP_VERSION='1.11.0',STATE_V=5;
+const APP_VERSION='1.12.0',STATE_V=5;
 /* Migrações: quando um campo mudar de formato numa atualização, adicione um passo aqui.
    Nunca apague campos antigos sem converter: assim ninguém perde dados ao atualizar. */
 const GRINDER_PRESETS=[
@@ -1335,38 +1351,34 @@ function renderBrew(){
     <span class="label">${METHODS[r.m]}</span>
     <button class="iconbtn" data-act="fav" aria-label="${fav?'Remover dos favoritos':'Salvar nos favoritos'}" style="${fav?'background:var(--ink);color:var(--bone);border-color:var(--ink)':''}"><svg class="ico" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" ${fav?'fill="currentColor"':''}/></svg></button></div>
   <div class="lbody">
-    <p class="label">${r.author} · ${r.tag}</p>
-    <h1 class="page-title" style="margin-top:6px">${r.name}</h1>
-    <p class="lede" style="margin-bottom:6px">${r.desc}</p>
+    <h1 class="page-title" style="margin-top:4px">${r.name}</h1>
+    <p class="notes" style="margin:0 0 4px">${r.author}</p>
 
-    <div class="block"><button class="coffee-pick" data-act="pickCoffee">${bagFor(c)}<span style="flex:1"><span class="label">Café no moedor</span><span class="cname" style="display:block;font-size:20px">${c.brand} ${c.name}</span><span class="notes">${c.notes.join(' · ')}</span>${(()=>{const si=stockInfo(c.id);return si?`<span class="notes" style="display:block;color:${si.low?'var(--agnus)':'var(--ink)'}">Estoque: ${si.left} g · este preparo desconta <b id="dedG">${B.dose}</b> g</span>`:''})()}</span><span class="link">Trocar</span></button>
-      ${(st=>st&&frG(st)&&pacG(st)?`<p class="label" style="margin:14px 0 8px">De onde sai este café</p><div class="seg" id="segOnde">${[['pac','Do pacote · '+pacG(st)+' g'],['frz','Congelado · '+frG(st)+' g']].map(([k,n])=>`<button class="${(B.frz?'frz':'pac')===k?'on':''}" data-act="deOnde" data-id="${k}">${n}</button>`).join('')}</div>`:'')((S.stock||{})[c.id])}</div>
+    <div class="block"><button class="coffee-pick" data-act="pickCoffee">${bagFor(c)}<span style="flex:1;min-width:0"><span class="cname" style="display:block;font-size:20px">${c.name}</span><span class="notes">${c.brand}${(si=>si?` · <span style="color:${si.low?'#B52A08':'inherit'}">restam ${si.left} g</span>`:'')(stockInfo(c.id))}</span></span><span class="link">Trocar</span></button>
+      ${(st=>st&&frG(st)&&pacG(st)?`<div class="seg" id="segOnde" style="margin-top:14px" role="group" aria-label="De onde sai este café">${[['pac','Do pacote'],['frz','Congelado']].map(([k,n])=>`<button class="${(B.frz?'frz':'pac')===k?'on':''}" data-act="deOnde" data-id="${k}">${n}</button>`).join('')}</div>`:'')((S.stock||{})[c.id])}</div>
 
-    <div class="block"><div class="sec-h" style="margin-bottom:10px"><p class="label">Torra do grão</p><span class="notes" style="margin:0">${c.roast===B.roast?'Do café escolhido':'Ajustada por você'}</span></div>
-      <div class="seg" id="segRoast">${['clara','media','escura'].map(x=>`<button class="${B.roast===x?'on':''}" data-act="roast" data-id="${x}">${ROAST[x]}</button>`).join('')}</div></div>
+    <div class="block dose-b"><div class="stepper"><button data-act="dose" data-id="-1" aria-label="Menos café">−</button><div><div class="v" id="doseV"></div><p class="notes" id="waterV"></p></div><button data-act="dose" data-id="1" aria-label="Mais café">+</button></div>
+      <div class="trio" id="pgrid"></div></div>
 
-    <div class="block"><div class="sec-h" style="margin-bottom:6px"><p class="label">Quanto café</p><div class="toggle"><button class="${!scaleless?'on':''}" data-act="scale" data-id="tem">Balança</button><button class="${scaleless?'on':''}" data-act="scale" data-id="nao">Sem balança</button></div></div>
-      <div class="dw"><div class="stepper"><button data-act="dose" data-id="-1" aria-label="Menos café">−</button><div class="v" id="doseV"></div><button data-act="dose" data-id="1" aria-label="Mais café">+</button></div><span class="sep"></span><div><p class="label">${r.engine==='espresso'?'Na xícara':'Água'}</p><p class="big" id="waterV" style="margin-top:6px"></p></div></div></div>
+    <details class="dob" data-dob="sabor"${B.ab==='sabor'?' open':''}><summary><span>Ajustar o sabor</span><span class="dv" id="dvSabor"></span></summary><div class="dob-c">
+      <p class="label" style="margin-bottom:8px">Torra do grão</p>
+      <div class="seg" id="segRoast">${['clara','media','escura'].map(x=>`<button class="${B.roast===x?'on':''}" data-act="roast" data-id="${x}">${ROAST[x]}</button>`).join('')}</div>
+      <div class="slider"><p class="label">Acidez ou doçura</p><input type="range" id="sweet" min="-2" max="2" step="1" value="${B.sweet}" aria-label="Acidez ou doçura"><div class="ends"><span>Vibrante</span><span class="now" id="sweetL"></span><span>Licoroso</span></div></div>
+      <div class="slider"><p class="label">Corpo</p><input type="range" id="body" min="-2" max="2" step="1" value="${B.body}" aria-label="Corpo"><div class="ends"><span>Leve</span><span class="now" id="bodyL"></span><span>Intenso</span></div></div>
+      <div class="changes" id="changes"></div></div></details>
 
-    <div class="block"><p class="label">Como você quer a xícara</p>
-      <div class="slider"><div class="sec-h" style="margin:0"><span class="notes" style="margin:0">Acidez ↔ Doçura</span><span class="now" id="sweetL"></span></div>
-        <input type="range" id="sweet" min="-2" max="2" step="1" value="${B.sweet}" aria-label="Acidez ou doçura"><div class="ticks"><i></i><i></i><i></i><i></i><i></i></div><div class="ends"><span>Vibrante</span><span>Licoroso</span></div></div>
-      <div class="slider"><div class="sec-h" style="margin:0"><span class="notes" style="margin:0">Leve ↔ Encorpado</span><span class="now" id="bodyL"></span></div>
-        <input type="range" id="body" min="-2" max="2" step="1" value="${B.body}" aria-label="Corpo"><div class="ticks"><i></i><i></i><i></i><i></i><i></i></div><div class="ends"><span>Leve</span><span>Intenso</span></div></div>
-      <p class="label" style="margin-top:18px">O que mudou na receita</p>
-      <div class="changes" id="changes"></div>
-    </div>
+    <details class="dob" data-dob="moagem"${B.ab==='moagem'?' open':''}><summary><span>Moagem</span><span class="dv" id="dvMoagem"></span></summary><div class="dob-c">
+      ${(S.grinders||[]).length?`${S.grinders.length>1?`<div class="gchips" id="gSel" style="margin-top:0">${S.grinders.map(g=>`<button class="${curGrinder()&&curGrinder().id===g.id?'on':''}" data-act="grinderSel" data-id="${g.id}">${g.name}</button>`).join('')}</div>`:''}
+      <div class="stepper" style="margin-top:6px"><button data-act="gstep" data-id="-1" aria-label="Mais fino">−</button><div style="text-align:center"><input id="grindUsed" class="gin" type="number" inputmode="decimal" step="0.5" aria-label="Moagem que vou usar"><p class="label" id="gUnit" style="margin-top:2px"></p></div><button data-act="gstep" data-id="1" aria-label="Mais grosso">+</button></div>
+      <p class="notes" id="grindSug" style="margin-top:10px;text-align:center"></p>
+      <p class="notes" id="grindLast" style="margin-top:4px;text-align:center"></p><button class="link" style="display:block;margin:12px auto 0" data-act="equip">Meus moedores</button>`
+      :`<p class="notes" id="grindTxt"></p><button class="pill-btn solid" style="margin-top:12px" data-act="equip">+ Cadastrar moedor</button>`}</div></details>
 
-    <div class="pgrid" id="pgrid"></div>
-    <div class="block" id="cafNote"></div>
-    <div class="block"><div class="sec-h" style="margin:0 0 8px"><p class="label">Moagem</p><a data-act="equip">Meus moedores</a></div>
-      ${(S.grinders||[]).length?`<div class="gchips" id="gSel" style="margin-top:0">${S.grinders.map(g=>`<button class="${curGrinder()&&curGrinder().id===g.id?'on':''}" data-act="grinderSel" data-id="${g.id}">${g.name}</button>`).join('')}</div>
-      <p class="notes" id="grindSug" style="margin-top:10px"></p>
-      <div class="stepper" style="margin-top:10px"><button data-act="gstep" data-id="-1" aria-label="Mais fino">−</button><div style="text-align:center"><input id="grindUsed" class="gin" type="number" inputmode="decimal" step="0.5" aria-label="Moagem que vou usar"><p class="label" id="gUnit" style="margin-top:2px"></p></div><button data-act="gstep" data-id="1" aria-label="Mais grosso">+</button></div>
-      <p class="notes" id="grindLast" style="margin-top:8px;text-align:center"></p>`
-      :`<p class="notes">Cadastre o seu moedor e a escala dele. O app sugere o número para cada receita e lembra o que você usou.</p><button class="pill-btn solid" style="margin-top:10px" data-act="equip">+ Cadastrar moedor</button>`}
-    </div>
-    <div class="block"><p class="label">Passo a passo</p><ol class="steps" id="stepsL"></ol></div>
+    <details class="dob" data-dob="passos"${B.ab==='passos'?' open':''}><summary><span>Passo a passo</span><span class="dv" id="dvPassos"></span></summary><div class="dob-c"><p class="notes">${r.desc}</p><ol class="steps" id="stepsL"></ol></div></details>
+
+    <details class="dob" data-dob="cafeina"${B.ab==='cafeina'?' open':''}><summary><span>Cafeína</span><span class="dv" id="dvCaf"></span></summary><div class="dob-c" id="cafNote"></div></details>
+
+    <button class="link" style="display:block;margin:18px auto 0" data-act="scale" data-id="${scaleless?'tem':'nao'}">${scaleless?'Medir com balança':'Não tenho balança'}</button>
   </div>
   <div class="lfoot"><button class="cta dark" data-act="startTimer">Começar preparo <span aria-hidden="true">→</span></button></div>`;
   updateBrew(true);
@@ -1376,76 +1388,61 @@ function updateBrew(first){
   const p=compute(B.r,B),scaleless=S.scale==='nao',r=B.r;
   B.p=p;
   $('#doseV').innerHTML=scaleless&&r.engine!=='espresso'?`${(Math.round(p.dose/6*2)/2).toString().replace('.',',')}<small> colh.</small>`:`${p.dose}<small> g</small>`;
-  $('#waterV').innerHTML=`${p.water}<small> ${r.engine==='espresso'||!scaleless?'g':'ml'}</small>`;
+  $('#waterV').textContent=`${p.water} ${r.engine==='espresso'||!scaleless?'g':'ml'} ${r.engine==='espresso'?'na xícara':'de água'}`;
   $('#sweetL').textContent=SWEET[B.sweet+2];
   $('#bodyL').textContent=BODY[B.body+2];
-  $('#changes').innerHTML=p.changes.length?p.changes.map(([a,b])=>`<div class="chg"><b>${a}</b><span>${b}</span></div>`).join(''):`<div class="chg neutral"><b>Receita original</b><span>Mexa nos controles acima para adaptar</span></div>`;
-  const cells=[
-    ['Temperatura',p.temp!=null?p.temp+'°C':'Fria',p.temp!=null?(p.temp>=95?'Quase fervendo':'Desligue antes de ferver'):'Água filtrada gelada'],
-    ['Moagem',grindText(p.grind).split(',')[0],grindClicks(p.grind)],
-    ['Proporção','1:'+fmtRatio(p.ratio),r.engine==='espresso'?'Café : bebida':'Café : água'],
-    ['Tempo',r.engine==='cold'?'12–16 h':mmss(p.end),r.engine==='cold'?'Na geladeira':'Do primeiro despejo ao fim']];
-  $('#pgrid').innerHTML=cells.map(([k,v,n],i)=>`<div><p class="label">${k}</p><b class="${!first&&lastP&&lastP[i]!==v?'flash':''}">${v}</b><p>${n}</p></div>`).join('');
+  $('#changes').innerHTML=p.changes.map(([a,b])=>`<div class="chg"><b>${a}</b><span>${b}</span></div>`).join('');
+  const cells=[['Água',p.temp!=null?p.temp+'°C':'Fria'],['Moagem',grindText(p.grind).split(',')[0]],['Tempo',r.engine==='cold'?'12 a 16 h':mmss(p.end)]];
+  $('#dvSabor').textContent=ROAST[B.roast]+' · '+SWEET[B.sweet+2];$('#dvPassos').textContent=p.steps.length+' etapas';if($('#grindTxt'))$('#grindTxt').textContent=`${grindText(p.grind)}. Cadastre seu moedor e o app sugere o número certo.`;
+  $('#pgrid').innerHTML=cells.map(([k,v],i)=>`<div><p class="label">${k}</p><b class="${!first&&lastP&&lastP[i]!==v?'flash':''}">${v}</b></div>`).join('');
   lastP=cells.map(c=>c[1]);
   setTimeout(()=>document.querySelectorAll('#pgrid b.flash').forEach(e=>e.classList.remove('flash')),600);
   {const c=coffeeById(S.coffeeId),mg=cafFor(r,p.dose,c),lim=cafLimit(),now=caffeineToday(),dl=cafDoseLimit();
-   $('#cafNote').innerHTML=`<div class="sec-h" style="margin:0"><p class="label">Cafeína desta xícara</p><span class="label" style="color:${now+mg>lim||mg>dl?'var(--agnus)':'var(--muted)'}">${now+mg>lim?'Passa do seu limite':mg>dl?'Acima da dose única':'Dentro do seu dia'}</span></div><p class="big" style="margin-top:8px">≈ ${mg}<small> mg · ${Math.round(mg/lim*100)}% do seu dia</small></p><div class="meter"><i style="width:${Math.min(100,now/lim*100)}%"></i></div><p class="notes">Hoje: ${now} mg → depois desta: ${now+mg} de ${lim} mg</p>`}
-  if($('#dedG'))$('#dedG').textContent=p.dose;
+   const al=now+mg>lim?'Passa do seu limite':mg>dl?'Acima da dose única':'';$('#dvCaf').textContent=al||mg+' mg';$('#dvCaf').classList.toggle('al',!!al);
+   $('#cafNote').innerHTML=`<div class="meter" style="margin-top:0"><i class="${al?'warn':''}" style="width:${Math.min(100,(now+mg)/lim*100)}%"></i></div><p class="notes">Esta xícara tem cerca de ${mg} mg. Com ela, seu dia fica em ${now+mg} de ${lim} mg.</p>`}
   {const g=curGrinder();if(g&&$('#grindSug')){const [a,b2]=gRange(p.grind,g);$('#grindSug').innerHTML=`Sugestão para esta receita: <b>${fmtG(a)}–${fmtG(b2)}</b> ${g.unit} · ${grindText(p.grind).toLowerCase()}`;
     const last=[...S.diary].reverse().find(x=>x.r===B.r.id&&x.grinder===g.name&&x.grindUsed!=null);
     if(B.grindUsed==null||!B.grindTouched)B.grindUsed=last?last.grindUsed:gVal(p.grind,g);
-    $('#grindUsed').value=B.grindUsed;$('#gUnit').textContent=g.unit+' · '+g.name;
+    $('#grindUsed').value=B.grindUsed;$('#gUnit').textContent=g.unit+' · '+g.name;$('#dvMoagem').textContent=fmtG(B.grindUsed)+' · '+g.name;
     $('#grindLast').textContent=last?`Última vez nesta receita: ${fmtG(last.grindUsed)} · nota ${last.rate}${last.tags&&last.tags.length?' · '+last.tags.join(', ').toLowerCase():''}`:'Primeira vez com este moedor nesta receita.'}}
   $('#stepsL').innerHTML=p.steps.map(s=>`<li><time>${mmss(s.at)}${s.dur?`<br><span class="tto">até ${mmss(s.at+s.dur)}</span>`:''}</time><div><b>${s.title}</b>${s.dur?`<span class="pour-tag">${pourTxt(s)}</span>`:''}<small>${s.note}</small></div></li>`).join('');
 }
 
-/* ---------- timer ---------- */
+document.addEventListener('toggle',e=>{const d=e.target;if(!d.dataset||!d.dataset.dob||!B)return;if(d.open){B.ab=d.dataset.dob;document.querySelectorAll('#brew .dob[open]').forEach(x=>{if(x!==d)x.open=false})}else if(B.ab===d.dataset.dob)B.ab=null},true);
+/* ---------- timer: uma ação, um número, o que vem depois ---------- */
 let T=null,raf=0;
 function openTimer(){
   const p=B.p;T={p,r:B.r,el:0,run:false,t0:0,base:0,done:false};
-  const take=S.diary.length+1;
   $('#timer').innerHTML=`
-  <div class="lhead"><button class="iconbtn" data-act="closeTimer" aria-label="Fechar"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><span class="label" style="color:#9B9B9B">${METHODS[T.r.m]} · ${T.r.name}</span><button class="iconbtn snd" data-act="sound" aria-label="Som do timer" id="sndBtn">${soundIcon()}</button></div>
-  <div class="lbody" style="padding-bottom:130px">
-    <div class="tc" id="tc">00:00</div><div class="cnt" id="cnt" aria-live="polite"></div>
-    <div class="tc-sub"><span class="label rec" id="rec"><i></i>Take ${String(take).padStart(2,'0')}</span><span class="label">Meta ${mmss(p.end)}</span></div>
-    <div class="vessel-wrap"><div class="vessel"><div class="fill" id="fill"></div><div class="mark" id="mark"><span id="markL"></span></div></div></div>
-    <p class="est" id="est"></p>
-    <div class="pour" id="pour" hidden><div class="pour-h"><span class="pour-k" id="pourK"></span><span class="pour-t num" id="pourT"></span></div><div class="pour-bar"><i id="pourB"></i></div><p class="pour-s" id="pourS"></p></div>
-    <div class="now-step"><h2 id="stT"></h2><p id="stN"></p></div>
-    <div class="next"><div><p class="label">Depois</p><p id="nxT" style="font-weight:600"></p></div><span class="num" id="nxA" style="color:#9B9B9B"></span></div>
-    <div class="prog" id="prog">${p.steps.map(()=>'<i><b></b></i>').join('')}</div>
-  </div>
-  <div class="lfoot"><div class="tctrl"><button class="sbtn" data-act="tprev">Voltar</button><button class="play" id="play" data-act="tplay">Iniciar</button><button class="sbtn" data-act="tnext">Próximo</button></div></div>`;
+  <div class="lhead"><button class="iconbtn" data-act="closeTimer" aria-label="Fechar"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><span class="tt num" aria-label="Tempo total"><b id="tc">00:00</b> / ${mmss(p.end)}</span><button class="iconbtn snd" data-act="sound" aria-label="Som do timer" id="sndBtn">${soundIcon()}</button></div>
+  <div class="prog" id="prog" aria-hidden="true">${p.steps.map(()=>'<i><b></b></i>').join('')}</div>
+  <div class="tmain"><p class="tk" id="tK"></p><p class="tbig num" id="tBig"></p><h2 id="stT"></h2><p class="tn" id="stN"></p></div>
+  <p class="tnext" id="nxT"></p>
+  <div class="tctrl"><button class="iconbtn" data-act="tprev" aria-label="Etapa anterior"><svg class="ico" viewBox="0 0 24 24"><path d="M18 6v12l-9-6zM6 6v12"/></svg></button><button class="play" id="play" data-act="tplay">Iniciar</button><button class="iconbtn" data-act="tnext" aria-label="Próxima etapa"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6v12l9-6zM18 6v12"/></svg></button></div>`;
   $('#timer').classList.add('open');
   tick();
 }
 function curIdx(el){const s=T.p.steps;let i=0;for(let k=0;k<s.length;k++)if(s[k].at<=el)i=k;return i}
-function estAt(el){const s=T.p.steps;let prev=0,est=0;for(let k=0;k<s.length;k++){const st=s[k];if(st.at>el)break;if(st.target!=null){const nx=s[k+1]?s[k+1].at:T.p.end;const pd=st.dur||Math.max(4,Math.min(20,nx-st.at-5));est=prev+(st.target-prev)*Math.min(1,(el-st.at)/pd);prev=st.target}}return Math.round(est)}
+const PAPEL=['v60','chemex','kalita','melitta','aeropress'];
+const minu=t=>t.charAt(0).toLowerCase()+t.slice(1);
 function tick(){
   if(!T)return;
   if(T.run)T.el=T.base+(performance.now()-T.t0)/1000;
   const p=T.p,el=Math.min(T.el,p.end),i=curIdx(el),s=p.steps[i],nx=p.steps[i+1];
   if(T.run){const target=nx?nx.at:p.end,secs=Math.ceil(target-el);
-    if(secs>=1&&secs<=10&&secs!==T.lastBeep){T.lastBeep=secs;cue(secs<=3?'hi':'lo');const ct=$('#cnt');if(ct){ct.textContent=secs;ct.classList.add('on')}}
-    if(secs>10){const ct=$('#cnt');if(ct)ct.classList.remove('on')}
-    if(T.lastIdx!==i){if(T.lastIdx!=null||el<0.5){cue('go');speak(s.title+(s.dur&&!s.extract?', em '+s.dur+' segundos':''))}T.lastIdx=i;T.lastBeep=null;T.pourEnd=null;const ct=$('#cnt');if(ct)ct.classList.remove('on')}
+    if(secs>=1&&secs<=10&&secs!==T.lastBeep){T.lastBeep=secs;cue(secs<=3?'hi':'lo')}
+    if(T.lastIdx!==i){if(T.lastIdx!=null||el<0.5){cue('go');speak(s.title+(s.dur&&!s.extract?', em '+s.dur+' segundos':''))}T.lastIdx=i;T.lastBeep=null;T.pourEnd=null}
     if(s.dur&&!s.extract){const pe=s.at+s.dur,left=Math.ceil(pe-el),gap=(nx?nx.at:p.end)-pe;if(left>=1&&left<=3&&T.pourBeep!==left+'-'+i){T.pourBeep=left+'-'+i;cue('lo')}if(el>=pe&&T.pourEnd!==i&&gap>=3){T.pourEnd=i;cue('hi');speak('Pare. Aguarde.')}}}
   $('#tc').textContent=mmss(el);
-  {const pb=$('#pour');if(pb){const started=T.run||T.el>0;if(!started||!s){pb.hidden=true}else{pb.hidden=false;const nxAt=nx?nx.at:p.end;
-    if(s.dur&&el<s.at+s.dur){const left=s.at+s.dur-el;pb.className='pour on';$('#pourK').textContent=s.extract?'Extraindo':'Despeje agora';$('#pourT').textContent=Math.ceil(left)+' s';$('#pourB').style.width=Math.min(100,(el-s.at)/s.dur*100)+'%';$('#pourS').textContent=s.extract?`Corte perto de ${mmss(s.at+s.dur)}`:`Até ${s.target} g em ${s.dur} s · ≈ ${s.rate} g/s. Termine em ${mmss(s.at+s.dur)}`}
-    else{const from=s.dur?s.at+s.dur:s.at,left=nxAt-el;pb.className='pour wait';$('#pourK').textContent=nx&&nx.target!=null?'Aguarde · não despeje':(nx?'Aguarde':'Drenando');$('#pourT').textContent=mmss(Math.max(0,left));$('#pourB').style.width=Math.min(100,(el-from)/Math.max(1,nxAt-from)*100)+'%';$('#pourS').textContent=nx?(nx.dur&&!nx.extract?`Próximo despejo em ${mmss(nx.at)}: ${nx.dur} s`:`Depois: ${nx.title.toLowerCase()}`):`Termina em ${mmss(p.end)}`}}}}
-  const total=p.water||1,est=estAt(el);
-  $('#fill').style.height=Math.min(100,est/total*100)+'%';
-  const tgt=[...p.steps].slice(0,i+1).reverse().find(x=>x.target!=null);
-  if(tgt){$('#mark').style.display='';$('#mark').style.bottom=(tgt.target/total*100)+'%';$('#markL').textContent=tgt.target+' g'}else $('#mark').style.display='none';
-  $('#est').textContent=T.r.engine==='moka'?'Fogo baixo, tampa aberta':`≈ ${est} g de ${total} g`;
-  $('#stT').textContent=T.el===0&&!T.run?'Escalde o filtro e zere a balança':s.title;
-  $('#stN').textContent=T.el===0&&!T.run?`Pó pronto: ${p.dose} g, ${grindText(p.grind).toLowerCase()}`:s.note;
-  $('#nxT').textContent=T.el===0&&!T.run?p.steps[0].title:(nx?nx.title:'Avaliar a xícara');
-  $('#nxA').textContent=T.el===0&&!T.run?'00:00':(nx?'em '+mmss(nx.at-el):'');
+  {const zero=T.el===0&&!T.run,acao=s.dur&&el<s.at+s.dur,agua=acao&&!s.extract,espera=!zero&&s.dur&&!acao&&nx,fim=acao?s.at+s.dur:nx?nx.at:p.end,left=Math.max(0,fim-el),q=Math.ceil(left);
+    $('#timer').classList.toggle('agua',!zero&&!!agua);
+    const set=(id,t)=>{const e=$(id);if(e.textContent!==t)e.textContent=t;e.hidden=!t};
+    set('#tK',zero?'Antes de começar':!T.run&&!T.done?'Pausado':agua?'Despeje agora':acao?'Extraindo':espera?'Aguarde':'Agora');
+    set('#tBig',zero?'':q<60?String(q):mmss(q));$('#tBig').classList.toggle('seg-u',q<60);
+    set('#stT',zero?(PAPEL.includes(T.r.m)?(T.r.engine==='aeroinv'?'Escalde o filtro':'Escalde o filtro e zere a balança'):'Separe tudo e zere a balança'):espera?'Depois, '+minu(nx.title):s.title);
+    set('#stN',zero?`${p.dose} g de café, moagem ${grindText(p.grind).split(',')[0].toLowerCase()}`:espera?'':s.note||'');
+    set('#nxT',zero?'Primeiro: '+minu(p.steps[0].title):espera?'':nx?'Depois: '+minu(nx.title):'Depois: provar')}
   document.querySelectorAll('#prog b').forEach((b,k)=>{const st=p.steps[k],en=p.steps[k+1]?p.steps[k+1].at:p.end;b.style.width=Math.max(0,Math.min(1,(el-st.at)/(en-st.at)))*100+'%'});
-  $('#rec').classList.toggle('live',T.run);
   if(T.el>=p.end&&!T.done){cue('end');speak('Pronto. Hora de provar.');T.done=true;T.run=false;$('#play').textContent='Avaliar';$('#play').classList.remove('pause');openRate();return}
   if(T.run)raf=requestAnimationFrame(tick);
 }
@@ -2002,7 +1999,7 @@ document.addEventListener('click',e=>{
     case'buyClick':track('clique_compra',{parceiro:id,cafe:el.dataset.c,cupom:(PARC[id]||{}).cupom||null});return;
     case'copyCupom':{const cp=(PARC[id]||{}).cupom;try{navigator.clipboard.writeText(cp).then(()=>toast('Cupom '+cp+' copiado'),()=>toast('Cupom: '+cp))}catch(e){toast('Cupom: '+cp)}track('cupom_copiado',{parceiro:id,cupom:cp});break}
     case'grinderSel':S.grinderId=id;save();B.grindTouched=false;B.grindUsed=null;segOn('#gSel',id);updateBrew();break;
-    case'gstep':{const g=curGrinder();B.grindUsed=Math.min(+g.max,Math.max(+g.min,(+B.grindUsed||0)+Number(id)*(g.step<1.5?0.5:1)));B.grindTouched=true;$('#grindUsed').value=B.grindUsed;break}
+    case'gstep':{const g=curGrinder();B.grindUsed=Math.min(+g.max,Math.max(+g.min,(+B.grindUsed||0)+Number(id)*(g.step<1.5?0.5:1)));B.grindTouched=true;$('#grindUsed').value=B.grindUsed;$('#dvMoagem').textContent=fmtG(B.grindUsed)+' · '+g.name;break}
     case'equip':equipSheet();break;
     case'eqPreset':{const pre=GRINDER_PRESETS.find(g=>g.key===id);const g=Object.assign({id:'g-'+id+'-'+Date.now().toString(36)},pre);S.grinders.push(g);S.grinderId=g.id;save();equipSheet();if($('#brew').classList.contains('open'))renderBrew();toast(pre.name+' adicionado');break}
     case'eqCustom':{const nm=($('#eqName').value||'').trim(),mn=+$('#eqMin').value,mx=+$('#eqMax').value,an=+$('#eqV60').value;if(!nm||!(mx>mn)||!(an>=mn&&an<=mx)){toast('Preencha nome, escala e o número da V60');break}
