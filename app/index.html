@@ -717,6 +717,8 @@ nav.tabs button{letter-spacing:.04em;font-size:9.5px}
 .frz{left:auto;right:8px}
 nav.tabs button{font-size:10.5px;letter-spacing:-.01em}.est-total small{font-family:var(--sans);font-size:20px}
 .club-lock .it,.club-hero .it{color:#F6F4F0;font-size:19px}
+.divi-bar{display:flex;gap:3px;height:12px;margin:12px 0 14px}.divi-bar[hidden]{display:none}.divi-bar i{display:block;min-width:0;background:#633523;border-radius:4px;transition:flex .35s}.divi-bar i.fz{background:#C9C9C7}
+#divSave[hidden]{display:none}#segOnde{grid-template-columns:1fr 1fr}#segOnde button{white-space:nowrap}.divi .f2{align-items:end}.divi label{display:flex;align-items:center;gap:5px;min-height:20px}.divi input{width:100%;min-height:48px;font-size:20px}.divi #divTot{margin-top:10px}.divi .gchips button{min-height:38px}
 .salvo{display:flex;flex-direction:column;gap:2px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 14px;font-size:13px;color:var(--ink);overflow-wrap:anywhere}.salvo span{color:#5E5E5E;font-size:12.5px}.salvo b{font-weight:600}.salvo b.al{color:#B52A08}button.salvo{margin-top:10px;min-height:44px}
 .mail,.sheet h3.mail{overflow-wrap:anywhere}.sheet h3.mail{font-size:27px}.cta.mail{text-transform:none;height:auto;min-height:52px;padding:12px 16px;line-height:1.25}
 .ob-hero .seal{width:auto;height:118px}.ob-hero h1{margin:10px 0 12px}.ob-w{display:block;width:min(70vw,290px);height:auto}.ob-hero .it{font-style:normal;font-size:23px;color:inherit}
@@ -816,14 +818,14 @@ let CASA=null,lastCasaSnap='',casaT=0,casaCh=null,SB=null,USER=null,RADAR=[],MAR
 const KEY='agnus-coffee-v1';
 const DEF={onboarded:false,methods:['v60'],scale:'tem',palate:0,grinder:'comandante',grinders:[],grinderId:null,coffeeId:'dropit-allday',diary:[],waitlist:false,events:[],encontro:{r:null,em:0},favorites:['kasuya','hoffmann-press'],caffeine:[],name:'',stock:{},casaId:null,sound:'som',myRecipes:[],subscribed:false,myCoffees:[],profile:{weight:'',height:'',preg:false},locais:[{id:'casa',nome:'Casa'}],locAtivo:'casa',cafeNotas:{},compartilhar:false,preClube:false};
 let S;
-const APP_VERSION='1.10.0',STATE_V=4;
+const APP_VERSION='1.11.0',STATE_V=5;
 /* Migrações: quando um campo mudar de formato numa atualização, adicione um passo aqui.
    Nunca apague campos antigos sem converter: assim ninguém perde dados ao atualizar. */
 const GRINDER_PRESETS=[
   {key:'comandante',name:'Comandante C40',unit:'cliques',anchor:23,step:3,min:0,max:45},
   {key:'timemore',name:'Timemore C2',unit:'cliques',anchor:18,step:2.4,min:0,max:36},
   {key:'encore',name:'Baratza Encore',unit:'número',anchor:16,step:4,min:1,max:40}];
-const MIGRATIONS={1:st=>st,2:st=>{if(!Array.isArray(st.grinders)){const pre=GRINDER_PRESETS.find(g=>g.key===st.grinder);st.grinders=pre?[Object.assign({id:'g-'+pre.key},pre)]:[];st.grinderId=st.grinders[0]?st.grinders[0].id:null}return st},3:st=>{if(!Array.isArray(st.locais)||!st.locais.length)st.locais=[{id:'casa',nome:'Casa'}];if(!st.locAtivo||!st.locais.some(l=>l.id===st.locAtivo))st.locAtivo=st.locais[0].id;Object.values(st.stock||{}).forEach(x=>{if(x&&!x.loc){x.loc=st.locais[0].id;x.locNome=st.locais[0].nome}});if(!st.cafeNotas||typeof st.cafeNotas!=='object')st.cafeNotas={};return st},4:st=>{if(!st.encontro||typeof st.encontro!=='object')st.encontro={r:null,em:0};return st}};
+const MIGRATIONS={1:st=>st,2:st=>{if(!Array.isArray(st.grinders)){const pre=GRINDER_PRESETS.find(g=>g.key===st.grinder);st.grinders=pre?[Object.assign({id:'g-'+pre.key},pre)]:[];st.grinderId=st.grinders[0]?st.grinders[0].id:null}return st},3:st=>{if(!Array.isArray(st.locais)||!st.locais.length)st.locais=[{id:'casa',nome:'Casa'}];if(!st.locAtivo||!st.locais.some(l=>l.id===st.locAtivo))st.locAtivo=st.locais[0].id;Object.values(st.stock||{}).forEach(x=>{if(x&&!x.loc){x.loc=st.locais[0].id;x.locNome=st.locais[0].nome}});if(!st.cafeNotas||typeof st.cafeNotas!=='object')st.cafeNotas={};return st},4:st=>{if(!st.encontro||typeof st.encontro!=='object')st.encontro={r:null,em:0};return st},5:st=>{Object.values(st.stock||{}).forEach(x=>{if(x&&x.frozenG==null)x.frozenG=x.frozen?Math.max(0,Math.round(x.left||0)):0});return st}};
 function migrate(st){st=Object.assign({},DEF,st||{});let v=st._v||0;while(v<STATE_V){v++;if(MIGRATIONS[v])st=MIGRATIONS[v](st)||st}st._v=STATE_V;return st}
 try{S=migrate(JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=migrate({})}
 function save(){S._rev=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(CASA&&cloudReady&&casaSnap()!==lastCasaSnap){clearTimeout(casaT);casaT=setTimeout(pushCasa,900)}if(SB&&USER){setSync(cloudReady?'indo':'erro');if(cloudReady){clearTimeout(cloudT);cloudT=setTimeout(pushCloud,1200)}}}
@@ -1021,7 +1023,15 @@ function lastDose(){const l=S.diary[S.diary.length-1];return l?l.dose:20}
 function stockInfo(id){const st=(S.stock||{})[id];if(!st)return null;const d=lastDose(),left=Math.max(0,Math.round(st.left));return{...st,left,pct:left/st.total,brews:Math.floor(left/d),low:left<d*3||left/st.total<.2}}
 function torradoHa(d){if(!d)return'Sem data de torra';const n=Math.floor((Date.now()-new Date(d+'T12:00'))/864e5);if(n<1)return'Torrado hoje';if(n<14)return`Torrado há ${n} dia${n>1?'s':''}`;if(n<45)return`Torrado há ${Math.round(n/7)} semanas`;const m=Math.round(n/30);return`Torrado há ${m} ${m>1?'meses':'mês'}`}
 function stockList(){return Object.keys(S.stock||{}).filter(id=>coffeeById(id)).map(id=>({id,c:coffeeById(id),st:S.stock[id],si:stockInfo(id)}))}
-function isFresh(x){return x.st.roastDate&&!x.st.frozen&&(Date.now()-new Date(x.st.roastDate+'T12:00'))/864e5<=30}
+/* cada café tem uma parte no pacote e uma no congelador: left é a soma, frozenG é a parte congelada */
+function frG(st){const l=Math.max(0,Math.round(st.left||0));return Math.min(l,Math.max(0,Math.round(st.frozenG!=null?st.frozenG:st.frozen?l:0)))}
+function pacG(st){return Math.max(0,Math.round(st.left||0))-frG(st)}
+function soFrz(st){return frG(st)>0&&pacG(st)<=0}
+function setFrz(st,g){const antes=frG(st);st.frozenG=Math.min(Math.max(0,Math.round(st.left||0)),Math.max(0,Math.round(g||0)));if(!st.frozenG)st.frozenAt=null;else if(!antes||!st.frozenAt)st.frozenAt=Date.now();st.frozen=soFrz(st);return st}
+function descontar(st,g,doFrz){const F=frG(st),P=pacG(st),tf=Math.min(F,doFrz?g:Math.max(0,g-P));st.left=Math.max(0,st.left-g);return setFrz(st,F-tf)}
+function ondeTxt(st){const F=frG(st),P=pacG(st);return F&&P?`${P} g no pacote · ${F} g congelados`:F?`${F} g congelados`:torradoHa(st.roastDate)}
+const FLOCO='<svg class="ico" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5"/></svg>';
+function isFresh(x){return x.st.roastDate&&!soFrz(x.st)&&(Date.now()-new Date(x.st.roastDate+'T12:00'))/864e5<=30}
 function stars(n){n=Math.round(n);return `<span class="stars" aria-label="${n} de 5">${'★'.repeat(n)}<i>${'★'.repeat(5-n)}</i></span>`}
 function dayKey(t){return new Date(t).toDateString()}
 const MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
@@ -1208,16 +1218,16 @@ const VIEWS={
 };
 function estoqueView(){
   const allIt=stockList(),multi=locs().length>1,items=estLoc==='todos'?allIt:allIt.filter(x=>stLoc(x.st)===estLoc),open=items.filter(x=>x.si.left>0),total=open.reduce((a,x)=>a+x.si.left,0);
-  const F={todos:()=>true,disponiveis:x=>x.si.left>0,finalizados:x=>x.si.left<=0,frescos:isFresh,congelados:x=>x.st.frozen};
+  const F={todos:()=>true,disponiveis:x=>x.si.left>0,finalizados:x=>x.si.left<=0,frescos:isFresh,congelados:x=>frG(x.st)>0};
   const fin=items.filter(F.finalizados).length,list=items.filter(F[estFilter]).sort((a,b)=>(b.si.left>0)-(a.si.left>0)||a.si.left-b.si.left);
   return `<div class="filters loc-row" style="margin:0 0 12px">${[['todos','Todos os locais'],...locs().map(l=>[l.id,l.nome])].map(([k,n])=>`<button class="f ${estLoc===k?'on':''}" data-act="eloc" data-id="${k}">${k!=='todos'?'<svg class="ico" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg> ':''}${n}</button>`).join('')}<button class="f" data-act="locSheet">+ Local</button></div>
   <button class="casa-cta" data-act="casa">${CASA?`<span class="label" style="color:var(--agnus)">Estoque da casa</span><b>${CASA.nome}</b><span class="notes">${CASA.membros.length} pessoa${CASA.membros.length>1?'s':''} · cada preparo desconta para todos</span>`:`<span class="label">Família, amigos, escritório</span><b>Dividir o estoque com a casa</b><span class="notes">Todo mundo vê o que tem, o que acabou e o que está congelado.</span>`}<span class="arrow" aria-hidden="true">→</span></button>
   <button class="shelf-cta" data-act="shelf"><span class="shelf-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 32 32"><path d="M5 10h4l2-3h10l2 3h4v15H5z"/><circle cx="16" cy="17" r="5"/></svg></span><span><b>Fotografe seu estoque</b><span class="notes" style="display:block">Uma foto de todos os pacotes. O app identifica cada café e cadastra de uma vez.</span></span></button>
-  <div class="est-hero"><div><p class="label">${estLoc==='todos'?'Estoque total':'Estoque · '+locNome(estLoc)}</p><p class="est-total num">${total}<small> g</small></p><p class="est-sub">${open.length} pacote${open.length===1?'':'s'} aberto${open.length===1?'':'s'}${fin?' · '+fin+' finalizado'+(fin>1?'s':''):''}</p></div>${lamb()}</div>${SB?`<button class="salvo" data-act="login" data-salvo>${salvoTxt()}</button>`:''}
+  <div class="est-hero"><div><p class="label">${estLoc==='todos'?'Estoque total':'Estoque · '+locNome(estLoc)}</p><p class="est-total num">${total}<small> g</small></p><p class="est-sub">${open.length} pacote${open.length===1?'':'s'} aberto${open.length===1?'':'s'}${fin?' · '+fin+' finalizado'+(fin>1?'s':''):''}</p>${(fz=>fz?`<p class="est-sub">${total-fz} g no pacote · ${fz} g congelados</p>`:'')(open.reduce((a,x)=>a+frG(x.st),0))}</div>${lamb()}</div>${SB?`<button class="salvo" data-act="login" data-salvo>${salvoTxt()}</button>`:''}
   <div class="filters" style="margin-top:14px">${[['todos','Todos'],['disponiveis','Disponíveis'],['finalizados','Finalizados'+(fin?' ('+fin+')':'')],['frescos','Frescos'],['congelados','Congelados']].map(([k,n])=>`<button class="f ${estFilter===k?'on':''}" data-act="efilter" data-id="${k}">${n}</button>`).join('')}</div>
   ${list.length?`<div class="sgrid">${list.map(x=>`<button class="scard ${x.si.left<=0?'done':''}" data-act="stockDetail" data-id="${x.id}">
-    <span class="sphoto">${x.st.photo?`<img src="${x.st.photo}" alt="Pacote de ${x.c.name}">`:bagFor(x.c)+'<span class="addph">+ Foto</span>'}<span class="wbadge ${x.si.left>0&&x.si.low?'warn':''}">${x.si.left>0&&x.si.low?'⚠ ':''}${x.si.left>0?x.si.left+'g':'Acabou'}</span>${x.st.frozen?'<span class="frz">❄</span>':''}</span>
-    <span class="sinfo"><span class="cname">${x.c.name}</span><span class="label">${x.c.brand}</span><span class="notes">${x.st.frozen?'Congelado':torradoHa(x.st.roastDate)}</span>${cafeNota(x.id)?`<span class="mini-stars" aria-label="Nota ${cafeNota(x.id)} de 5">${'★'.repeat(cafeNota(x.id))}</span>`:''}${multi&&estLoc==='todos'?`<span class="loc-pill">${locNome(stLoc(x.st),x.st)}</span>`:''}</span></button>`).join('')}</div>`
+    <span class="sphoto">${x.st.photo?`<img src="${x.st.photo}" alt="Pacote de ${x.c.name}">`:bagFor(x.c)+'<span class="addph">+ Foto</span>'}<span class="wbadge ${x.si.left>0&&x.si.low?'warn':''}">${x.si.left>0&&x.si.low?'⚠ ':''}${x.si.left>0?x.si.left+'g':'Acabou'}</span>${frG(x.st)?`<span class="frz">${FLOCO}</span>`:''}</span>
+    <span class="sinfo"><span class="cname">${x.c.name}</span><span class="label">${x.c.brand}</span><span class="notes">${ondeTxt(x.st)}</span>${cafeNota(x.id)?`<span class="mini-stars" aria-label="Nota ${cafeNota(x.id)} de 5">${'★'.repeat(cafeNota(x.id))}</span>`:''}${multi&&estLoc==='todos'?`<span class="loc-pill">${locNome(stLoc(x.st),x.st)}</span>`:''}</span></button>`).join('')}</div>`
   :`<div class="empty"><p>${items.length?'Nenhum café com esse filtro.':'Seu estoque está vazio. Cadastre o pacote que está na sua casa: foto, peso e data de torra.'}</p>${items.length?'':'<button class="pill-btn solid" data-act="addCoffee">+ Novo café</button>'}</div>`}
   ${items.length?'':'<button class="link" style="display:block;margin:16px auto" data-act="demo">Ver com dados de exemplo</button>'}`;
 }
@@ -1329,7 +1339,8 @@ function renderBrew(){
     <h1 class="page-title" style="margin-top:6px">${r.name}</h1>
     <p class="lede" style="margin-bottom:6px">${r.desc}</p>
 
-    <div class="block"><button class="coffee-pick" data-act="pickCoffee">${bagFor(c)}<span style="flex:1"><span class="label">Café no moedor</span><span class="cname" style="display:block;font-size:20px">${c.brand} ${c.name}</span><span class="notes">${c.notes.join(' · ')}</span>${(()=>{const si=stockInfo(c.id);return si?`<span class="notes" style="display:block;color:${si.low?'var(--agnus)':'var(--ink)'}">Estoque: ${si.left} g · este preparo desconta <b id="dedG">${B.dose}</b> g</span>`:''})()}</span><span class="link">Trocar</span></button></div>
+    <div class="block"><button class="coffee-pick" data-act="pickCoffee">${bagFor(c)}<span style="flex:1"><span class="label">Café no moedor</span><span class="cname" style="display:block;font-size:20px">${c.brand} ${c.name}</span><span class="notes">${c.notes.join(' · ')}</span>${(()=>{const si=stockInfo(c.id);return si?`<span class="notes" style="display:block;color:${si.low?'var(--agnus)':'var(--ink)'}">Estoque: ${si.left} g · este preparo desconta <b id="dedG">${B.dose}</b> g</span>`:''})()}</span><span class="link">Trocar</span></button>
+      ${(st=>st&&frG(st)&&pacG(st)?`<p class="label" style="margin:14px 0 8px">De onde sai este café</p><div class="seg" id="segOnde">${[['pac','Do pacote · '+pacG(st)+' g'],['frz','Congelado · '+frG(st)+' g']].map(([k,n])=>`<button class="${(B.frz?'frz':'pac')===k?'on':''}" data-act="deOnde" data-id="${k}">${n}</button>`).join('')}</div>`:'')((S.stock||{})[c.id])}</div>
 
     <div class="block"><div class="sec-h" style="margin-bottom:10px"><p class="label">Torra do grão</p><span class="notes" style="margin:0">${c.roast===B.roast?'Do café escolhido':'Ajustada por você'}</span></div>
       <div class="seg" id="segRoast">${['clara','media','escura'].map(x=>`<button class="${B.roast===x?'on':''}" data-act="roast" data-id="${x}">${ROAST[x]}</button>`).join('')}</div></div>
@@ -1578,7 +1589,7 @@ function addCoffeeSheet(){LOCPICK=S.locAtivo;PHAI=null;
   <p class="label" style="margin:18px 0 8px">Peso do pacote (entra cheio)</p><div class="seg" id="acP">${[250,500,1000].map(x=>`<button class="${AC.pack===x?'on':''}" data-act="acPack" data-id="${x}">${x<1000?x+' g':'1 kg'}</button>`).join('')}</div>
   <p class="notes" id="acFillNote" style="margin-top:6px"></p>
   <div class="f2">${f('acDate','Data de torra','','date')}${f('acSeller','Onde comprou','Loja, site ou cafeteria')}</div>
-  <label class="chk"><input type="checkbox" id="acFrz"> Pacote congelado</label>
+  <div class="field" style="margin-top:14px"><label for="acFrz">Quanto já está congelado? (g)</label><input class="txt" id="acFrz" type="number" inputmode="numeric" min="0" placeholder="0 se estiver tudo no pacote"></div>
   ${locPicker()}
   </div>
   <button class="cta dark" style="margin-top:20px" data-act="saveCoffee">Salvar no estoque</button>`);
@@ -1645,7 +1656,7 @@ function saveShelf(){
   let k=0;SH.items.forEach((q,i)=>{if(!q.on)return;const w=Math.max(1,Math.round(+(($('#shw'+i)||{}).value)||q.weight));
     const notes=(q.notes||[]).filter(Boolean),nj=notes.join(' ');const prof=/fruta|citr|berry|laranja|manga|cereja/i.test(nj)?'frutado':/flor|jasmim|floral/i.test(nj)?'floral':/chocolate|cacau|noz|castanha/i.test(nj)?'chocolate':'caramelo';
     const c={id:'meu-'+Date.now()+'-'+i,brand:q.brand||'Marca não identificada',name:q.name||'Café '+(i+1),roast:['clara','media','escura'].includes(q.roast)?q.roast:'media',species:SPECIES[q.species]?q.species:'arabica',profile:prof,notes:notes.length?notes:['notas a descobrir'],country:q.country||null,region:q.region||null,variety:q.variety||null,process:q.process||null,farm:[q.farm,q.producer].filter(Boolean).join(' · ')||null,altitude:q.altitude_m||null,score:q.score||null,origin:[q.region,q.country].filter(Boolean).join(' · ')||'Origem não lida',mine:true};c.tech=[['Origem',c.country],['Região',c.region],['Fazenda',c.farm],['Altitude',c.altitude?c.altitude+' m':null],['Variedade',c.variety],['Processo',c.process],['Pontuação',c.score?c.score+' SCA':null]].filter(t=>t[1]);if(!c.tech.length)delete c.tech;
-    S.myCoffees.unshift(c);{const lp=LOCPICK||S.locAtivo;S.stock[c.id]={total:w,left:w,at:Date.now(),roastDate:q.roast_date||null,frozen:false,photo:q.crop||null,loc:lp,locNome:locNome(lp)}}radarPush(c);if(q.crop)uploadPhoto(c.id,q.crop);k++});
+    S.myCoffees.unshift(c);{const lp=LOCPICK||S.locAtivo;S.stock[c.id]={total:w,left:w,at:Date.now(),roastDate:q.roast_date||null,frozen:false,frozenG:0,photo:q.crop||null,loc:lp,locNome:locNome(lp)}}radarPush(c);if(q.crop)uploadPhoto(c.id,q.crop);k++});
   save();closeSheet();estSeg='meu';estFilter='todos';go('cafes');toast(k+' café'+(k===1?'':'s')+' adicionado'+(k===1?'':'s')+' ao estoque')}
 function radarPush(c){
   const row={brand:c.brand,name:c.name,country:c.country||null,region:c.region||null,variety:c.variety||null,process:c.process||null,seller:c.seller||null,status:brandStatus(c.brand),at:Date.now()};
@@ -1683,17 +1694,29 @@ function newRecipeSheet(){NR={m:S.methods[0]||'v60',g:6};const b=RECIPES.find(r=
   <button class="cta dark" style="margin-top:18px" data-act="saveRecipe">Salvar receita</button>`)}
 
 /* ---------- detalhe do pacote ---------- */
+function divBloco(id){const st=S.stock[id],F=frG(st),P=pacG(st),T=F+P;
+  return `<div class="block divi"><p class="label" style="color:var(--ink)">Pacote e congelador</p>
+  <div class="divi-bar" id="divBar"${T?'':' hidden'}><i style="flex:${P}"></i><i class="fz" style="flex:${F}"></i></div>
+  <div class="f2"><div class="field"><label for="adjP">Em grão, no pacote (g)</label><input id="adjP" class="num" type="number" inputmode="numeric" min="0" max="5000" value="${P}"></div><div class="field"><label for="adjF">${FLOCO} Congelado (g)</label><input id="adjF" class="num" type="number" inputmode="numeric" min="0" max="5000" value="${F}"></div></div>
+  <p class="notes" id="divTot">${divTxt(P,F)}</p>
+  ${T?`<div class="gchips"><button data-act="divide" data-id="0">Tudo no pacote</button><button data-act="divide" data-id=".5">Metade congelada</button><button data-act="divide" data-id="1">Tudo congelado</button></div>`:''}
+  <button class="cta dark" id="divSave" style="margin-top:14px" data-act="adjStock" data-id="${id}" hidden>Salvar</button>
+  ${F&&st.frozenAt?`<p class="notes" style="margin-top:8px">Congelado desde ${new Date(st.frozenAt).toLocaleDateString('pt-BR',{day:'numeric',month:'long'})}.</p>`:''}</div>`}
+function divTxt(P,F){return 'Total: '+(P+F)+' g'}
+function divLe(k){return Math.min(5000,Math.max(0,Math.round(+(($('#'+k)||{}).value)||0)))}
+function divPinta(){const P=divLe('adjP'),F=divLe('adjF'),b=$('#divBar');b.hidden=!(P+F);b.children[0].style.flex=P;b.children[1].style.flex=F;$('#divTot').textContent=divTxt(P,F);$('#divSave').hidden=false}
+document.addEventListener('input',e=>{if(e.target.id==='adjP'||e.target.id==='adjF')divPinta()});
 function stockDetail(id){
   const c=coffeeById(id),st=S.stock[id],si=stockInfo(id),ex=S.diary.map((x,i)=>[x,i]).filter(([x])=>x.c===id).reverse();
   const n=ex.length,av=k=>n?ex.reduce((a,[x])=>a+(+x[k]||0),0)/n:0;
-  sheet(`<div class="sd-head"><label class="sd-photo" for="photoEdit">${st.photo?`<img src="${st.photo}" alt="">`:bagFor(c)}<span>${st.photo?'Alterar foto':'Adicionar foto'}</span></label><div><p class="label">${c.brand}</p><h3 style="margin:2px 0">${c.name}</h3><p class="notes">${si.left>0?si.left+' de '+si.total+' g':'Pacote finalizado'} · ${st.frozen?'Congelado':torradoHa(st.roastDate)}</p></div></div>
+  sheet(`<div class="sd-head"><label class="sd-photo" for="photoEdit">${st.photo?`<img src="${st.photo}" alt="">`:bagFor(c)}<span>${st.photo?'Alterar foto':'Adicionar foto'}</span></label><div><p class="label">${c.brand}</p><h3 style="margin:2px 0">${c.name}</h3><p class="notes">${si.left>0?si.left+' de '+si.total+' g':'Pacote finalizado'} · ${torradoHa(st.roastDate)}</p></div></div>
+  ${divBloco(id)}
   <div class="block"><p class="label" style="color:var(--ink)">Sua nota para este café</p>${notaPick(id)}</div>
   <div class="block"><p class="label" style="color:var(--ink)">Onde está</p><div class="gchips" style="margin-top:8px">${locs().map(l=>`<button class="${stLoc(st)===l.id?'on':''}" data-act="moveLoc" data-id="${id}" data-loc="${l.id}">${l.nome}</button>`).join('')}<button data-act="locSheet">+ Novo local</button></div></div>
   <div class="block"><div class="sec-h" style="margin:0"><p class="label" style="color:var(--ink)">Extrações com este café</p><span>${n?stars(av('rate'))+' <b class="num">'+av('rate').toFixed(1).replace('.',',')+'</b>':''}</span></div>
     <div class="pgrid"><div><p class="label">Extrações</p><b>${n}</b></div><div><p class="label">Dose média</p><b>${n?Math.round(av('dose'))+' g':'—'}</b></div><div><p class="label">Sabor médio</p><b style="font-size:17px">${n?SWEET[Math.round(av('sweet'))+2]:'—'}</b></div><div><p class="label">Corpo médio</p><b style="font-size:17px">${n?BODY[Math.round(av('body'))+2]:'—'}</b></div></div>
     <div style="margin-top:8px">${n?ex.slice(0,6).map(([x,i])=>{const r=recipeById(x.r);return r?`<div class="take"><span class="mi" style="width:40px;height:40px;border-radius:10px;background:var(--bone);display:flex;align-items:center;justify-content:center">${icon(r.m).replace('class="ico"','class="ico" width="22" height="22"')}</span><div><h4>${r.name}</h4><p class="num">${x.dose} g · 1:${fmtRatio(x.ratio||x.water/x.dose)}${x.grindUsed!=null?' · Moagem '+fmtG(x.grindUsed):''} · ${new Date(x.at).toLocaleDateString('pt-BR',{day:'2-digit',month:'short'})}</p></div><div style="text-align:right">${stars(x.rate)}<button class="link" style="display:block;margin:6px 0 0 auto" data-act="repeatTake" data-id="${i}">↻ Repetir</button></div></div>`:''}).join(''):'<p class="notes" style="padding:10px 0">Nenhuma extração ainda. Use este café no moedor e prepare.</p>'}</div></div>
-  <div class="gchips" style="margin-top:14px"><button data-act="useStock" data-id="${id}">Usar no moedor</button><button data-act="renew" data-id="${id}">Renovar</button><button data-act="toggleFrz" data-id="${id}">${st.frozen?'Descongelar':'Congelar'}</button><label class="gbtn" for="photoEdit">${st.photo?'Alterar foto':'Adicionar foto'}</label>${st.photo?`<button data-act="rmPhoto" data-id="${id}">Remover foto</button>`:''}<input type="file" id="photoEdit" data-id="${id}" accept="image/*" hidden></div>
-  <div class="block"><p class="label">Ajustar peso que sobrou</p><div style="display:flex;gap:10px;align-items:flex-end;margin-top:6px"><div class="field" style="flex:1"><label for="adjG">Gramas no pacote agora</label><input id="adjG" type="number" inputmode="numeric" min="0" value="${si.left}"></div><button class="pill-btn solid" data-act="adjStock" data-id="${id}">Salvar</button></div></div>
+  <div class="gchips" style="margin-top:14px"><button data-act="useStock" data-id="${id}">Usar no moedor</button><button data-act="renew" data-id="${id}">Renovar</button><label class="gbtn" for="photoEdit">${st.photo?'Alterar foto':'Adicionar foto'}</label>${st.photo?`<button data-act="rmPhoto" data-id="${id}">Remover foto</button>`:''}<input type="file" id="photoEdit" data-id="${id}" accept="image/*" hidden></div>
   <button class="del-btn" data-act="askDel" data-id="${id}">Excluir do estoque</button>`)}
 function askDelete(id){const c=coffeeById(id);sheet(`<p class="label" style="color:var(--agnus)">Excluir</p><h3>Excluir ${c.name}?</h3><p class="notes">O pacote e a foto saem do seu estoque. Os preparos já salvos no diário continuam.</p>
   <button class="cta red" style="margin-top:18px" data-act="doDel" data-id="${id}">Sim, excluir</button><button class="cta" style="margin-top:8px;border:1px solid var(--line)" data-act="stockDetail" data-id="${id}">Cancelar</button>`)}
@@ -1704,7 +1727,7 @@ function stockSheet(id){const c=coffeeById(id);SP=250;PH=null;LOCPICK=S.locAtivo
   sheet(`<p class="label">Estoque</p><h3>Quanto ${c.name} você tem?</h3><p class="notes">Cada preparo salvo desconta a dose do pacote. Avisamos antes de acabar.</p>
   <div class="seg" id="stP" style="margin-top:16px">${[250,500,1000].map(x=>`<button class="${SP===x?'on':''}" data-act="stPack" data-id="${x}">${x<1000?x+' g':'1 kg'}</button>`).join('')}</div>
   <div class="field" style="margin-top:16px"><label for="stDate">Data de torra</label><input class="txt" id="stDate" type="date"></div>
-  <label class="chk"><input type="checkbox" id="stFrz"> Pacote congelado</label>
+  <div class="field" style="margin-top:14px"><label for="stFrz">Quanto já está congelado? (g)</label><input class="txt" id="stFrz" type="number" inputmode="numeric" min="0" placeholder="0 se estiver tudo no pacote"></div>
   ${locPicker()}
   ${photoField()}
   <button class="cta dark" style="margin-top:18px" data-act="saveStock" data-id="${id}">Registrar pacote</button>`)}
@@ -1729,7 +1752,7 @@ function seedDemo(){
   for(let d=40;d>=12;d-=3)L.push(mk(d,['hoffmann-press','melitta-casa','kasuya','hoffmann-aero'][d%4],['moka-bala','unique-bourbon','meu-sergio'][d%3],d%4===0?30:20,3+(d%3?1:0),0,0,[d%2?'Doce':'Equilibrado'],5));
   L.push(mk(8,'hoffmann-press','unique-bourbon',30,3,0,1,['Amargo'],4),mk(5,'kasuya','meu-sergio',20,4,1,0,['Doce'],3),mk(4,'kasuya','meu-sergio',20,4,1,0,['Doce'],2),mk(2,'kasuya','meu-sergio',21,5,1,1,['Equilibrado'],3),mk(1,'kasuya','meu-sergio',20,4,1,0,['Doce'],2),mk(0,'melitta-casa','dropit-allday',30,4,0,0,['Equilibrado'],1));
   S.diary=L.sort((a,b)=>a.at-b.at).map((x,i)=>Object.assign(x,{n:i+1}));
-  S.stock={'meu-sergio':{total:250,left:71,at:now-30*D,roastDate:iso(32)},'unique-bourbon':{total:250,left:29,at:now-60*D,roastDate:iso(150)},'dropit-allday':{total:250,left:220,at:now-2*D,roastDate:iso(9)},'agnus-1':{total:250,left:250,at:now-3*D,roastDate:iso(20),frozen:true},'moka-bala':{total:500,left:0,at:now-50*D,roastDate:iso(70)},'orfeu-classico':{total:250,left:0,at:now-80*D,roastDate:iso(95)}};
+  S.stock={'meu-sergio':{total:250,left:71,at:now-30*D,roastDate:iso(32)},'unique-bourbon':{total:250,left:29,at:now-60*D,roastDate:iso(150)},'dropit-allday':{total:250,left:220,at:now-2*D,roastDate:iso(9),frozenG:120,frozenAt:now-2*D},'agnus-1':{total:250,left:250,at:now-3*D,roastDate:iso(20),frozen:true,frozenG:250,frozenAt:now-3*D},'moka-bala':{total:500,left:0,at:now-50*D,roastDate:iso(70)},'orfeu-classico':{total:250,left:0,at:now-80*D,roastDate:iso(95)}};
   S.radar=[{id:'muy',brand:'Muy Café',name:'Grão do Sérgio',country:'Brasil',region:'Sul de Minas',status:'nova',at:now-30*D},{id:'cuervo',brand:'Café Cuervo',name:'Colombia Huila',country:'Colômbia',region:'Huila',seller:'Café Cuervo, Buenos Aires',status:'nova',at:now-6*D},{id:'lab',brand:'LAB Tostadores',name:'Etiopía Guji',country:'Etiópia',status:'nova',at:now-5*D},{id:'u1',brand:'Unique Cafés',name:'Bourbon Amarelo',country:'Brasil',status:'conhecida',at:now-60*D},{id:'o1',brand:'Orfeu',name:'Clássico',country:'Brasil',status:'conhecida',at:now-80*D},{id:'muy2',brand:'Muy Café',name:'Chocoxhip',country:'Brasil',status:'nova',at:now-12*D}];
   S.coffeeId='meu-sergio';if(!S.favorites.includes('melitta-casa'))S.favorites.push('melitta-casa');S._demo=true;save();go('inicio');toast('Exemplo carregado: diário, estoque e coleção')}
 
@@ -1959,17 +1982,18 @@ document.addEventListener('click',e=>{
       if(c&&c.mine&&!S.diary.some(x=>x.c===id)){S.myCoffees=S.myCoffees.filter(x=>x.id!==id);S.radar=(S.radar||[]).filter(r=>!String(r.id).endsWith('--'+id));if(SB&&USER){SB.from('radar_pacotes').delete().eq('user_id',USER.id).eq('coffee_id',id).then(()=>{},()=>{});SB.storage.from('pacotes').remove([USER.id+'/'+id+'.jpg']).then(()=>{},()=>{})}}
       if(S.coffeeId===id){const nx=stockList().find(x=>x.si.left>0);S.coffeeId=nx?nx.id:'dropit-allday'}
       save();closeSheet();render();toast((c?c.name:'Café')+' excluído do estoque');break}
-    case'adjStock':{const g=Math.max(0,Math.round(+$('#adjG').value||0)),st=S.stock[id];st.left=Math.min(g,Math.max(g,st.total));if(g>st.total)st.total=g;save();stockDetail(id);render();toast('Estoque ajustado: '+g+' g');break}
+    case'adjStock':{const P=divLe('adjP'),F=divLe('adjF'),st=S.stock[id];const era=frG(st);st.left=P+F;st.frozenG=era;if(st.left>st.total)st.total=st.left;setFrz(st,F);save();stockDetail(id);render();toast(F?`${P} g no pacote, ${F} g no congelador`:`${P} g no pacote`);break}
+    case'divide':{const T=divLe('adjP')+divLe('adjF'),F=Math.round(T*+id);$('#adjF').value=F;$('#adjP').value=T-F;divPinta();break}
+    case'deOnde':B.frz=id==='frz';segOn('#segOnde',id);break;
     case'mstatus':{const [k,st]=id.split(':');if(SB&&isTeam){SB.from('marcas').upsert({slug:k,status:st,updated_by:USER.id,updated_at:new Date().toISOString()}).then(({error})=>{if(error)toast('Não consegui salvar o status');else{MARCAS[k]={status:st};render()}})}else{S.marcas=S.marcas||{};S.marcas[k]={status:st};save();render()}toast(st==='fechada'?'Parceria marcada como fechada':'Marcada como em conversa');break}
     case'useStock':S.coffeeId=id;save();closeSheet();render();toast('Café no moedor');break;
-    case'toggleFrz':S.stock[id].frozen=!S.stock[id].frozen;save();stockDetail(id);render();break;
     case'repeatTake':case'repeatGo':{const e=S.diary[+id];if(!e)break;closeSheet();if(coffeeById(e.c))S.coffeeId=e.c;if(e.grinder){const gg=(S.grinders||[]).find(g=>g.name===e.grinder);if(gg)S.grinderId=gg.id}openBrew(e.r,{dose:e.dose,roast:e.roast||(coffeeById(e.c)||{}).roast||'media',sweet:e.sweet||0,body:e.body||0,grindUsed:e.grindUsed,grindTouched:e.grindUsed!=null});if(a==='repeatGo')setTimeout(openTimer,450);break}
     case'croast':cafeRoast=id;render();break;
     case'cprof':cafeProf=id;render();break;
     case'coffee':coffeeSheet(id);break;
     case'useCoffee':S.coffeeId=id;save();closeSheet();openBrew(el.dataset.r);if(tab==='cafes'||tab==='inicio')render();break;
     case'pickCoffee':coffeePicker();break;
-    case'setCoffee':S.coffeeId=id;save();B.roast=coffeeById(id).roast;closeSheet();renderBrew();toast('Café trocado. Torra ajustada.');break;
+    case'setCoffee':S.coffeeId=id;B.frz=false;save();B.roast=coffeeById(id).roast;closeSheet();renderBrew();toast('Café trocado. Torra ajustada.');break;
     case'closeBrew':$('#brew').classList.remove('open');render();break;
     case'fav':{const i=S.favorites.indexOf(B.r.id);i>=0?S.favorites.splice(i,1):S.favorites.push(B.r.id);save();renderBrew();toast(i>=0?'Removida das favoritas':'Salva nas favoritas');break}
     case'roast':B.roast=id;segOn('#segRoast',id);updateBrew();break;
@@ -2003,9 +2027,9 @@ document.addEventListener('click',e=>{
     case'rtag':{const i=R.tags.indexOf(id);i>=0?R.tags.splice(i,1):R.tags.push(id);el.classList.toggle('on');
       $('#advice').innerHTML=`<p class="label">Para o próximo take</p>${R.tags.length?R.tags.map(t=>`<p style="margin-top:6px">${adviceFor(t)}</p>`).join(''):'<p style="margin-top:6px">Marque o que sentiu e o app sugere o ajuste.</p>'}`;break}
     case'saveTake':{const p=T.p,obs=(($('#takeObs')||{}).value||'').trim()||null;S.diary.push({n:S.diary.length+1,r:T.r.id,c:S.coffeeId,dose:p.dose,water:p.water,temp:p.temp,ratio:p.ratio,rate:R.rate,tags:R.tags,pct:R.pct||100,obs,loc:S.locAtivo,at:Date.now(),roast:B.roast,sweet:B.sweet,body:B.body,grinder:curGrinder()?curGrinder().name:null,grindUsed:curGrinder()&&B.grindUsed!=null?+B.grindUsed:null});track('preparo',{receita:T.r.id,receita_nome:T.r.name,cafe_nome:(c=>c?c.brand+' · '+c.name:null)(coffeeById(S.coffeeId)),metodo:T.r.m,cafe:S.coffeeId,dose:p.dose,nota:R.rate,moedor:curGrinder()?curGrinder().name:null,moagem:B.grindUsed,moagem_nivel:Math.round(p.grind*10)/10,torra:B.roast,doce:B.sweet,corpo:B.body});
-      const st=(S.stock||{})[S.coffeeId];if(st&&T.r.engine!=='cold'){st.left=Math.max(0,st.left-p.dose);if(CASA){lastCasaSnap=casaSnap();const c1=coffeeById(S.coffeeId);SB.rpc('casa_descontar',{p_casa:CASA.id,p_cafe:S.coffeeId,p_gramas:p.dose,p_texto:`usou ${p.dose} g de ${c1?c1.name:'café'} · ${METHODS[T.r.m]}`,p_meu_nome:firstName()||'Alguém'}).then(()=>{},()=>{})}}
+      const st=(S.stock||{})[S.coffeeId];if(st&&T.r.engine!=='cold'){const F0=frG(st),cid=S.coffeeId;descontar(st,p.dose,B.frz);const F1=frG(st);if(CASA){lastCasaSnap=casaSnap();const c1=coffeeById(S.coffeeId);SB.rpc('casa_descontar',{p_casa:CASA.id,p_cafe:S.coffeeId,p_gramas:p.dose,p_texto:`usou ${p.dose} g de ${c1?c1.name:'café'} · ${METHODS[T.r.m]}`,p_meu_nome:firstName()||'Alguém'}).then(()=>{if(F1!==F0&&S.stock[cid]){setFrz(S.stock[cid],F1);lastCasaSnap='';pushCasa()}},()=>{})}B.frz=false}
       S.caffeine.push({t:Date.now(),mg:Math.round(cafFor(T.r,p.dose,coffeeById(S.coffeeId))*(R.pct||100)/100),label:METHODS[T.r.m]+' · '+T.r.name+((R.pct||100)<100?' · '+R.pct+'%':'')});save();
-      const n=S.diary.length,T0=T.r;closeSheet();cancelAnimationFrame(raf);T=null;$('#timer').classList.remove('open');$('#brew').classList.remove('open');go('inicio');{const c0=coffeeById(S.coffeeId),s0=(S.stock||{})[S.coffeeId];toast(s0&&T0.engine!=='cold'?`−${p.dose} g de ${c0.name} · restam ${Math.round(s0.left)} g`:`Take ${String(n).padStart(2,'0')} salvo`)}{const si=stockInfo(S.coffeeId);if(si&&si.low)setTimeout(()=>renewSheet(S.coffeeId),900)}break}
+      const n=S.diary.length,T0=T.r;closeSheet();cancelAnimationFrame(raf);T=null;$('#timer').classList.remove('open');$('#brew').classList.remove('open');go('inicio');{const c0=coffeeById(S.coffeeId),s0=(S.stock||{})[S.coffeeId];toast(s0&&T0.engine!=='cold'?`−${p.dose} g de ${c0.name} · ${frG(s0)?ondeTxt(s0):'restam '+Math.round(s0.left)+' g'}`:`Take ${String(n).padStart(2,'0')} salvo`)}{const si=stockInfo(S.coffeeId);if(si&&si.low)setTimeout(()=>renewSheet(S.coffeeId),900)}break}
     case'closeSheet':closeSheet();break;
     case'addcaf':{const mg=cafFor(recipeById('espresso-12'),18,coffeeById(S.coffeeId));S.caffeine.push({t:Date.now(),mg,label:'Espresso'});save();if($('#caf').classList.contains('open'))renderCaf();render();toast('+'+mg+' mg de cafeína');break}
     case'quick':{const [rid,dose]=id.split(':'),r=recipeById(rid),mg=cafFor(r,+dose,coffeeById(S.coffeeId));S.caffeine.push({t:Date.now(),mg,label:METHODS[r.m]+' · '+dose+' g'});save();renderCaf();render();toast('+'+mg+' mg de cafeína');break}
@@ -2021,16 +2045,16 @@ document.addEventListener('click',e=>{
       const c={id:'meu-'+Date.now(),brand,name,roast:AC.roast,species:AC.species,profile:prof,notes:notes.length?notes:['notas a descobrir'],country:v('acCountry'),region:v('acRegion'),variety:v('acVariety'),process:v('acProcess'),seller:v('acSeller'),farm:v('acFarm'),altitude:v('acAlt'),score:(AI&&AI.score)||null,harvest:(AI&&AI.harvest)||null,roastLabel:(AI&&AI.roast_label)||undefined,origin:[v('acRegion'),v('acCountry')].filter(Boolean).join(' · ')||SPECIES[AC.species][0],mine:true};
       c.tech=[['Origem',c.country],['Região',c.region],['Fazenda',c.farm],['Altitude',c.altitude?c.altitude+' m':null],['Variedade',c.variety],['Processo',c.process],['Safra',c.harvest],['Pontuação',c.score?c.score+' SCA':null]].filter(t=>t[1]);if(!c.tech.length)delete c.tech;
       const left=AC.pack;
-      S.myCoffees.unshift(c);S.coffeeId=c.id;{const lp=LOCPICK||S.locAtivo;S.stock[c.id]={total:AC.pack,left,at:Date.now(),roastDate:v('acDate'),frozen:$('#acFrz').checked,photo:PH,loc:lp,locNome:locNome(lp)}}AI=null;PHAI=null;radarPush(c);if(PH)uploadPhoto(c.id,PH);save();closeSheet();if(B&&$('#brew').classList.contains('open')){B.roast=c.roast;renderBrew()}render();
+      S.myCoffees.unshift(c);S.coffeeId=c.id;{const lp=LOCPICK||S.locAtivo;S.stock[c.id]=setFrz({total:AC.pack,left,at:Date.now(),roastDate:v('acDate'),photo:PH,loc:lp,locNome:locNome(lp)},+$('#acFrz').value)}AI=null;PHAI=null;radarPush(c);if(PH)uploadPhoto(c.id,PH);save();closeSheet();if(B&&$('#brew').classList.contains('open')){B.roast=c.roast;renderBrew()}render();
       {const st=brandStatus(brand);toast(st==='parceira'?'Café salvo · marca parceira':st==='nova'?'Café salvo · marca nova no radar':'Café salvo no estoque')}break}
     case'enter':enter();break;
     case'acPack':AC.pack=+id;segOn('#acP',id);break;
     case'repeat':case'repeatAdjust':{const h=habit();if(!h)break;if(h.c&&coffeeById(h.c))S.coffeeId=h.c;openBrew(h.r.id,{dose:h.dose,roast:h.roast,sweet:h.sweet,body:h.body});if(a==='repeat')setTimeout(openTimer,450);break}
     case'stockSheet':stockSheet(id);break;
     case'stPack':SP=+id;segOn('#stP',id);break;
-    case'saveStock':{const lp=LOCPICK||S.locAtivo,old=S.stock[id];let key=id;if(old&&old.left>0&&stLoc(old)!==lp){const c0=coffeeById(id),nid=id.split('--')[0]+'--'+lp;if(!coffeeById(nid))S.myCoffees.unshift(Object.assign({},c0,{id:nid,mine:true}));key=nid}S.stock[key]={total:SP,left:SP,at:Date.now(),roastDate:$('#stDate').value||null,frozen:$('#stFrz').checked,photo:PH,loc:lp,locNome:locNome(lp)};if(PH)uploadPhoto(key,PH);}save();closeSheet();render();if($('#brew').classList.contains('open'))renderBrew();toast('Pacote de '+(SP<1000?SP+' g':'1 kg')+' no estoque');break;
+    case'saveStock':{const lp=LOCPICK||S.locAtivo,old=S.stock[id];let key=id;if(old&&old.left>0&&stLoc(old)!==lp){const c0=coffeeById(id),nid=id.split('--')[0]+'--'+lp;if(!coffeeById(nid))S.myCoffees.unshift(Object.assign({},c0,{id:nid,mine:true}));key=nid}S.stock[key]=setFrz({total:SP,left:SP,at:Date.now(),roastDate:$('#stDate').value||null,photo:PH,loc:lp,locNome:locNome(lp)},+$('#stFrz').value);if(PH)uploadPhoto(key,PH);}save();closeSheet();render();if($('#brew').classList.contains('open'))renderBrew();toast('Pacote de '+(SP<1000?SP+' g':'1 kg')+' no estoque');break;
     case'renew':renewSheet(id);break;
-    case'refill':{const st=S.stock[id];st.left=st.total;st.at=Date.now();st.roastDate=null;save();closeSheet();render();toast('Estoque renovado');break}
+    case'refill':{const st=S.stock[id];st.left=st.total;st.at=Date.now();st.roastDate=null;setFrz(st,0);save();closeSheet();render();toast('Estoque renovado');break}
     case'subscribe':S.subscribed=!S.subscribed;save();track('assinatura_interesse',{ativo:S.subscribed});if(SB&&USER)SB.from('perfis').update({assinante:S.subscribed}).eq('user_id',USER.id).then(()=>{},()=>{});renewSheet(id);render();toast(S.subscribed?'Interesse registrado. Avisaremos quando o clube abrir':'Interesse retirado');break;
     case'demo':seedDemo();break;
     case'landing':showLanding();break;
