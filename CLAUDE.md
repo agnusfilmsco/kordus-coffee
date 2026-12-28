@@ -15,4 +15,4 @@ Fonte: Kordus Brandbook.pdf (dez/2026). O Kórdus tem identidade própria: não 
 ## Dados
 - Supabase projeto `skdsxymoeikfjuwxikkx` (São Paulo). Mudanças de banco só como novos arquivos em `supabase/migrations/` (004, 005…), nunca apagando colunas.
 - Formato do estado do usuário mudou? Aumentar `STATE_V` e escrever o passo em `MIGRATIONS` no `app/index.html`.
-- Toda publicação: trocar a versão do cache em `app/sw.js`.
+- Toda publicação: subir a versão do cache em `app/sw.js` e o `BUILD` em `app/index.html` para o mesmo número. O app instalado compara os dois para se atualizar sozinho; se ficarem diferentes, ele recarrega à toa.

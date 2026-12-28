@@ -734,7 +734,7 @@ nav.tabs button{font-size:10.5px;letter-spacing:-.01em}.est-total small{font-fam
 @media (max-height:600px){.tnext{padding-top:8px;margin-bottom:10px}.tnext .nx-t{font-size:22px}.tbig{font-size:min(38vw,18vh)}.tmain h2{font-size:27px}.tbig{margin:2px 0 8px}}
 /* sem faixa clara: o fundo da página acompanha a tela aberta, e o app instalado ocupa a altura toda */
 @media (max-width:480px){html,body{background:var(--bone)}html:has(.layer.dark.open),html:has(.layer.dark.open) body,html:has(.ob.open),html:has(.ob.open) body,html:has(.landing:not(.gone)),html:has(.landing:not(.gone)) body{background:#0A0A0A}html:has(#timer.agua.open),html:has(#timer.agua.open) body{background:var(--agnus)}#app{box-shadow:none}}
-@media (display-mode:standalone){html,body,#app{height:100vh}}
+@media (display-mode:standalone){html,body,#app{height:var(--tela,100vh)}html,body{overflow:hidden;overscroll-behavior:none}}
 #app{overflow:clip}.lbody,.sheet,main#view{scrollbar-width:none}.lbody::-webkit-scrollbar,.sheet::-webkit-scrollbar,main#view::-webkit-scrollbar{display:none}
 .mail,.sheet h3.mail{overflow-wrap:anywhere}.sheet h3.mail{font-size:27px}.cta.mail{text-transform:none;height:auto;min-height:52px;padding:12px 16px;line-height:1.25}
 .ob-hero .seal{width:auto;height:118px}.ob-hero h1{margin:10px 0 12px}.ob-w{display:block;width:min(70vw,290px);height:auto}.ob-hero .it{font-style:normal;font-size:23px;color:inherit}
@@ -834,7 +834,7 @@ let CASA=null,lastCasaSnap='',casaT=0,casaCh=null,SB=null,USER=null,RADAR=[],MAR
 const KEY='agnus-coffee-v1';
 const DEF={onboarded:false,methods:['v60'],scale:'tem',palate:0,grinder:'comandante',grinders:[],grinderId:null,coffeeId:'dropit-allday',diary:[],waitlist:false,events:[],encontro:{r:null,em:0},favorites:['kasuya','hoffmann-press'],caffeine:[],name:'',stock:{},casaId:null,sound:'som',myRecipes:[],subscribed:false,myCoffees:[],profile:{weight:'',height:'',preg:false},locais:[{id:'casa',nome:'Casa'}],locAtivo:'casa',cafeNotas:{},compartilhar:false,preClube:false};
 let S;
-const APP_VERSION='1.12.1',STATE_V=5;
+const APP_VERSION='1.13.0',BUILD=19,STATE_V=5;
 /* Migrações: quando um campo mudar de formato numa atualização, adicione um passo aqui.
    Nunca apague campos antigos sem converter: assim ninguém perde dados ao atualizar. */
 const GRINDER_PRESETS=[
@@ -1886,7 +1886,8 @@ function accountSheet(){const nm=(USER.user_metadata&&(USER.user_metadata.full_n
   <div class="pgrid"><div><p class="label">No estoque</p><b style="font-size:16px">${nc} café${nc===1?'':'s'}</b></div><div><p class="label">No diário</p><b style="font-size:16px">${nd} preparo${nd===1?'':'s'}</b></div></div>
   <button class="cta dark" style="margin-top:18px" data-act="trocarConta">Usar outra conta Google</button>
   <button class="cta" style="margin-top:10px;border:1px solid var(--line)" data-act="logout">Sair da conta</button>
-  <p class="disclaim">Ao sair, nada é apagado. Tudo volta quando você entrar com este mesmo e-mail.${isTeam?' Seu acesso é da equipe Kórdus.':''}</p>`)}
+  <p class="disclaim">Ao sair, nada é apagado. Tudo volta quando você entrar com este mesmo e-mail.${isTeam?' Seu acesso é da equipe Kórdus.':''}</p>
+  <p class="disclaim">Versão ${APP_VERSION}. <button class="link" data-act="buscarVersao">Buscar atualização</button></p>`)}
 async function loginGoogle(hint){try{const {error}=await SB.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname,queryParams:hint?{login_hint:hint}:{prompt:'select_account'}}});if(error)throw error}catch(e){toast('Não consegui abrir o login do Google')}}
 async function loginEmail(){const em=($('#loginEmail').value||'').trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){toast('Digite um e-mail válido');return}
   const {error}=await SB.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname}});
@@ -2066,6 +2067,7 @@ document.addEventListener('click',e=>{
     case'google':loginGoogle();break;
     case'emailLink':loginEmail();break;
     case'logout':logout();break;
+    case'buscarVersao':verVersao(true);break;
     case'trocarConta':logout(true);break;
     case'googleUltima':{const u=ls.get('kordus-ultima');loginGoogle(u&&u.email);break}
     case'esquecerConta':ls.del('kordus-ultima');loginSheet();break;
@@ -2108,7 +2110,22 @@ $('#lseal').innerHTML=lamb();
 route();
 initLanding();
 initCloud();
-if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').then(reg=>{reg.addEventListener('updatefound',()=>{const nw=reg.installing;nw&&nw.addEventListener('statechange',()=>{if(nw.state==='installed'&&navigator.serviceWorker.controller)toast('App atualizado. Seus dados continuam salvos.')})})}).catch(()=>{})}
+if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{})}
+/* atualização: ao voltar para o app, confere a versão publicada (número do cache em sw.js) e recarrega quando a pessoa não está no meio de nada */
+let verAt=0,verNova=0;
+function livre(){const a=document.activeElement;return !T&&!SAINDO&&!entrando&&!document.querySelector('.layer.open,#sheet.open')&&!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))}
+function aplicarVersao(){if(verNova<=BUILD||!livre())return false;let u=null;try{u=JSON.parse(sessionStorage.getItem('kordus-rl')||'null');if(u&&u.v===verNova&&Date.now()-u.at<6e5)return false;sessionStorage.setItem('kordus-rl',JSON.stringify({v:verNova,at:Date.now()}))}catch(e){return false}
+  recarregar();return true}
+async function recarregar(){try{const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(reg)await Promise.race([reg.update(),new Promise(r=>setTimeout(r,2500))])}catch(e){}try{await fetch('./',{cache:'reload'})}catch(e){}location.reload()}
+async function verVersao(manual){if(!manual&&Date.now()-verAt<6e4)return aplicarVersao();verAt=Date.now();
+  try{const m=(await (await fetch('sw.js?ver='+Date.now(),{cache:'no-store'})).text()).match(/kordus-v(\d+)/);verNova=m?+m[1]:0}catch(e){if(manual)toast('Sem internet para buscar atualização');return}
+  if(manual){if(verNova>BUILD){toast('Atualizando o app');recarregar()}else toast('Você já está na versão mais nova')}else aplicarVersao()}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')verVersao()});window.addEventListener('pageshow',e=>{if(e.persisted)verVersao()});setTimeout(verVersao,4000);setInterval(()=>{if(verNova>BUILD)aplicarVersao();else if(document.visibilityState==='visible'&&Date.now()-verAt>18e5)verVersao()},15000);
+/* iPhone, app instalado: a página às vezes nasce mais baixa que a tela, na medida da barra de status, e sobra uma faixa embaixo */
+function alturaCheia(){const el=document.documentElement;if(!(navigator.standalone===true&&matchMedia('(orientation:portrait)').matches)){el.style.removeProperty('--tela');return}
+  const d=document.createElement('div');d.style.cssText='position:fixed;top:0;height:env(safe-area-inset-top);visibility:hidden';document.body.appendChild(d);const topo=d.offsetHeight;d.remove();
+  if(topo>=20&&screen.height-innerHeight<=topo+4)el.style.setProperty('--tela',screen.height+'px');else if(topo<20)el.style.removeProperty('--tela')}
+alturaCheia();addEventListener('orientationchange',()=>setTimeout(alturaCheia,350));
 </script>
 </body>
 </html>
