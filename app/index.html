@@ -725,13 +725,13 @@ nav.tabs button{font-size:10.5px;letter-spacing:-.01em}.est-total small{font-fam
 .dob{border-bottom:1px solid var(--line)}.dose-b+.dob{margin-top:10px}.dob summary{display:flex;align-items:center;gap:12px;min-height:54px;cursor:pointer;list-style:none;font-weight:600}.dob summary::-webkit-details-marker{display:none}.dob summary::after{content:"";flex:0 0 8px;height:8px;border-right:1.5px solid #6B6B6B;border-bottom:1.5px solid #6B6B6B;transform:rotate(45deg) translate(-2px,-2px);transition:transform .25s}.dob[open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}
 .dob .dv{margin-left:auto;font-weight:400;font-size:13.5px;color:#5E5E5E;text-align:right}.dob .dv.al{color:#B52A08;font-weight:600}.dob-c{padding:2px 0 18px}.dob .slider{margin-top:18px}.dob .slider .ends{align-items:baseline}.dob .slider .now{font-size:20px;color:var(--ink)}.dob .changes:empty{display:none}.dob .changes{margin-top:14px}
 #timer{transition:transform .45s cubic-bezier(.2,.75,.2,1),background .35s,color .35s}
-#timer .tt{font-size:15px;color:#A8A8A8}#timer .tt b{color:var(--bone);font-weight:600}#timer .prog{margin:10px 20px 0}
+#timer .tt{font-size:15px;color:#A8A8A8}#timer .tt b{color:var(--bone);font-weight:600}#timer .prog{margin:10px 20px 0}#timer .prog span{flex:1;min-width:0;text-align:center}#timer .prog i{display:block}#timer .prog em{display:block;font-style:normal;font-size:12.5px;margin-top:7px;color:#9A9A9A;white-space:nowrap}#timer .prog .on em{color:var(--bone);font-weight:700}#timer.agua .prog em,#timer.agua .prog .on em{color:var(--ink)}
 .tmain{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px 28px}.tmain [hidden],.tnext[hidden]{display:none}
 .tk{font-size:17px;font-weight:600;color:#C8C8C8}.tbig{font-size:min(46vw,23vh,190px);line-height:.95;font-weight:500;letter-spacing:-.055em;margin:6px 0 14px}.tbig.seg-u::after{content:'s';font-size:.26em;letter-spacing:0;font-weight:500;margin-left:.12em}.tmain h2{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.08;letter-spacing:-.01em}.tn{font-size:15px;color:#B5B5B5;margin-top:10px;max-width:30ch}
-.tnext{text-align:center;color:#A8A8A8;font-size:14px;padding:0 24px 18px}
+.tnext{text-align:center;color:#A8A8A8;font-size:14px;margin:0 20px 18px;padding-top:14px;border-top:1px solid #2E2E2E}.tnext [hidden]{display:none}.tnext .nx-t{font-family:var(--serif);font-size:27px;line-height:1.15;color:var(--bone);margin:2px 0}#timer.agua .tnext{border-color:rgba(10,10,10,.3)}#timer.agua .nx-t{color:var(--ink)}
 #timer .tctrl{grid-template-columns:52px 1fr 52px;gap:14px;padding:0 20px calc(20px + env(safe-area-inset-bottom))}#timer .tctrl .iconbtn{width:52px;height:52px}#timer .play{min-height:58px}#timer .play.pause{background:#242424;color:var(--bone)}
 #timer.agua{background:var(--agnus);color:var(--ink)}#timer.agua .tk,#timer.agua .tn,#timer.agua .tnext,#timer.agua .tt,#timer.agua .tt b{color:var(--ink)}#timer.agua .iconbtn{border-color:rgba(10,10,10,.45)}#timer.agua .prog i{background:rgba(10,10,10,.25)}#timer.agua .prog i b{background:var(--ink)}#timer.agua .play.pause{background:var(--ink);color:var(--bone)}
-@media (max-height:600px){.tmain h2{font-size:27px}.tbig{margin:2px 0 8px}}
+@media (max-height:600px){.tnext{padding-top:8px;margin-bottom:10px}.tnext .nx-t{font-size:22px}.tbig{font-size:min(38vw,18vh)}.tmain h2{font-size:27px}.tbig{margin:2px 0 8px}}
 /* sem faixa clara: o fundo da página acompanha a tela aberta, e o app instalado ocupa a altura toda */
 @media (max-width:480px){html,body{background:var(--bone)}html:has(.layer.dark.open),html:has(.layer.dark.open) body,html:has(.ob.open),html:has(.ob.open) body,html:has(.landing:not(.gone)),html:has(.landing:not(.gone)) body{background:#0A0A0A}html:has(#timer.agua.open),html:has(#timer.agua.open) body{background:var(--agnus)}#app{box-shadow:none}}
 @media (display-mode:standalone){html,body,#app{height:100vh}}
@@ -834,7 +834,7 @@ let CASA=null,lastCasaSnap='',casaT=0,casaCh=null,SB=null,USER=null,RADAR=[],MAR
 const KEY='agnus-coffee-v1';
 const DEF={onboarded:false,methods:['v60'],scale:'tem',palate:0,grinder:'comandante',grinders:[],grinderId:null,coffeeId:'dropit-allday',diary:[],waitlist:false,events:[],encontro:{r:null,em:0},favorites:['kasuya','hoffmann-press'],caffeine:[],name:'',stock:{},casaId:null,sound:'som',myRecipes:[],subscribed:false,myCoffees:[],profile:{weight:'',height:'',preg:false},locais:[{id:'casa',nome:'Casa'}],locAtivo:'casa',cafeNotas:{},compartilhar:false,preClube:false};
 let S;
-const APP_VERSION='1.12.0',STATE_V=5;
+const APP_VERSION='1.12.1',STATE_V=5;
 /* Migrações: quando um campo mudar de formato numa atualização, adicione um passo aqui.
    Nunca apague campos antigos sem converter: assim ninguém perde dados ao atualizar. */
 const GRINDER_PRESETS=[
@@ -1415,9 +1415,9 @@ function openTimer(){
   const p=B.p;T={p,r:B.r,el:0,run:false,t0:0,base:0,done:false};
   $('#timer').innerHTML=`
   <div class="lhead"><button class="iconbtn" data-act="closeTimer" aria-label="Fechar"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><span class="tt num" aria-label="Tempo total"><b id="tc">00:00</b> / ${mmss(p.end)}</span><button class="iconbtn snd" data-act="sound" aria-label="Som do timer" id="sndBtn">${soundIcon()}</button></div>
-  <div class="prog" id="prog" aria-hidden="true">${p.steps.map(()=>'<i><b></b></i>').join('')}</div>
+  <div class="prog" id="prog" aria-hidden="true">${p.steps.map(x=>`<span><i><b></b></i><em class="num">${x.target!=null?x.target+' g':''}</em></span>`).join('')}</div>
   <div class="tmain"><p class="tk" id="tK"></p><p class="tbig num" id="tBig"></p><h2 id="stT"></h2><p class="tn" id="stN"></p></div>
-  <p class="tnext" id="nxT"></p>
+  <div class="tnext" id="nx"><p id="nxK"></p><p class="nx-t" id="nxT"></p><p id="nxM"></p></div>
   <div class="tctrl"><button class="iconbtn" data-act="tprev" aria-label="Etapa anterior"><svg class="ico" viewBox="0 0 24 24"><path d="M18 6v12l-9-6zM6 6v12"/></svg></button><button class="play" id="play" data-act="tplay">Iniciar</button><button class="iconbtn" data-act="tnext" aria-label="Próxima etapa"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6v12l9-6zM18 6v12"/></svg></button></div>`;
   $('#timer').classList.add('open');
   tick();
@@ -1440,8 +1440,12 @@ function tick(){
     set('#tK',zero?'Antes de começar':!T.run&&!T.done?'Pausado':agua?'Despeje agora':acao?'Extraindo':espera?'Aguarde':'Agora');
     set('#tBig',zero?'':q<60?String(q):mmss(q));$('#tBig').classList.toggle('seg-u',q<60);
     set('#stT',zero?(PAPEL.includes(T.r.m)?(T.r.engine==='aeroinv'?'Escalde o filtro':'Escalde o filtro e zere a balança'):'Separe tudo e zere a balança'):espera?'Depois, '+minu(nx.title):s.title);
-    set('#stN',zero?`${p.dose} g de café, moagem ${grindText(p.grind).split(',')[0].toLowerCase()}`:espera?'':s.note||'');
-    set('#nxT',zero?'Primeiro: '+minu(p.steps[0].title):espera?'':nx?'Depois: '+minu(nx.title):'Depois: provar')}
+    const prox=zero?p.steps[0]:nx,feito=zero?0:[...p.steps].slice(0,i+1).reverse().map(x=>x.target).find(x=>x!=null)||0,mais=prox&&prox.target!=null&&!prox.extract&&feito&&prox.target>feito?`Mais ${prox.target-feito} g de água`:'';
+    set('#stN',zero?`${p.dose} g de café, moagem ${grindText(p.grind).split(',')[0].toLowerCase()}`:espera?mais:s.note||'');
+    $('#nx').hidden=!!espera;
+    set('#nxK',zero?'Primeiro':nx?'Próximo, em '+mmss(Math.max(0,nx.at-el)):'Próximo');
+    set('#nxT',prox?prox.title:'Provar o café');set('#nxM',espera?'':mais);
+    const vez=espera?i+1:i;document.querySelectorAll('#prog span').forEach((e,k)=>e.classList.toggle('on',!zero&&k===vez))}
   document.querySelectorAll('#prog b').forEach((b,k)=>{const st=p.steps[k],en=p.steps[k+1]?p.steps[k+1].at:p.end;b.style.width=Math.max(0,Math.min(1,(el-st.at)/(en-st.at)))*100+'%'});
   if(T.el>=p.end&&!T.done){cue('end');speak('Pronto. Hora de provar.');T.done=true;T.run=false;$('#play').textContent='Avaliar';$('#play').classList.remove('pause');openRate();return}
   if(T.run)raf=requestAnimationFrame(tick);
