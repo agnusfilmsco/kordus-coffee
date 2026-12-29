@@ -856,7 +856,7 @@ let CASA=null,lastCasaSnap='',casaT=0,casaCh=null,SB=null,USER=null,RADAR=[],MAR
 const KEY='agnus-coffee-v1';
 const DEF={onboarded:false,methods:['v60'],scale:'tem',palate:0,grinder:'comandante',grinders:[],grinderId:null,coffeeId:'dropit-allday',diary:[],waitlist:false,events:[],encontro:{r:null,em:0},favorites:['kasuya','hoffmann-press'],caffeine:[],name:'',stock:{},casaId:null,sound:'som',myRecipes:[],subscribed:false,myCoffees:[],profile:{weight:'',height:'',preg:false},locais:[{id:'casa',nome:'Casa'}],locAtivo:'casa',cafeNotas:{},compartilhar:false,preClube:false};
 let S;
-const APP_VERSION='1.20.0',BUILD=30,STATE_V=5;
+const APP_VERSION='1.20.1',BUILD=31,STATE_V=5;
 /* Migrações: quando um campo mudar de formato numa atualização, adicione um passo aqui.
    Nunca apague campos antigos sem converter: assim ninguém perde dados ao atualizar. */
 const GRINDER_PRESETS=[
@@ -1088,7 +1088,7 @@ function stars(n){n=Math.round(n);return `<span class="stars" aria-label="${n} d
 function dayKey(t){return new Date(t).toDateString()}
 const MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 let PH=null;
-function readPhoto(file,cb,max,big){const fr=new FileReader();fr.onload=()=>{const img=new Image();img.onload=()=>{const draw=(m,q)=>{const k=Math.min(1,m/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/jpeg',q)};cb(draw(max||520,.72),big?draw(big,.9):null)};img.src=fr.result};fr.readAsDataURL(file)}
+function readPhoto(file,cb,max,big){const fr=new FileReader();fr.onload=()=>{document.querySelectorAll('#photoIn,#shelfIn').forEach(i=>{i.value=''});const img=new Image();img.onload=()=>{const draw=(m,q)=>{const k=Math.min(1,m/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/jpeg',q)};cb(draw(max||520,.72),big?draw(big,.84):null)};img.onerror=()=>toast('Não consegui abrir essa foto. Tente outra.');img.src=fr.result};fr.readAsDataURL(file)}
 let PHAI=null;
 function photoField(){return `<p class="label" style="margin:18px 0 8px">Foto do pacote</p><label class="photo-in" for="photoIn"><img id="photoPrev" alt="" ${PH?`src="${PH}"`:'hidden'}><span id="photoTxt">${PH?'Trocar foto':'+ Tirar ou escolher foto'}</span></label><input type="file" id="photoIn" accept="image/*" hidden>`}
 function locs(){return (S.locais&&S.locais.length)?S.locais:[{id:'casa',nome:'Casa'}]}
@@ -1610,8 +1610,8 @@ function renderCaf(){
   animateRings();
 }
 document.addEventListener('change',e=>{
-  if(e.target.id==='shelfIn'&&e.target.files[0])readPhoto(e.target.files[0],(u,big)=>{SH.photo=u;SH.big=big;const im=$('#shelfPrev');im.src=u;im.hidden=false;$('#shelfTxt').textContent='Trocar foto';identifyShelf()},1400,2400);
-  if(e.target.id==='photoIn'&&e.target.files[0])readPhoto(e.target.files[0],(u,big)=>{PH=u;PHAI=big;const im=$('#photoPrev');im.src=u;im.hidden=false;$('#photoTxt').textContent='Trocar foto';if($('#aiBox'))identifyPhoto()},520,2000);
+  if(e.target.id==='shelfIn'&&e.target.files[0])readPhoto(e.target.files[0],(u,big)=>{SH.photo=u;SH.big=big;const im=$('#shelfPrev');im.src=u;im.hidden=false;$('#shelfTxt').textContent='Trocar foto';identifyShelf()},1400,2000);
+  if(e.target.id==='photoIn'&&e.target.files[0])readPhoto(e.target.files[0],(u,big)=>{PH=u;PHAI=big;const im=$('#photoPrev');im.src=u;im.hidden=false;$('#photoTxt').textContent='Trocar foto';if($('#aiBox'))identifyPhoto()},520,1600);
   if(e.target.id==='photoEdit'&&e.target.files[0]){const id=e.target.dataset.id;readPhoto(e.target.files[0],u=>{S.stock[id].photo=u;save();stockDetail(id);render();uploadPhoto(id,u);toast('Foto atualizada')})}
   if(['pW','pH','pPreg'].includes(e.target.id)){S.profile={weight:$('#pW').value,height:$('#pH').value,preg:$('#pPreg').checked};save();renderCaf();toast('Limite recalculado: '+cafLimit()+' mg')}
 });
@@ -1655,7 +1655,7 @@ async function identifyPhoto(){
 Regras: use null quando algo não estiver legível; não invente marca, data ou peso. "country" é o país de origem do grão. "seller" só se o rótulo indicar loja ou cafeteria. Torra média-clara conta como "clara"; média-escura como "escura".`;
   try{
     const r=await callIA('single',PHAI||PH);AI=r||{};fillFromAI(AI);
-  }catch(e){box.innerHTML=`<p class="label">Não consegui ler o rótulo</p><p class="notes" style="margin-top:4px">${e&&e.code==='rate_limited'?'Muitas leituras seguidas. Tente de novo em instantes.':'Tente uma foto mais de frente e com luz, ou preencha abaixo.'}</p>${e&&(e.code||e.message)?`<p class="disclaim">Detalhe: ${String(e.code||'')} ${String(e.message||'').slice(0,120)}</p>`:''}`}
+  }catch(e){box.innerHTML=`<p class="label">Não consegui ler o rótulo</p><p class="notes" style="margin-top:4px">${iaErro(e,'Tente uma foto mais de frente e com luz, ou preencha abaixo.')}</p>${iaDet(e)}`}
 }
 let AI=null;
 function fillFromAI(r){AI=r;
@@ -1685,7 +1685,7 @@ async function identifyShelf(){
 Regras: um item por pacote, sem repetir; use null no que não estiver legível e não invente marca, peso ou data; "box" é o retângulo aproximado do pacote na foto. Torra média-clara conta como "clara"; média-escura como "escura".`;
   try{const r=await callIA('shelf',SH.big||SH.photo);const pk=(r&&r.packages)||[];
     SH.items=await Promise.all(pk.map(async q=>Object.assign({},q,{on:true,weight:Math.round(q.weight_g)||250,crop:await cropBox(SH.photo,q.box)})));renderShelf();
-  }catch(e){box.innerHTML=`<div class="ai-box"><p class="label">Não consegui ler a foto</p><p class="notes" style="margin-top:4px">${e&&e.code==='rate_limited'?'Muitas leituras seguidas. Tente de novo em instantes.':'Tente com mais luz e os rótulos de frente.'}</p>${e&&(e.code||e.message)?`<p class="disclaim">Detalhe: ${String(e.code||'')} ${String(e.message||'').slice(0,120)}</p>`:''}</div>`}
+  }catch(e){box.innerHTML=`<div class="ai-box"><p class="label">Não consegui ler a foto</p><p class="notes" style="margin-top:4px">${iaErro(e,'Tente com mais luz e os rótulos de frente.').replace('Sua foto ficou salva; preencha os dados à mão por enquanto.','Por enquanto, cadastre um café por vez.')}</p>${iaDet(e)}<button class="pill-btn solid" style="margin-top:12px" data-act="addCoffee">Cadastrar à mão</button></div>`}
 }
 function renderShelf(){
   const box=$('#shelfBox');if(!box)return;const its=SH.items,n=its.filter(x=>x.on).length;
@@ -1742,7 +1742,7 @@ function newRecipeSheet(){NR={m:S.methods[0]||'v60',g:6};const b=RECIPES.find(r=
 /* ---------- filme: como funciona ---------- */
 const filmeArq=()=>'media/como-funciona-5'+(matchMedia('(min-width:900px) and (min-aspect-ratio:5/4)').matches?'h':'');let FD=null;
 /* guias curtos, um por assunto. Para incluir outro: media/guia-<id>-1.mp4 e .jpg e uma linha aqui */
-const GUIAS=[{id:'estoque',v:1,t:'Todo o seu café em uma foto',d:'Fotografe os pacotes, veja o melhor momento, congele e separe por lugar.',s:31,ok:'Fotografar meu estoque',go:()=>{go('cafes');setTimeout(shelfSheet,350)},alt:'Guia de meio minuto: fotografar os pacotes, ver o melhor momento, congelar uma parte e separar por lugar'},
+const GUIAS=[{id:'estoque',v:2,t:'Todo o seu café em uma foto',d:'Fotografe os pacotes, veja o melhor momento, congele e separe por lugar.',s:31,ok:'Fotografar meu estoque',go:()=>{go('cafes');setTimeout(shelfSheet,350)},alt:'Guia de meio minuto: fotografar os pacotes, ver o melhor momento, congelar uma parte e separar por lugar'},
   {id:'casa',v:1,t:'Dividir o estoque com a casa',d:'Crie a casa, mande o código e cada preparo desconta para todos.',s:31,ok:'Dividir o estoque',go:()=>{go('cafes');setTimeout(casaSheet,350)},alt:'Guia de meio minuto: criar uma casa, enviar o código e dividir o estoque'},
   {id:'comunidade',v:1,t:'Comunidade, amigos e clube',d:'Convide amigos, repita as receitas deles e guarde seu lugar no clube.',s:28,ok:'Abrir a Comunidade',go:()=>go('clube'),alt:'Guia de meio minuto: convidar amigos, ver as receitas deles e fazer o pré-cadastro do clube'}];
 let GA=null;const guiaArq=g=>`media/guia-${g.id}-${g.v}`,guiaVisto=g=>!!(S.guias||{})[g.id];
@@ -2068,9 +2068,12 @@ async function uploadPhoto(id,dataURL){if(!SB||!USER||!dataURL||!dataURL.startsW
   try{const path=USER.id+'/'+id+'.jpg';const {error}=await SB.storage.from('pacotes').upload(path,dataToBlob(dataURL),{upsert:true,contentType:'image/jpeg',cacheControl:'3600'});if(error)throw error;
     const url=SB.storage.from('pacotes').getPublicUrl(path).data.publicUrl+'?v='+Date.now();if(S.stock[id]){S.stock[id].photo=url;save()}}catch(e){}}
 async function callIA(mode,dataURL){
-  const {data,error}=await SB.functions.invoke('ler-rotulo',{body:{mode,image:dataURL,media_type:'image/jpeg'}});
-  if(error){let code='erro',msg=error.message||'';try{const ctx=error.context&&await error.context.json();if(ctx){msg=ctx.error||msg;if(ctx.status===429)code='rate_limited'}}catch(_){}throw{code,message:msg}}
+  const {data,error}=await Promise.race([SB.functions.invoke('ler-rotulo',{body:{mode,image:dataURL,media_type:'image/jpeg'}}),new Promise(r=>setTimeout(()=>r({error:{message:'demorou'}}),100000))]);
+  if(error){let code='erro',msg=error.message||'';try{const ctx=error.context&&await error.context.json();if(ctx){msg=ctx.error||msg;if(ctx.status===429)code='rate_limited'}}catch(_){}if(msg==='sem_chave')code='desligada';else if(msg==='demorou')code='demorou';throw{code,message:msg}}
   if(data&&data.error)throw{code:'erro',message:data.error};return data}
+/* o que dizer quando a foto não foi lida */
+const iaErro=(e,dica)=>({desligada:'A leitura automática ainda não está ligada. Sua foto ficou salva; preencha os dados à mão por enquanto.',demorou:'A leitura demorou demais. Confira a internet e tente de novo.',rate_limited:'Muitas leituras seguidas. Tente de novo em instantes.'})[e&&e.code]||dica;
+const iaDet=e=>e&&!['desligada','demorou','rate_limited'].includes(e.code)&&(e.code||e.message)?`<p class="disclaim">Detalhe: ${String(e.code||'')} ${String(e.message||'').slice(0,120)}</p>`:'';
 
 /* ---------- entrada ---------- */
 let entered=false;

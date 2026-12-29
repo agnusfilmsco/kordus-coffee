@@ -8,9 +8,9 @@
 // Só aceita chamadas de quem está logado no app (JWT do Supabase).
 
 // Sem "pensar antes de responder": ler rótulo é cópia, e a espera passava do limite do servidor.
-// Se a primeira leitura falhar ou demorar, a segunda tenta com o modelo mais rápido.
-const MODEL = Deno.env.get("ANTHROPIC_MODEL") ?? "claude-sonnet-5-5";
-const RAPIDO = "claude-haiku-5-5";
+// O modelo mais barato lê primeiro; se falhar ou demorar, a segunda tentativa usa o mais forte.
+const MODEL = Deno.env.get("ANTHROPIC_MODEL") ?? "claude-haiku-5-5";
+const RESERVA = "claude-sonnet-5-5";
 const semPensar = (m: string) => m.startsWith("claude-sonnet-5-5") ? { thinking: { type: "between_tools" } } : m.startsWith("claude-haiku-5-5") ? { thinking: { type: "disabled" } } : {};
 const TESTE = "https://raw.githubusercontent.com/agnusfilmsco/kordus-coffee/main/supabase/functions/ler-rotulo/";
 const CORS = {
@@ -99,17 +99,18 @@ function base64(b: Uint8Array) { let s = ""; for (let i = 0; i < b.length; i += 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   if (req.method !== "POST") return json({ error: "use POST" }, 405);
-  if (!Deno.env.get("ANTHROPIC_API_KEY")) return json({ error: "ANTHROPIC_API_KEY não configurada" }, 500);
 
   // A foto é recebida antes de qualquer outra coisa.
   const t0 = Date.now();
   let body: { mode?: string; image?: string; media_type?: string; modelo?: string };
   try { body = await req.json(); } catch { return json({ error: "a foto não chegou inteira" }, 400); }
+  // só depois de receber a foto: responder antes deixava a conexão presa
+  if (!Deno.env.get("ANTHROPIC_API_KEY")) return json({ error: "sem_chave" }, 503);
   const mode = body.mode === "shelf" ? "shelf" : "single";
 
   if (await ehTeste(req)) {
     const f = await fetch(`${TESTE}teste-${mode}.jpg`); if (!f.ok) return json({ error: "foto de teste", status: f.status }, 500);
-    const modelo = body.modelo === "rapido" ? RAPIDO : MODEL, t = Date.now();
+    const modelo = body.modelo === "reserva" ? RESERVA : MODEL, t = Date.now();
     return json({ modelo, ...(await ler(modelo, mode, base64(new Uint8Array(await f.arrayBuffer())), "image/jpeg", 60000)), ms: Date.now() - t });
   }
 
@@ -125,7 +126,7 @@ Deno.serve(async (req) => {
   console.log("foto", mode, Math.round(image.length / 1024) + "KB", "recebida em", Date.now() - t0 + "ms");
 
   let r = await ler(MODEL, mode, image, mediaType, 50000);
-  if (!r.dados && MODEL !== RAPIDO && r.status !== 401) r = await ler(RAPIDO, mode, image, mediaType, 40000);
+  if (!r.dados && MODEL !== RESERVA && r.status !== 401) r = await ler(RESERVA, mode, image, mediaType, 40000);
   if (r.dados) return json(r.dados);
   return json({ error: r.status === 504 ? "a leitura demorou demais" : "falha na leitura", status: r.status, detalhe: r.erro }, r.status === 429 ? 429 : 502);
 });
