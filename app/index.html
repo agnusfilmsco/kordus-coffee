@@ -733,7 +733,7 @@ nav.tabs button{font-size:10.5px;letter-spacing:-.01em}.est-total small{font-fam
 @media (max-height:700px){.l-inner{margin-bottom:96px}.l-meta,.l-micro{display:none}.l-line{height:26px}.l-ver{margin-top:16px}}
 #filme{outline:none;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 0 calc(14px + env(safe-area-inset-bottom));z-index:52;visibility:hidden;transform:none;opacity:0;transition:opacity .45s,visibility .45s}#filme.open{opacity:1;visibility:visible}.fbar{height:3px;margin:0 20px;border-radius:3px;background:#2E2E2E;overflow:hidden}.fbar i{display:block;height:100%;background:var(--bone);transform:scaleX(0);transform-origin:0 50%}
 .fq{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center}.fq video{display:block;max-width:100%;max-height:100%;aspect-ratio:9/16;border-radius:18px;background:var(--bone)}.fplay{position:absolute;width:84px;height:84px;border-radius:50%;background:var(--agnus);color:var(--ink);display:grid;place-items:center}.fplay[hidden]{display:none}
-.fctl{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 20px}.fctl button{min-height:50px;border-radius:999px;border:1px solid #3A3A3A;font-size:15px;font-weight:600}.fctl button.ok{background:var(--agnus);border-color:var(--agnus);color:var(--ink)}
+#filme.larga{position:fixed;padding:28px 40px}#filme.larga .fq video{aspect-ratio:16/9}#filme.larga .fbar{margin:0}#filme.larga .fctl{grid-template-columns:200px 200px;justify-content:center}.fctl{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 20px}.fctl button{min-height:50px;border-radius:999px;border:1px solid #3A3A3A;font-size:15px;font-weight:600}.fctl button.ok{background:var(--agnus);border-color:var(--agnus);color:var(--ink)}
 .mom{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink)}.mom::before{content:"";flex:0 0 8px;height:8px;border-radius:50%;background:var(--agnus)}.mom.rest::before{background:transparent;border:1.5px solid #6B6B6B}.mom.logo::before{background:#633523}
 .mom-t{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.1;margin:8px 0 12px}.linha{position:relative;display:flex;gap:3px;height:8px;margin-bottom:12px}.linha i{background:#DCDAD6;border-radius:3px}.linha i.p{background:var(--agnus)}.linha b{position:absolute;top:-5px;width:4px;height:18px;margin-left:-2px;border-radius:2px;background:var(--ink);box-shadow:0 0 0 2px #fff}
 .mes-cta{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;background:var(--agnus);color:var(--ink);border-radius:var(--r);padding:18px;margin:12px 0 4px;font-size:14px}.mes-cta b{display:block;font-family:var(--serif);font-weight:400;font-size:27px;line-height:1.1;margin-bottom:3px}.mes-cta>span:last-child{font-size:20px}
@@ -855,7 +855,7 @@ let CASA=null,lastCasaSnap='',casaT=0,casaCh=null,SB=null,USER=null,RADAR=[],MAR
 const KEY='agnus-coffee-v1';
 const DEF={onboarded:false,methods:['v60'],scale:'tem',palate:0,grinder:'comandante',grinders:[],grinderId:null,coffeeId:'dropit-allday',diary:[],waitlist:false,events:[],encontro:{r:null,em:0},favorites:['kasuya','hoffmann-press'],caffeine:[],name:'',stock:{},casaId:null,sound:'som',myRecipes:[],subscribed:false,myCoffees:[],profile:{weight:'',height:'',preg:false},locais:[{id:'casa',nome:'Casa'}],locAtivo:'casa',cafeNotas:{},compartilhar:false,preClube:false};
 let S;
-const APP_VERSION='1.17.0',BUILD=23,STATE_V=5;
+const APP_VERSION='1.18.0',BUILD=24,STATE_V=5;
 /* Migrações: quando um campo mudar de formato numa atualização, adicione um passo aqui.
    Nunca apague campos antigos sem converter: assim ninguém perde dados ao atualizar. */
 const GRINDER_PRESETS=[
@@ -1737,8 +1737,8 @@ function newRecipeSheet(){NR={m:S.methods[0]||'v60',g:6};const b=RECIPES.find(r=
   <button class="cta dark" style="margin-top:18px" data-act="saveRecipe">Salvar receita</button>`)}
 
 /* ---------- filme: como funciona ---------- */
-const FILME='media/como-funciona-1';let FD=null;
-function filmeAbrir(depois){FD=depois||null;if(USER&&!S.filme){S.filme=1;save()}closeSheet();const e=$('#filme');
+const filmeArq=()=>'media/como-funciona-2'+(matchMedia('(min-width:900px) and (min-aspect-ratio:5/4)').matches?'h':'');let FD=null;
+function filmeAbrir(depois){FD=depois||null;if(USER&&!S.filme){S.filme=1;save()}closeSheet();const e=$('#filme'),FILME=filmeArq();e.classList.toggle('larga',FILME.endsWith('h'));
   e.innerHTML=`<div class="fbar" aria-hidden="true"><i></i></div><div class="fq"><video playsinline muted preload="auto" poster="${FILME}.jpg" src="${FILME}.mp4" aria-label="Filme de um minuto mostrando como entrar, guardar um café, escolher a receita e preparar"></video><button class="fplay" data-act="filmeToca" aria-label="Tocar" hidden><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg></button></div>
   <div class="fctl"><button data-act="filmeSom" id="fSom">Ligar o som</button><button data-act="filmeFim" id="fFim">Pular</button></div>`;
   e.classList.add('open');e.focus({preventScroll:true});const v=e.querySelector('video'),b=e.querySelector('.fbar i'),p=e.querySelector('.fplay');
