@@ -720,6 +720,10 @@ nav.tabs button{font-size:10.5px;letter-spacing:-.01em}.est-total small{font-fam
 .divi-bar{display:flex;gap:3px;height:12px;margin:12px 0 14px}.divi-bar[hidden]{display:none}.divi-bar i{display:block;min-width:0;background:#633523;border-radius:4px;transition:flex .35s}.divi-bar i.fz{background:#C9C9C7}
 #divSave[hidden]{display:none}#segOnde{grid-template-columns:1fr 1fr}#segOnde button{white-space:nowrap}.divi .f2{align-items:end}.divi label{display:flex;align-items:center;gap:5px;min-height:20px}.divi input{width:100%;min-height:48px;font-size:20px}.divi #divTot{margin-top:10px}.divi .gchips button{min-height:38px}
 .salvo{display:flex;flex-direction:column;gap:2px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 14px;font-size:13px;color:var(--ink);overflow-wrap:anywhere}.salvo span{color:#5E5E5E;font-size:12.5px}.salvo b{font-weight:600}.salvo b.al{color:#B52A08}button.salvo{margin-top:10px;min-height:44px}
+.mom{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink)}.mom::before{content:"";flex:0 0 8px;height:8px;border-radius:50%;background:var(--agnus)}.mom.rest::before{background:transparent;border:1.5px solid #6B6B6B}.mom.logo::before{background:#633523}
+.mom-t{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.1;margin:8px 0 12px}.linha{position:relative;display:flex;gap:3px;height:8px;margin-bottom:12px}.linha i{background:#DCDAD6;border-radius:3px}.linha i.p{background:var(--agnus)}.linha b{position:absolute;top:-5px;width:4px;height:18px;margin-left:-2px;border-radius:2px;background:var(--ink);box-shadow:0 0 0 2px #fff}
+.mes-cta{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;background:var(--agnus);color:var(--ink);border-radius:var(--r);padding:18px;margin:12px 0 4px;font-size:14px}.mes-cta b{display:block;font-family:var(--serif);font-weight:400;font-size:27px;line-height:1.1;margin-bottom:3px}.mes-cta>span:last-child{font-size:20px}
+.mes-prev{width:min(62%,42vh);aspect-ratio:9/16;margin:16px auto 0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}.mes-prev img{display:block;width:100%;height:100%}.mes-cor{display:flex;justify-content:center;gap:8px;margin:12px 0 14px}.mes-cor button{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1.5px solid transparent}.mes-cor button.on{border-color:var(--ink)}.mes-cor i{width:28px;height:28px;border-radius:50%;border:1px solid #BDBDBD}.cta:disabled{opacity:.5}
 .dose-b{padding:18px 16px 0}.dose-b .stepper{justify-content:center;gap:28px;text-align:center}.dose-b .stepper button{width:46px;height:46px}.dose-b .stepper .v{font-size:46px;line-height:1;min-width:104px}.dose-b #waterV{margin-top:6px}
 .trio{display:grid;grid-template-columns:repeat(3,1fr);margin:18px -16px 0;border-top:1px solid var(--line)}.trio div{padding:13px 6px;text-align:center;min-width:0}.trio div+div{border-left:1px solid var(--line)}.trio b{display:block;font-size:16px;font-weight:600;margin-top:2px;font-variant-numeric:tabular-nums;transition:color .3s}.trio b.flash{color:var(--agnus)}
 .dob{border-bottom:1px solid var(--line)}.dose-b+.dob{margin-top:10px}.dob summary{display:flex;align-items:center;gap:12px;min-height:54px;cursor:pointer;list-style:none;font-weight:600}.dob summary::-webkit-details-marker{display:none}.dob summary::after{content:"";flex:0 0 8px;height:8px;border-right:1.5px solid #6B6B6B;border-bottom:1.5px solid #6B6B6B;transform:rotate(45deg) translate(-2px,-2px);transition:transform .25s}.dob[open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}
@@ -834,7 +838,7 @@ let CASA=null,lastCasaSnap='',casaT=0,casaCh=null,SB=null,USER=null,RADAR=[],MAR
 const KEY='agnus-coffee-v1';
 const DEF={onboarded:false,methods:['v60'],scale:'tem',palate:0,grinder:'comandante',grinders:[],grinderId:null,coffeeId:'dropit-allday',diary:[],waitlist:false,events:[],encontro:{r:null,em:0},favorites:['kasuya','hoffmann-press'],caffeine:[],name:'',stock:{},casaId:null,sound:'som',myRecipes:[],subscribed:false,myCoffees:[],profile:{weight:'',height:'',preg:false},locais:[{id:'casa',nome:'Casa'}],locAtivo:'casa',cafeNotas:{},compartilhar:false,preClube:false};
 let S;
-const APP_VERSION='1.13.0',BUILD=19,STATE_V=5;
+const APP_VERSION='1.14.0',BUILD=20,STATE_V=5;
 /* Migrações: quando um campo mudar de formato numa atualização, adicione um passo aqui.
    Nunca apague campos antigos sem converter: assim ninguém perde dados ao atualizar. */
 const GRINDER_PRESETS=[
@@ -1043,11 +1047,25 @@ function stockList(){return Object.keys(S.stock||{}).filter(id=>coffeeById(id)).
 function frG(st){const l=Math.max(0,Math.round(st.left||0));return Math.min(l,Math.max(0,Math.round(st.frozenG!=null?st.frozenG:st.frozen?l:0)))}
 function pacG(st){return Math.max(0,Math.round(st.left||0))-frG(st)}
 function soFrz(st){return frG(st)>0&&pacG(st)<=0}
-function setFrz(st,g){const antes=frG(st);st.frozenG=Math.min(Math.max(0,Math.round(st.left||0)),Math.max(0,Math.round(g||0)));if(!st.frozenG)st.frozenAt=null;else if(!antes||!st.frozenAt)st.frozenAt=Date.now();st.frozen=soFrz(st);return st}
+/* momento do café: dias desde a torra, com o relógio parado enquanto está congelado. Faixas para café filtrado, por torra: descanso até a, no ponto até b */
+const JANELA={clara:[14,50],media:[7,40],escura:[4,28]},DIA=864e5;
+function idadePac(st){return st.roastDate?Math.max(0,Math.floor((Date.now()-new Date(st.roastDate+'T12:00'))/DIA+.5)-(st.pausa||0)):null}
+function idadeCafe(st){if(!st.roastDate)return null;if(!soFrz(st))return idadePac(st);return st.frozenIdade!=null?st.frozenIdade:st.frozenAt?Math.max(0,Math.floor((st.frozenAt-new Date(st.roastDate+'T12:00'))/DIA+.5)):null}
+function momento(st,c){const n=idadeCafe(st);if(n==null||!(st.left>0)||!c)return null;const [a,b]=JANELA[c.roast]||JANELA.media,fz=soFrz(st),em=k=>new Date(Date.now()+k*DIA).toLocaleDateString('pt-BR',{day:'numeric',month:'long'});
+  const k=n<a?'rest':n<=b?'ponto':'logo',nome={rest:'Descansando',ponto:'No ponto',logo:'Beba logo'}[k];
+  return{k,n,a,b,fz,nome,txt:fz?(k==='rest'?'Congelado antes do ponto. O relógio está parado.':k==='ponto'?'Congelado no ponto. O relógio está parado.':'Congelado depois do ponto. O relógio está parado.'):k==='rest'?`Fica no ponto em ${a-n} dia${a-n===1?'':'s'}, ${em(a-n)}.`:k==='ponto'?`Melhor até ${em(b-n)}.`:'O sabor vai caindo daqui em diante. Ainda dá um bom café gelado.'}}
+function momentoTag(st,c){const m=momento(st,c);return m?`<span class="mom ${m.k}">${m.fz?'Congelado, '+m.nome.toLowerCase():m.nome}</span>`:''}
+function momentoBloco(id){const st=S.stock[id],c=coffeeById(id);if(!(st.left>0))return'';const m=momento(st,c),fim=m?m.b+14:1,x=m?Math.min(97,Math.max(3,m.n/fim*100)):0;
+  return `<div class="block"><div class="sec-h" style="margin:0"><p class="label" style="color:var(--ink)">Melhor momento</p>${m?`<span class="notes" style="margin:0">Dia ${m.n}${m.fz?', parado':''}</span>`:''}</div>
+  ${m?`<h4 class="mom-t">${m.nome}</h4><div class="linha" aria-hidden="true"><i style="flex:${m.a}"></i><i class="p" style="flex:${m.b-m.a}"></i><i style="flex:14"></i><b style="left:${x}%"></b></div><p class="notes">${m.txt}</p>`:`<p class="notes" style="margin-top:6px">${st.roastDate?'Congelado sem data registrada.':'Informe a data de torra, que vem no pacote, e o app avisa quando o café está no ponto.'}</p>`}
+  <div class="field" style="margin-top:14px"><label for="torraEm">Data de torra</label><input class="txt" id="torraEm" data-id="${id}" type="date" max="${isoHoje()}" value="${st.roastDate||''}"></div>${m?'<p class="notes" style="margin-top:8px">Estimativa para café filtrado, conforme a torra. Seu paladar decide.</p>':''}</div>`}
+function isoHoje(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+document.addEventListener('change',e=>{if(e.target.id!=='torraEm')return;const id=e.target.dataset.id,st=S.stock[id],v=e.target.value;if(!st||v>isoHoje())return;st.roastDate=v||null;st.pausa=0;st.frozenIdade=null;save();stockDetail(id);render();toast(v?'Data de torra salva':'Data de torra removida')});
+function setFrz(st,g){const antes=frG(st);if(st.frozen&&st.frozenAt&&Math.max(0,Math.round(g||0))<Math.round(st.left||0)&&st.left>0)st.pausa=Math.max(0,st.roastDate?Math.round((Date.now()-new Date(st.roastDate+'T12:00'))/DIA)-(idadeCafe(Object.assign({},st,{frozenG:st.left}))||0):0);if(!antes&&g>0)st.frozenIdade=idadePac(st);st.frozenG=Math.min(Math.max(0,Math.round(st.left||0)),Math.max(0,Math.round(g||0)));if(!st.frozenG){st.frozenAt=null;st.frozenIdade=null}else if(!antes||!st.frozenAt)st.frozenAt=Date.now();st.frozen=soFrz(st);return st}
 function descontar(st,g,doFrz){const F=frG(st),P=pacG(st),tf=Math.min(F,doFrz?g:Math.max(0,g-P));st.left=Math.max(0,st.left-g);return setFrz(st,F-tf)}
 function ondeTxt(st){const F=frG(st),P=pacG(st);return F&&P?`${P} g no pacote · ${F} g congelados`:F?`${F} g congelados`:torradoHa(st.roastDate)}
 const FLOCO='<svg class="ico" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5"/></svg>';
-function isFresh(x){return x.st.roastDate&&!soFrz(x.st)&&(Date.now()-new Date(x.st.roastDate+'T12:00'))/864e5<=30}
+function isFresh(x){const m=momento(x.st,x.c);return !!m&&m.k==='ponto'}
 function stars(n){n=Math.round(n);return `<span class="stars" aria-label="${n} de 5">${'★'.repeat(n)}<i>${'★'.repeat(5-n)}</i></span>`}
 function dayKey(t){return new Date(t).toDateString()}
 const MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
@@ -1132,6 +1150,7 @@ const VIEWS={
       <div class="card"><p class="label">Esta semana</p><p class="big" style="margin-top:16px">${week}<small> preparos</small></p><button class="mini-btn" data-act="tab" data-id="diario">Ver diário</button></div>
       ${(()=>{const it=stockList(),op=it.filter(x=>x.si.left>0),tot=op.reduce((a,x)=>a+x.si.left,0);return `<button class="card" style="text-align:left" data-act="tab" data-id="cafes"><p class="label">Estoque</p><p class="big" style="margin-top:16px">${tot}<small> g</small></p><p class="notes">${op.length} pacote${op.length===1?'':'s'} aberto${op.length===1?'':'s'}</p></button>`})()}
     </section>
+    ${mesVez()?`<section class="sec">${mesCard(mesVez())}</section>`:''}
     ${recsBlock()}
     <section class="sec"><div class="club-teaser">
       <span class="tag red">${lockIco()} Em breve</span>
@@ -1190,6 +1209,7 @@ const VIEWS={
     return `
     <h1 class="page-title">Diário</h1>
     <p class="lede">Cada xícara é um take. Anote, compare e repita o que deu certo.</p>
+    ${mesCard(mesesProntos()[0])}
     ${real?'':'<button class="addbtn" data-act="demo">Ver o app com dados de exemplo</button>'}
     <div class="msum"><div class="msum-top"><p class="label">Em ${MESES[m]}</p><p class="big">${cur.length}<small> preparos</small></p>${real?`<span class="notes">${diff===0?'igual a '+MESES[pm]:(diff>0?'↗ '+diff+' a mais':'↘ '+(-diff)+' a menos')+' que em '+MESES[pm]}</span>`:''}</div>
       <p class="notes" style="margin-top:8px">Mais usado: <b style="color:var(--ink)">${top?METHODS[top[0]]:'—'}</b> &nbsp; Melhor nota: <b style="color:var(--ink)">${best!=null?best+',0':'—'}</b></p></div>
@@ -1240,10 +1260,10 @@ function estoqueView(){
   <button class="casa-cta" data-act="casa">${CASA?`<span class="label" style="color:var(--agnus)">Estoque da casa</span><b>${CASA.nome}</b><span class="notes">${CASA.membros.length} pessoa${CASA.membros.length>1?'s':''} · cada preparo desconta para todos</span>`:`<span class="label">Família, amigos, escritório</span><b>Dividir o estoque com a casa</b><span class="notes">Todo mundo vê o que tem, o que acabou e o que está congelado.</span>`}<span class="arrow" aria-hidden="true">→</span></button>
   <button class="shelf-cta" data-act="shelf"><span class="shelf-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 32 32"><path d="M5 10h4l2-3h10l2 3h4v15H5z"/><circle cx="16" cy="17" r="5"/></svg></span><span><b>Fotografe seu estoque</b><span class="notes" style="display:block">Uma foto de todos os pacotes. O app identifica cada café e cadastra de uma vez.</span></span></button>
   <div class="est-hero"><div><p class="label">${estLoc==='todos'?'Estoque total':'Estoque · '+locNome(estLoc)}</p><p class="est-total num">${total}<small> g</small></p><p class="est-sub">${open.length} pacote${open.length===1?'':'s'} aberto${open.length===1?'':'s'}${fin?' · '+fin+' finalizado'+(fin>1?'s':''):''}</p>${(fz=>fz?`<p class="est-sub">${total-fz} g no pacote · ${fz} g congelados</p>`:'')(open.reduce((a,x)=>a+frG(x.st),0))}</div>${lamb()}</div>${SB?`<button class="salvo" data-act="login" data-salvo>${salvoTxt()}</button>`:''}
-  <div class="filters" style="margin-top:14px">${[['todos','Todos'],['disponiveis','Disponíveis'],['finalizados','Finalizados'+(fin?' ('+fin+')':'')],['frescos','Frescos'],['congelados','Congelados']].map(([k,n])=>`<button class="f ${estFilter===k?'on':''}" data-act="efilter" data-id="${k}">${n}</button>`).join('')}</div>
+  <div class="filters" style="margin-top:14px">${[['todos','Todos'],['disponiveis','Disponíveis'],['finalizados','Finalizados'+(fin?' ('+fin+')':'')],['frescos','No ponto'],['congelados','Congelados']].map(([k,n])=>`<button class="f ${estFilter===k?'on':''}" data-act="efilter" data-id="${k}">${n}</button>`).join('')}</div>
   ${list.length?`<div class="sgrid">${list.map(x=>`<button class="scard ${x.si.left<=0?'done':''}" data-act="stockDetail" data-id="${x.id}">
     <span class="sphoto">${x.st.photo?`<img src="${x.st.photo}" alt="Pacote de ${x.c.name}">`:bagFor(x.c)+'<span class="addph">+ Foto</span>'}<span class="wbadge ${x.si.left>0&&x.si.low?'warn':''}">${x.si.left>0&&x.si.low?'⚠ ':''}${x.si.left>0?x.si.left+'g':'Acabou'}</span>${frG(x.st)?`<span class="frz">${FLOCO}</span>`:''}</span>
-    <span class="sinfo"><span class="cname">${x.c.name}</span><span class="label">${x.c.brand}</span><span class="notes">${ondeTxt(x.st)}</span>${cafeNota(x.id)?`<span class="mini-stars" aria-label="Nota ${cafeNota(x.id)} de 5">${'★'.repeat(cafeNota(x.id))}</span>`:''}${multi&&estLoc==='todos'?`<span class="loc-pill">${locNome(stLoc(x.st),x.st)}</span>`:''}</span></button>`).join('')}</div>`
+    <span class="sinfo"><span class="cname">${x.c.name}</span><span class="label">${x.c.brand}</span>${momentoTag(x.st,x.c)}${frG(x.st)&&!soFrz(x.st)||!momento(x.st,x.c)?`<span class="notes">${ondeTxt(x.st)}</span>`:''}${cafeNota(x.id)?`<span class="mini-stars" aria-label="Nota ${cafeNota(x.id)} de 5">${'★'.repeat(cafeNota(x.id))}</span>`:''}${multi&&estLoc==='todos'?`<span class="loc-pill">${locNome(stLoc(x.st),x.st)}</span>`:''}</span></button>`).join('')}</div>`
   :`<div class="empty"><p>${items.length?'Nenhum café com esse filtro.':'Seu estoque está vazio. Cadastre o pacote que está na sua casa: foto, peso e data de torra.'}</p>${items.length?'':'<button class="pill-btn solid" data-act="addCoffee">+ Novo café</button>'}</div>`}
   ${items.length?'':'<button class="link" style="display:block;margin:16px auto" data-act="demo">Ver com dados de exemplo</button>'}`;
 }
@@ -1411,6 +1431,11 @@ function updateBrew(first){
 document.addEventListener('toggle',e=>{const d=e.target;if(!d.dataset||!d.dataset.dob||!B)return;if(d.open){B.ab=d.dataset.dob;document.querySelectorAll('#brew .dob[open]').forEach(x=>{if(x!==d)x.open=false})}else if(B.ab===d.dataset.dob)B.ab=null},true);
 /* ---------- timer: uma ação, um número, o que vem depois ---------- */
 let T=null,raf=0;
+/* tela sempre acesa durante o preparo; o sistema solta a trava quando o app sai da frente, por isso ela é pedida de novo na volta */
+let luz=null;
+async function acender(){if(!T||luz||!navigator.wakeLock||document.visibilityState!=='visible')return;try{const l=await navigator.wakeLock.request('screen');if(!T){l.release();return}luz=l;l.addEventListener('release',()=>{if(luz===l)luz=null})}catch(e){}}
+function apagar(){const l=luz;luz=null;if(l)l.release().catch(()=>{})}
+document.addEventListener('visibilitychange',acender);
 function openTimer(){
   const p=B.p;T={p,r:B.r,el:0,run:false,t0:0,base:0,done:false};
   $('#timer').innerHTML=`
@@ -1420,7 +1445,7 @@ function openTimer(){
   <div class="tnext" id="nx"><p id="nxK"></p><p class="nx-t" id="nxT"></p><p id="nxM"></p></div>
   <div class="tctrl"><button class="iconbtn" data-act="tprev" aria-label="Etapa anterior"><svg class="ico" viewBox="0 0 24 24"><path d="M18 6v12l-9-6zM6 6v12"/></svg></button><button class="play" id="play" data-act="tplay">Iniciar</button><button class="iconbtn" data-act="tnext" aria-label="Próxima etapa"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6v12l9-6zM18 6v12"/></svg></button></div>`;
   $('#timer').classList.add('open');
-  tick();
+  tick();acender();
 }
 function curIdx(el){const s=T.p.steps;let i=0;for(let k=0;k<s.length;k++)if(s[k].at<=el)i=k;return i}
 const PAPEL=['v60','chemex','kalita','melitta','aeropress'];
@@ -1460,7 +1485,7 @@ function cue(k){const m=S.sound||'som';if(m==='mudo')return;
   else if(k==='end'){tone(784,.2,.3);tone(988,.2,.3,.18);tone(1319,.45,.3,.36);try{navigator.vibrate&&navigator.vibrate([200,80,200,80,300])}catch(e){}}}
 function speak(t){if((S.sound||'som')!=='voz'||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/(\d+) g\b/g,'$1 gramas'));u.lang='pt-BR';u.rate=1.02;speechSynthesis.speak(u)}catch(e){}}
 function soundIcon(){const m=S.sound||'som';return m==='mudo'?'<svg class="ico" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="m17 9 4 6m0-6-4 6"/></svg>':m==='voz'?'<svg class="ico" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M18.5 6.5a8 8 0 0 1 0 11"/></svg>':'<svg class="ico" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg>'}
-function setPlay(run){if(run)audio();T.run=run;if(run){T.t0=performance.now();T.base=T.el}else{T.base=T.el}const b=$('#play');b.textContent=run?'Pausar':(T.el>0?'Continuar':'Iniciar');b.classList.toggle('pause',run);cancelAnimationFrame(raf);tick()}
+function setPlay(run){if(run)audio();acender();T.run=run;if(run){T.t0=performance.now();T.base=T.el}else{T.base=T.el}const b=$('#play');b.textContent=run?'Pausar':(T.el>0?'Continuar':'Iniciar');b.classList.toggle('pause',run);cancelAnimationFrame(raf);tick()}
 function jump(to){T.el=Math.max(0,Math.min(T.p.end,to));T.base=T.el;T.t0=performance.now();T.done=false;cancelAnimationFrame(raf);tick()}
 
 /* ---------- folhas ---------- */
@@ -1694,6 +1719,40 @@ function newRecipeSheet(){NR={m:S.methods[0]||'v60',g:6};const b=RECIPES.find(r=
   <p class="disclaim">O passo a passo segue o método escolhido e continua ajustável por doçura, corpo e torra.</p>
   <button class="cta dark" style="margin-top:18px" data-act="saveRecipe">Salvar receita</button>`)}
 
+/* ---------- seu mês em café ---------- */
+let MES=null,MESB=null;
+function mesDados(ano,mes){const d=(S.diary||[]).filter(x=>{const t=new Date(x.at);return t.getFullYear()===ano&&t.getMonth()===mes});if(d.length<3)return null;
+  const top=k=>{const c={},n={};d.forEach(x=>{const v=k(x);if(v==null)return;c[v]=(c[v]||0)+1;n[v]=(n[v]||0)+(+x.rate||0)});return Object.keys(c).sort((a,b)=>c[b]-c[a]||n[b]-n[a])[0]};
+  const caf=coffeeById(top(x=>coffeeById(x.c)?x.c:null)),met=top(x=>{const r=recipeById(x.r);return r?r.m:null}),agua=d.reduce((a,x)=>a+(+x.water||0),0),hs=d.map(x=>new Date(x.at).getHours()),man=hs.filter(h=>h<12).length,tar=hs.filter(h=>h>=12&&h<18).length,noi=d.length-man-tar;
+  return{ano,mes,n:d.length,cafe:caf,metodo:met?METHODS[met]:null,cafes:new Set(d.map(x=>x.c)).size,gramas:Math.round(d.reduce((a,x)=>a+(+x.dose||0),0)),litros:agua/1000,turno:man>=tar&&man>=noi?'manhã':tar>=noi?'tarde':'noite'}}
+function mesesProntos(){const h=new Date(),o=[];for(let i=0;i<12;i++){const d=new Date(h.getFullYear(),h.getMonth()-i,1),m=mesDados(d.getFullYear(),d.getMonth());if(m)o.push(m)}return o}
+function mesVez(){const h=new Date(),d=h.getDate(),ini=d<=7?new Date(h.getFullYear(),h.getMonth()-1,1):d>=27?h:null;return ini?mesDados(ini.getFullYear(),ini.getMonth()):null}
+function mesCard(m){return m?`<button class="mes-cta" data-act="mes" data-id="${m.ano}-${m.mes}"><span><b>Seu ${MESES[m.mes]} em café</b><span>${m.n} preparos, pronto para postar</span></span><span aria-hidden="true">→</span></button>`:''}
+const CORES={laranja:['#F43A0F','#0A0A0A','papel','#0A0A0A'],preto:['#0A0A0A','#F6F4F0','laranja','#F6F4F0'],papel:['#F6F4F0','#0A0A0A','laranja','#0A0A0A']};
+function carga(src){return new Promise((ok,er)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=er;i.src=src})}
+async function mesArte(m,cor){const W=1080,H=1920,X=90,[bg,fg,o,pal]=CORES[cor],c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),SF="'Instrument Serif'",SA="'Instrument Sans'";
+  await Promise.all([document.fonts.load('100px '+SF),document.fonts.load('400 40px '+SA),document.fonts.load('600 40px '+SA)]);
+  const [io,ip]=await Promise.all([carga(`brand/kordus-o-${cor==='laranja'?'preto':o}.svg`),carga(`brand/kordus-palavra-${cor==='preto'?'papel':'preto'}.svg`)]);
+  g.fillStyle=bg;g.fillRect(0,0,W,H);g.fillStyle=fg;g.textBaseline='alphabetic';
+  const cabe=(t,font,max,px)=>{let k=px;do{g.font=k+'px '+font;if(g.measureText(t).width<=max)break;k-=4}while(k>40);return k};
+  const mm=MESES[m.mes];g.font='92px '+SF;g.fillText(mm.charAt(0).toUpperCase()+mm.slice(1),X,330);
+  const wO=132;g.drawImage(io,W-X-wO,222,wO,wO*400/336);
+  const nt=String(m.n);let k=cabe(nt,SF,W-2*X,760);g.font=k+'px '+SF;const bx=g.measureText(nt);g.fillText(nt,X-(bx.actualBoundingBoxLeft<0?-bx.actualBoundingBoxLeft:0),960);
+  g.font='600 52px '+SA;g.fillText('cafés preparados',X,1052);
+  const lin=[[m.cafe?m.cafe.name:null,m.cafe?'o mais preparado':''],[m.metodo,'método favorito'],[m.cafes>1?m.cafes+' cafés diferentes':(m.litros.toFixed(1).replace('.',',')+' litros'),m.cafes>1?m.gramas+' g no moedor':'de café passado']].filter(x=>x[0]);let y=1160;
+  lin.forEach(([a,b])=>{g.globalAlpha=.28;g.fillRect(X,y,W-2*X,2);g.globalAlpha=1;let kk=cabe(a,SF,W-2*X,76);g.font=kk+'px '+SF;g.fillText(a,X,y+88);g.font='400 34px '+SA;g.fillText(b,X,y+138);y+=172});
+  const wP=300;g.drawImage(ip,X,1690+6,wP,wP*400/2044);g.font='400 32px '+SA;g.textAlign='right';g.fillText('Mais '+m.turno+' do que o resto do dia',W-X,1742);g.textAlign='left';return c}
+async function mesSheet(ano,mes,cor){const m=mesDados(ano,mes);if(!m)return;const outros=mesesProntos();MES={ano,mes,cor:cor||(MES&&MES.cor)||'laranja'};MESB=null;const eu=MES;
+  if(!$('#mesPrev'))sheet('<div id="mesBox"></div>');
+  $('#sheet').querySelector('#mesBox')||sheet('<div id="mesBox"></div>');
+  $('#mesBox').innerHTML=`<h3>Seu ${MESES[mes]} em café</h3>${outros.length>1?`<div class="gchips" style="margin-top:10px">${outros.slice(0,4).map(x=>`<button class="${x.mes===mes&&x.ano===ano?'on':''}" data-act="mes" data-id="${x.ano}-${x.mes}">${MESES[x.mes]}</button>`).join('')}</div>`:''}
+  <div class="mes-prev" id="mesPrev" style="background:${CORES[MES.cor][0]}"></div>
+  <div class="mes-cor" role="group" aria-label="Cor da imagem">${Object.keys(CORES).map(k=>`<button class="${k===MES.cor?'on':''}" data-act="mesCor" data-id="${k}" aria-label="${k}"><i style="background:${CORES[k][0]}"></i></button>`).join('')}</div>
+  <button class="cta dark" id="mesGo" data-act="mesShare" disabled>Compartilhar</button>`;
+  try{const c=await mesArte(m,MES.cor);const b=await new Promise(r=>c.toBlob(r,'image/png'));if(MES!==eu||!$('#mesPrev'))return;MESB=b;const im=new Image();im.alt=`${m.n} cafés preparados em ${MESES[mes]}`;im.src=URL.createObjectURL(b);im.onload=()=>URL.revokeObjectURL(im.src);$('#mesPrev').replaceChildren(im);$('#mesGo').disabled=false}catch(e){toast('Não consegui montar a imagem. Tente de novo.')}}
+function mesShare(){if(!MESB)return;const nome=`Kordus ${MESES[MES.mes]} ${MES.ano}.png`,file=new File([MESB],nome,{type:'image/png'});track('mes_compartilhado',{mes:MES.ano+'-'+(MES.mes+1),cor:MES.cor});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file]}).catch(e=>{if(e&&e.name!=='AbortError')mesBaixar(nome)})}else mesBaixar(nome)}
+function mesBaixar(nome){const a=document.createElement('a');a.href=URL.createObjectURL(MESB);a.download=nome;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast('Imagem salva')}
 /* ---------- detalhe do pacote ---------- */
 function divBloco(id){const st=S.stock[id],F=frG(st),P=pacG(st),T=F+P;
   return `<div class="block divi"><p class="label" style="color:var(--ink)">Pacote e congelador</p>
@@ -1711,6 +1770,7 @@ function stockDetail(id){
   const c=coffeeById(id),st=S.stock[id],si=stockInfo(id),ex=S.diary.map((x,i)=>[x,i]).filter(([x])=>x.c===id).reverse();
   const n=ex.length,av=k=>n?ex.reduce((a,[x])=>a+(+x[k]||0),0)/n:0;
   sheet(`<div class="sd-head"><label class="sd-photo" for="photoEdit">${st.photo?`<img src="${st.photo}" alt="">`:bagFor(c)}<span>${st.photo?'Alterar foto':'Adicionar foto'}</span></label><div><p class="label">${c.brand}</p><h3 style="margin:2px 0">${c.name}</h3><p class="notes">${si.left>0?si.left+' de '+si.total+' g':'Pacote finalizado'} · ${torradoHa(st.roastDate)}</p></div></div>
+  ${momentoBloco(id)}
   ${divBloco(id)}
   <div class="block"><p class="label" style="color:var(--ink)">Sua nota para este café</p>${notaPick(id)}</div>
   <div class="block"><p class="label" style="color:var(--ink)">Onde está</p><div class="gchips" style="margin-top:8px">${locs().map(l=>`<button class="${stLoc(st)===l.id?'on':''}" data-act="moveLoc" data-id="${id}" data-loc="${l.id}">${l.nome}</button>`).join('')}<button data-act="locSheet">+ Novo local</button></div></div>
@@ -2015,7 +2075,7 @@ document.addEventListener('click',e=>{
     case'eqScale':S.scale=id;save();segOn('#eqS',id);break;
     case'eqMethod':{const i=S.methods.indexOf(id);i>=0?S.methods.splice(i,1):S.methods.push(id);if(!S.methods.length)S.methods=['v60'];save();el.classList.toggle('on',S.methods.includes(id));break}
     case'startTimer':openTimer();break;
-    case'closeTimer':cancelAnimationFrame(raf);T=null;$('#timer').classList.remove('open');closeSheet();break;
+    case'closeTimer':cancelAnimationFrame(raf);T=null;apagar();$('#timer').classList.remove('open');closeSheet();break;
     case'casa':casaSheet();break;
     case'casaCriar':criarCasa();break;
     case'casaEntrar':entrarCasa();break;
@@ -2031,7 +2091,7 @@ document.addEventListener('click',e=>{
     case'saveTake':{const p=T.p,obs=(($('#takeObs')||{}).value||'').trim()||null;S.diary.push({n:S.diary.length+1,r:T.r.id,c:S.coffeeId,dose:p.dose,water:p.water,temp:p.temp,ratio:p.ratio,rate:R.rate,tags:R.tags,pct:R.pct||100,obs,loc:S.locAtivo,at:Date.now(),roast:B.roast,sweet:B.sweet,body:B.body,grinder:curGrinder()?curGrinder().name:null,grindUsed:curGrinder()&&B.grindUsed!=null?+B.grindUsed:null});track('preparo',{receita:T.r.id,receita_nome:T.r.name,cafe_nome:(c=>c?c.brand+' · '+c.name:null)(coffeeById(S.coffeeId)),metodo:T.r.m,cafe:S.coffeeId,dose:p.dose,nota:R.rate,moedor:curGrinder()?curGrinder().name:null,moagem:B.grindUsed,moagem_nivel:Math.round(p.grind*10)/10,torra:B.roast,doce:B.sweet,corpo:B.body});
       const st=(S.stock||{})[S.coffeeId];if(st&&T.r.engine!=='cold'){const F0=frG(st),cid=S.coffeeId;descontar(st,p.dose,B.frz);const F1=frG(st);if(CASA){lastCasaSnap=casaSnap();const c1=coffeeById(S.coffeeId);SB.rpc('casa_descontar',{p_casa:CASA.id,p_cafe:S.coffeeId,p_gramas:p.dose,p_texto:`usou ${p.dose} g de ${c1?c1.name:'café'} · ${METHODS[T.r.m]}`,p_meu_nome:firstName()||'Alguém'}).then(()=>{if(F1!==F0&&S.stock[cid]){setFrz(S.stock[cid],F1);lastCasaSnap='';pushCasa()}},()=>{})}B.frz=false}
       S.caffeine.push({t:Date.now(),mg:Math.round(cafFor(T.r,p.dose,coffeeById(S.coffeeId))*(R.pct||100)/100),label:METHODS[T.r.m]+' · '+T.r.name+((R.pct||100)<100?' · '+R.pct+'%':'')});save();
-      const n=S.diary.length,T0=T.r;closeSheet();cancelAnimationFrame(raf);T=null;$('#timer').classList.remove('open');$('#brew').classList.remove('open');go('inicio');{const c0=coffeeById(S.coffeeId),s0=(S.stock||{})[S.coffeeId];toast(s0&&T0.engine!=='cold'?`−${p.dose} g de ${c0.name} · ${frG(s0)?ondeTxt(s0):'restam '+Math.round(s0.left)+' g'}`:`Take ${String(n).padStart(2,'0')} salvo`)}{const si=stockInfo(S.coffeeId);if(si&&si.low)setTimeout(()=>renewSheet(S.coffeeId),900)}break}
+      const n=S.diary.length,T0=T.r;closeSheet();cancelAnimationFrame(raf);T=null;apagar();$('#timer').classList.remove('open');$('#brew').classList.remove('open');go('inicio');{const c0=coffeeById(S.coffeeId),s0=(S.stock||{})[S.coffeeId];toast(s0&&T0.engine!=='cold'?`−${p.dose} g de ${c0.name} · ${frG(s0)?ondeTxt(s0):'restam '+Math.round(s0.left)+' g'}`:`Take ${String(n).padStart(2,'0')} salvo`)}{const si=stockInfo(S.coffeeId);if(si&&si.low)setTimeout(()=>renewSheet(S.coffeeId),900)}break}
     case'closeSheet':closeSheet();break;
     case'addcaf':{const mg=cafFor(recipeById('espresso-12'),18,coffeeById(S.coffeeId));S.caffeine.push({t:Date.now(),mg,label:'Espresso'});save();if($('#caf').classList.contains('open'))renderCaf();render();toast('+'+mg+' mg de cafeína');break}
     case'quick':{const [rid,dose]=id.split(':'),r=recipeById(rid),mg=cafFor(r,+dose,coffeeById(S.coffeeId));S.caffeine.push({t:Date.now(),mg,label:METHODS[r.m]+' · '+dose+' g'});save();renderCaf();render();toast('+'+mg+' mg de cafeína');break}
@@ -2056,7 +2116,7 @@ document.addEventListener('click',e=>{
     case'stPack':SP=+id;segOn('#stP',id);break;
     case'saveStock':{const lp=LOCPICK||S.locAtivo,old=S.stock[id];let key=id;if(old&&old.left>0&&stLoc(old)!==lp){const c0=coffeeById(id),nid=id.split('--')[0]+'--'+lp;if(!coffeeById(nid))S.myCoffees.unshift(Object.assign({},c0,{id:nid,mine:true}));key=nid}S.stock[key]=setFrz({total:SP,left:SP,at:Date.now(),roastDate:$('#stDate').value||null,photo:PH,loc:lp,locNome:locNome(lp)},+$('#stFrz').value);if(PH)uploadPhoto(key,PH);}save();closeSheet();render();if($('#brew').classList.contains('open'))renderBrew();toast('Pacote de '+(SP<1000?SP+' g':'1 kg')+' no estoque');break;
     case'renew':renewSheet(id);break;
-    case'refill':{const st=S.stock[id];st.left=st.total;st.at=Date.now();st.roastDate=null;setFrz(st,0);save();closeSheet();render();toast('Estoque renovado');break}
+    case'refill':{const st=S.stock[id];st.left=st.total;st.at=Date.now();st.roastDate=null;setFrz(st,0);st.pausa=0;save();closeSheet();render();toast('Estoque renovado');break}
     case'subscribe':S.subscribed=!S.subscribed;save();track('assinatura_interesse',{ativo:S.subscribed});if(SB&&USER)SB.from('perfis').update({assinante:S.subscribed}).eq('user_id',USER.id).then(()=>{},()=>{});renewSheet(id);render();toast(S.subscribed?'Interesse registrado. Avisaremos quando o clube abrir':'Interesse retirado');break;
     case'demo':seedDemo();break;
     case'landing':showLanding();break;
@@ -2067,6 +2127,9 @@ document.addEventListener('click',e=>{
     case'google':loginGoogle();break;
     case'emailLink':loginEmail();break;
     case'logout':logout();break;
+    case'mes':{const [a,m]=id.split('-').map(Number);mesSheet(a,m);break}
+    case'mesCor':mesSheet(MES.ano,MES.mes,id);break;
+    case'mesShare':mesShare();break;
     case'buscarVersao':verVersao(true);break;
     case'trocarConta':logout(true);break;
     case'googleUltima':{const u=ls.get('kordus-ultima');loginGoogle(u&&u.email);break}
