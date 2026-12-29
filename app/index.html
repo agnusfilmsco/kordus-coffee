@@ -338,6 +338,7 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15);background:
 
 /* timer: contagem */
 .cnt{height:0;overflow:visible;text-align:center;font-family:var(--display);font-weight:900;font-size:0;color:var(--agnus);opacity:0;transition:opacity .2s}
+.ring .cnt{opacity:1;height:auto;color:inherit}
 .cnt.on{opacity:1;font-size:15px;height:20px;letter-spacing:.06em}
 .cnt.on::before{content:"Próxima etapa em ";font-family:var(--sans);font-weight:600;color:#BDBDBD}
 .cnt.on::after{content:" s"}
@@ -862,7 +863,7 @@ let CASA=null,lastCasaSnap='',casaT=0,casaCh=null,SB=null,USER=null,RADAR=[],MAR
 const KEY='agnus-coffee-v1';
 const DEF={onboarded:false,methods:['v60'],scale:'tem',palate:0,grinder:'comandante',grinders:[],grinderId:null,coffeeId:'dropit-allday',diary:[],waitlist:false,events:[],encontro:{r:null,em:0},favorites:['kasuya','hoffmann-press'],caffeine:[],name:'',stock:{},casaId:null,sound:'som',myRecipes:[],subscribed:false,myCoffees:[],profile:{weight:'',height:'',preg:false},locais:[{id:'casa',nome:'Casa'}],locAtivo:'casa',cafeNotas:{},compartilhar:false,preClube:false};
 let S;
-const APP_VERSION='1.23.0',BUILD=34,STATE_V=5;
+const APP_VERSION='1.24.0',BUILD=35,STATE_V=5;
 /* Migrações: quando um campo mudar de formato numa atualização, adicione um passo aqui.
    Nunca apague campos antigos sem converter: assim ninguém perde dados ao atualizar. */
 const GRINDER_PRESETS=[
@@ -1602,7 +1603,7 @@ function renderCaf(){
   <div class="lbody st">
     <div style="text-align:center">${ring(mg,lim,true)}<p class="cname" style="margin-top:14px">${cafStatus(mg,lim)}</p>
       <p class="notes">${left>0?`Ainda cabem ${left} mg, cerca de ${Math.max(0,Math.floor(left/v60*10)/10).toString().replace('.',',')} V60 de 20 g`:'Você já chegou ao seu limite de hoje'}</p>
-      <div class="cups-row" style="justify-content:center;margin-top:12px" aria-hidden="true">${cupsRow(mg,lim)}</div></div>
+      <div class="cups-row" style="justify-content:center;margin-top:12px" aria-hidden="true">${cupsRow(mg,lim)}</div><button class="link" style="margin-top:14px" data-act="guia" data-id="equipamento">Ver como funciona</button></div>
     <div class="block"><div class="sec-h" style="margin:0"><p class="label">No seu corpo hoje</p><span class="label">às 23h ≈ ${cv.at23} mg</span></div>${cv.svg}
       <p class="disclaim">Estimativa com meia-vida de cerca de 5 horas. Doses de 100 mg perto da hora de dormir já podem atrapalhar o sono de alguns adultos.</p></div>
     <div class="block"><p class="label">Registrar uma xícara</p><div class="gchips">
@@ -1753,6 +1754,7 @@ const filmeArq=()=>'media/como-funciona-5'+(matchMedia('(min-width:900px) and (m
 const GUIAS=[{id:'estoque',v:3,t:'Todo o seu café em uma foto',d:'Fotografe os pacotes, veja o melhor momento, congele e separe por lugar.',s:31,ok:'Fotografar meu estoque',go:()=>{go('cafes');setTimeout(shelfSheet,350)},alt:'Guia de meio minuto: fotografar os pacotes, ver o melhor momento, congelar uma parte e separar por lugar'},
   {id:'receitas',v:1,t:'A receita do seu jeito',d:'Escolha o método, mude a quantidade, ajuste o sabor, guarde na coleção ou crie a sua.',s:34,ok:'Escolher uma receita',go:()=>go('receitas'),alt:'Guia de meio minuto: escolher o método, mudar a quantidade, ajustar o sabor, guardar na coleção e criar uma receita'},
   {id:'diario',v:1,t:'Cada xícara é um take',d:'Dê a nota, repita o que deu certo e veja a sua história no fim do mês.',s:31,ok:'Abrir o Diário',go:()=>go('diario'),alt:'Guia de meio minuto: dar nota à xícara, salvar no Diário, repetir uma receita, ver a retrospectiva do mês, ligar o aviso e compartilhar'},
+  {id:'equipamento',v:1,t:'Moagem certa e cafeína na medida',d:'Cadastre o moedor, veja a moagem de cada receita e quanto café ainda cabe no dia.',s:31,ok:'Escolher meu moedor',go:()=>{go('inicio');setTimeout(equipSheet,350)},alt:'Guia de meio minuto: cadastrar o moedor, ajustar a moagem, ver a cafeína do dia, anotar um café de fora e calcular o limite pelo peso'},
   {id:'casa',v:1,t:'Dividir o estoque com a casa',d:'Crie a casa, mande o código e cada preparo desconta para todos.',s:31,ok:'Dividir o estoque',go:()=>{go('cafes');setTimeout(casaSheet,350)},alt:'Guia de meio minuto: criar uma casa, enviar o código e dividir o estoque'},
   {id:'comunidade',v:1,t:'Comunidade, amigos e clube',d:'Convide amigos, repita as receitas deles e guarde seu lugar no clube.',s:28,ok:'Abrir a Comunidade',go:()=>go('clube'),alt:'Guia de meio minuto: convidar amigos, ver as receitas deles e fazer o pré-cadastro do clube'}];
 let GA=null;const guiaArq=g=>`media/guia-${g.id}-${g.v}`,guiaVisto=g=>!!(S.guias||{})[g.id];
@@ -1965,7 +1967,7 @@ async function sairCasa(){if(!CASA)return;await SB.rpc('sair_casa',{p_casa:CASA.
 /* ---------- equipamento ---------- */
 let EQ={unit:'cliques'};
 function equipSheet(){EQ={unit:'cliques'};const gs=S.grinders||[];
-  sheet(`<p class="label">Seu equipamento</p><h3>O que você usa em casa</h3>
+  sheet(`<p class="label">Seu equipamento</p><h3>O que você usa em casa</h3><button class="link" style="margin-top:8px" data-act="guia" data-id="equipamento">Ver como funciona</button>
   <p class="label" style="margin:16px 0 8px">Moedores</p>
   ${gs.length?`<div class="picklist">${gs.map(g=>`<div class="eq-row"><div style="flex:1"><p class="cname" style="font-size:16px">${g.name}</p><p class="notes">Escala ${fmtG(g.min)}–${fmtG(g.max)} ${g.unit} · V60 por volta de ${fmtG(g.anchor)}${g.custom?'':' · aprox.'}</p></div>${S.grinderId===g.id?'<span class="tag fill">Principal</span>':`<button class="mini-btn" data-act="eqMain" data-id="${g.id}">Principal</button>`}<button class="x" data-act="eqDel" data-id="${g.id}" aria-label="Remover">×</button></div>`).join('')}</div>`:'<p class="notes">Nenhum moedor ainda.</p>'}
   <p class="label" style="margin:18px 0 8px">Adicionar moedor</p>
