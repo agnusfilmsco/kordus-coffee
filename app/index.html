@@ -720,6 +720,13 @@ nav.tabs button{font-size:10.5px;letter-spacing:-.01em}.est-total small{font-fam
 .divi-bar{display:flex;gap:3px;height:12px;margin:12px 0 14px}.divi-bar[hidden]{display:none}.divi-bar i{display:block;min-width:0;background:#633523;border-radius:4px;transition:flex .35s}.divi-bar i.fz{background:#C9C9C7}
 #divSave[hidden]{display:none}#segOnde{grid-template-columns:1fr 1fr}#segOnde button{white-space:nowrap}.divi .f2{align-items:end}.divi label{display:flex;align-items:center;gap:5px;min-height:20px}.divi input{width:100%;min-height:48px;font-size:20px}.divi #divTot{margin-top:10px}.divi .gchips button{min-height:38px}
 .salvo{display:flex;flex-direction:column;gap:2px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 14px;font-size:13px;color:var(--ink);overflow-wrap:anywhere}.salvo span{color:#5E5E5E;font-size:12.5px}.salvo b{font-weight:600}.salvo b.al{color:#B52A08}button.salvo{margin-top:10px;min-height:44px}
+#retro{overflow:hidden;transition:transform .45s cubic-bezier(.2,.75,.2,1),visibility .45s;outline:none;--rf:var(--ink);--rs:#5E5E5E;--rl:rgba(10,10,10,.18);--rb:var(--agnus)}#retro[data-cor=laranja]{background:var(--agnus);--rs:var(--ink);--rl:rgba(10,10,10,.3);--rb:var(--ink)}#retro[data-cor=preto]{background:var(--ink);--rf:var(--bone);--rs:#B5B5B5;--rl:#2E2E2E}#retro{color:var(--rf)}
+.rprog{display:flex;gap:4px;padding:calc(10px + env(safe-area-inset-top)) 20px 0}.rprog i{flex:1;height:3px;border-radius:3px;background:var(--rl)}.rprog i.on{background:var(--rf)}#retro .lhead{padding-top:12px}#retro .lhead img{height:20px;width:auto}#retro .iconbtn{border-color:var(--rl)}
+.rmain{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;display:flex;flex-direction:column;padding:12px 24px;animation:pop .4s cubic-bezier(.2,.7,.2,1) both}.rmain::before,.rmain::after{content:"";margin:auto}.rk{font-size:16px;font-weight:600}.rbig{font-family:var(--serif);font-size:min(44vw,24vh,200px);line-height:.95;letter-spacing:-.03em;margin:6px 0 4px}.rbig small{font-size:.3em}.rmain h2{font-family:var(--serif);font-weight:400;font-size:36px;line-height:1.06;margin-top:6px}.rmain h2.rf{font-size:54px;line-height:1}.rn{font-size:15px;color:var(--rs);margin-top:12px;max-width:34ch}
+.rl,.rb{list-style:none;margin:20px 0 0;padding:0}.rl li{display:flex;align-items:center;justify-content:space-between;gap:14px;border-top:1px solid var(--rl);padding:11px 0}.rl span{min-width:0}.rl b{display:block;font-family:var(--serif);font-weight:400;font-size:23px;line-height:1.1;overflow-wrap:anywhere}.rl small{display:block;font-size:13px;color:var(--rs);margin-top:3px}.rl em,.rb em{font-style:normal;font-weight:600;white-space:nowrap}.rl em{font-size:18px}
+.rb li{display:grid;grid-template-columns:96px 1fr 26px;align-items:center;gap:10px;padding:5px 0;font-size:14px}.rb i{height:8px;border-radius:4px;background:var(--rl);overflow:hidden}.rb i b{display:block;height:100%;border-radius:4px;background:var(--rb)}.rb em{text-align:right}.rdica{margin-top:18px;border-top:1px solid var(--rl);padding-top:14px;font-size:15px;line-height:1.45}.rdica b{display:block;margin-bottom:3px}
+.rctrl{display:flex;gap:12px;padding:8px 20px calc(20px + env(safe-area-inset-bottom))}.rctrl .iconbtn{flex:0 0 56px;height:56px}.rctrl .play{flex:1;min-height:56px;background:var(--rf);color:var(--bone)}#retro[data-cor=preto] .rctrl .play{color:var(--ink)}
+@media (max-width:480px){html:has(#retro.open[data-cor=laranja]),html:has(#retro.open[data-cor=laranja]) body{background:var(--agnus)}html:has(#retro.open[data-cor=preto]),html:has(#retro.open[data-cor=preto]) body{background:#0A0A0A}}
 .mom{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink)}.mom::before{content:"";flex:0 0 8px;height:8px;border-radius:50%;background:var(--agnus)}.mom.rest::before{background:transparent;border:1.5px solid #6B6B6B}.mom.logo::before{background:#633523}
 .mom-t{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.1;margin:8px 0 12px}.linha{position:relative;display:flex;gap:3px;height:8px;margin-bottom:12px}.linha i{background:#DCDAD6;border-radius:3px}.linha i.p{background:var(--agnus)}.linha b{position:absolute;top:-5px;width:4px;height:18px;margin-left:-2px;border-radius:2px;background:var(--ink);box-shadow:0 0 0 2px #fff}
 .mes-cta{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;background:var(--agnus);color:var(--ink);border-radius:var(--r);padding:18px;margin:12px 0 4px;font-size:14px}.mes-cta b{display:block;font-family:var(--serif);font-weight:400;font-size:27px;line-height:1.1;margin-bottom:3px}.mes-cta>span:last-child{font-size:20px}
@@ -757,6 +764,7 @@ nav.tabs button{font-size:10.5px;letter-spacing:-.01em}.est-total small{font-fam
   <section class="layer dark" id="timer" aria-label="Preparo"></section>
   <section class="layer ob" id="onboard" aria-label="Boas-vindas"></section>
   <section class="layer" id="caf" aria-label="Cafeína"></section>
+  <section class="layer" id="retro" aria-label="Retrospectiva do mês" tabindex="-1"></section>
 
   <section class="landing" id="landing" aria-label="Entrada">
     <div class="l-glow"></div><div class="l-grain"></div>
@@ -838,7 +846,7 @@ let CASA=null,lastCasaSnap='',casaT=0,casaCh=null,SB=null,USER=null,RADAR=[],MAR
 const KEY='agnus-coffee-v1';
 const DEF={onboarded:false,methods:['v60'],scale:'tem',palate:0,grinder:'comandante',grinders:[],grinderId:null,coffeeId:'dropit-allday',diary:[],waitlist:false,events:[],encontro:{r:null,em:0},favorites:['kasuya','hoffmann-press'],caffeine:[],name:'',stock:{},casaId:null,sound:'som',myRecipes:[],subscribed:false,myCoffees:[],profile:{weight:'',height:'',preg:false},locais:[{id:'casa',nome:'Casa'}],locAtivo:'casa',cafeNotas:{},compartilhar:false,preClube:false};
 let S;
-const APP_VERSION='1.14.0',BUILD=20,STATE_V=5;
+const APP_VERSION='1.15.0',BUILD=21,STATE_V=5;
 /* Migrações: quando um campo mudar de formato numa atualização, adicione um passo aqui.
    Nunca apague campos antigos sem converter: assim ninguém perde dados ao atualizar. */
 const GRINDER_PRESETS=[
@@ -1726,8 +1734,36 @@ function mesDados(ano,mes){const d=(S.diary||[]).filter(x=>{const t=new Date(x.a
   const caf=coffeeById(top(x=>coffeeById(x.c)?x.c:null)),met=top(x=>{const r=recipeById(x.r);return r?r.m:null}),agua=d.reduce((a,x)=>a+(+x.water||0),0),hs=d.map(x=>new Date(x.at).getHours()),man=hs.filter(h=>h<12).length,tar=hs.filter(h=>h>=12&&h<18).length,noi=d.length-man-tar;
   return{ano,mes,n:d.length,cafe:caf,metodo:met?METHODS[met]:null,cafes:new Set(d.map(x=>x.c)).size,gramas:Math.round(d.reduce((a,x)=>a+(+x.dose||0),0)),litros:agua/1000,turno:man>=tar&&man>=noi?'manhã':tar>=noi?'tarde':'noite'}}
 function mesesProntos(){const h=new Date(),o=[];for(let i=0;i<12;i++){const d=new Date(h.getFullYear(),h.getMonth()-i,1),m=mesDados(d.getFullYear(),d.getMonth());if(m)o.push(m)}return o}
-function mesVez(){const h=new Date(),d=h.getDate(),ini=d<=7?new Date(h.getFullYear(),h.getMonth()-1,1):d>=27?h:null;return ini?mesDados(ini.getFullYear(),ini.getMonth()):null}
-function mesCard(m){return m?`<button class="mes-cta" data-act="mes" data-id="${m.ano}-${m.mes}"><span><b>Seu ${MESES[m.mes]} em café</b><span>${m.n} preparos, pronto para postar</span></span><span aria-hidden="true">→</span></button>`:''}
+/* a retrospectiva fica pronta no penúltimo dia do mês e continua em destaque até o dia 7 */
+function mesVez(){const h=new Date(),d=h.getDate(),ult=new Date(h.getFullYear(),h.getMonth()+1,0).getDate(),ini=d<=7?new Date(h.getFullYear(),h.getMonth()-1,1):d>=ult-1?h:null;return ini?mesDados(ini.getFullYear(),ini.getMonth()):null}
+function mesCard(m){return m?`<button class="mes-cta" data-act="retro" data-id="${m.ano}-${m.mes}"><span><b>Seu ${MESES[m.mes]} em café</b><span>Veja como foi o seu mês</span></span><span aria-hidden="true">→</span></button>`:''}
+let RT=null;
+const n1=v=>v.toFixed(1).replace('.',','),pl=(n,a,b)=>n+' '+(n===1?a:b);
+function retroSlides(ano,mes){const m=mesDados(ano,mes);if(!m)return null;const nomeM=MESES[mes],d=S.diary.filter(x=>{const t=new Date(x.at);return t.getFullYear()===ano&&t.getMonth()===mes}),h=new Date(),pa=new Date(ano,mes-1,1),ant=S.diary.filter(x=>{const t=new Date(x.at);return t.getFullYear()===pa.getFullYear()&&t.getMonth()===pa.getMonth()}).length,o=[];
+  const linha=(a,b,v)=>`<li><span><b>${escTxt(a)}</b>${b?`<small>${b}</small>`:''}</span><em class="num">${v}</em></li>`,barra=(a,v,max)=>`<li><span>${a}</span><i><b style="width:${max?v/max*100:0}%"></b></i><em class="num">${v}</em></li>`;
+  o.push(['laranja',`<p class="rk">Seu ${nomeM} em café</p><p class="rbig num">${m.n}</p><h2>cafés preparados</h2><p class="rn">${ant?(m.n===ant?`O mesmo que em ${MESES[pa.getMonth()]}.`:`${Math.abs(m.n-ant)} a ${m.n>ant?'mais':'menos'} que em ${MESES[pa.getMonth()]}.`)+' ':''}${m.metodo?`O método da vez foi ${m.metodo}.`:''}</p>`]);
+  const por={};d.forEach(x=>{const c=coffeeById(x.c);if(!c)return;const p=por[x.c]=por[x.c]||{c,n:0,r:0};p.n++;p.r+=+x.rate||0});const caf=Object.values(por).sort((a,b)=>b.n-a.n||b.r/b.n-a.r/a.n);
+  if(caf.length)o.push(['preto',`<p class="rk">O que você tomou</p><h2>${caf.length===1?'Um café só, e fiel':caf.length+' cafés passaram pelo moedor'}</h2><ul class="rl">${caf.slice(0,5).map(p=>linha(p.c.name,`${escTxt(p.c.brand)} · nota ${n1(p.r/p.n)}`,p.n+'×')).join('')}</ul>${caf.length>5?`<p class="rn">E mais ${caf.length-5}.</p>`:''}`]);
+  const nt=d.filter(x=>+x.rate>0);if(nt.length){const med=nt.reduce((a,x)=>a+ +x.rate,0)/nt.length,q=[5,4,3,2,1].map(k=>[k,nt.filter(x=>Math.round(+x.rate)===k).length]),mx=Math.max(...q.map(x=>x[1])),top=nt.slice().sort((a,b)=>b.rate-a.rate||b.at-a.at)[0],tc=coffeeById(top.c),tr=recipeById(top.r);
+    o.push(['papel',`<p class="rk">Suas xícaras</p><p class="rbig num">${n1(med)}</p><h2>de nota média</h2><ul class="rb">${q.map(([k,v])=>barra('Nota '+k,v,mx)).join('')}</ul><p class="rn">Melhor xícara: ${tc?escTxt(tc.name):'café'}${tr?', '+escTxt(tr.name):''}, no dia ${new Date(top.at).getDate()}.</p>`])}
+  const tg={},com=d.filter(x=>(x.tags||[]).length);com.forEach(x=>x.tags.forEach(t=>tg[t]=(tg[t]||0)+1));const lt=Object.entries(tg).sort((a,b)=>b[1]-a[1]);
+  if(lt.length){const bom=com.filter(x=>x.tags.some(t=>t==='Doce'||t==='Equilibrado')&&!x.tags.some(t=>t!=='Doce'&&t!=='Equilibrado')).length,ruim=lt.find(([t])=>t!=='Doce'&&t!=='Equilibrado');
+    o.push(['preto',`<p class="rk">Suas extrações</p><h2>${bom} de ${com.length} no ponto</h2><p class="rn">Doces ou equilibradas, entre as que você avaliou.</p><ul class="rb">${lt.slice(0,6).map(([t,v])=>barra(t,v,lt[0][1])).join('')}</ul>${ruim?`<p class="rdica"><b>Para o próximo mês</b>${ADVICE[ruim[0]]}</p>`:''}`])}
+  else o.push(['preto',`<p class="rk">Suas extrações</p><h2>Você não marcou o que sentiu</h2><p class="rn">No fim do preparo, toque em Doce, Ácido, Amargo ou outro. No próximo mês, o app mostra o que ajustar.</p>`]);
+  const rec=(h.getFullYear()*12+h.getMonth())-(ano*12+mes)<=1;if(rec){const st=stockList(),ab=st.filter(x=>x.si.left>0).sort((a,b)=>b.si.left-a.si.left),tot=ab.reduce((a,x)=>a+x.si.left,0),dm=d.reduce((a,x)=>a+(+x.dose||0),0)/d.length||20;
+    o.push(['papel',ab.length?`<p class="rk">O que ainda tem em casa</p><p class="rbig num">${tot}<small> g</small></p><h2>dá para uns ${pl(Math.floor(tot/dm),'café','cafés')}</h2><ul class="rl">${ab.slice(0,4).map(x=>{const mo=momento(x.st,x.c);return linha(x.c.name,mo?(mo.fz?'Congelado, '+mo.nome.toLowerCase():mo.nome):frG(x.st)?'Com parte congelada':'',x.si.left+' g')}).join('')}</ul>${ab.length>4?`<p class="rn">E mais ${pl(ab.length-4,'café','cafés')} no estoque.</p>`:''}`:`<p class="rk">O que ainda tem em casa</p><h2>Estoque zerado</h2><p class="rn">Hora de escolher o próximo pacote.</p>`])}
+  o.push(['laranja',`<p class="rk">Esse foi o seu ${nomeM}</p><h2 class="rf">Café para quem cria o que fica.</h2><p class="rn">Leve o seu mês para os stories.</p>`]);return o}
+function retroAbrir(ano,mes){const sl=retroSlides(ano,mes);if(!sl)return;RT={ano,mes,sl,i:0};const k=ano+'-'+mes,vez=mesVez();if(vez&&vez.ano===ano&&vez.mes===mes&&S.retro!==k){S.retro=k;save()}closeSheet();retroPinta();$('#retro').classList.add('open');$('#retro').focus({preventScroll:true});track('retrospectiva',{mes:ano+'-'+(mes+1)})}
+function retroPinta(){const {sl,i}=RT,[cor,html]=sl[i],ult=i===sl.length-1,e=$('#retro');e.dataset.cor=cor;
+  e.innerHTML=`<div class="rprog" aria-hidden="true">${sl.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div>
+  <div class="lhead"><img src="brand/kordus-palavra-${cor==='preto'?'papel':'preto'}.svg" alt="Kórdus" height="20"><button class="iconbtn" data-act="retroFim" aria-label="Fechar"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="rmain" aria-live="polite">${html}</div>
+  <div class="rctrl">${i?`<button class="iconbtn" data-act="retroVai" data-id="-1" aria-label="Voltar"><svg class="ico" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>`:''}<button class="play" data-act="${ult?'retroArte':'retroVai'}" data-id="1">${ult?'Compartilhar meu mês':'Continuar'}</button></div>`}
+function retroVai(n){if(!RT)return;const k=RT.i+n;if(k<0||k>=RT.sl.length)return;RT.i=k;retroPinta()}
+function retroFim(){$('#retro').classList.remove('open');RT=null;render()}
+function retroAuto(){if(!entered||!S.onboarded||S._demo||!livre()||!$('#landing').classList.contains('hidden'))return;const m=mesVez();if(m&&S.retro!==m.ano+'-'+m.mes)retroAbrir(m.ano,m.mes)}
+{let x0=null,y0=0;document.addEventListener('touchstart',e=>{const t=e.target.closest&&e.target.closest('#retro');x0=t?e.touches[0].clientX:null;y0=t?e.touches[0].clientY:0},{passive:true});document.addEventListener('touchend',e=>{if(x0==null||!RT)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)retroVai(dx<0?1:-1)},{passive:true});
+document.addEventListener('keydown',e=>{if(!RT)return;if(e.key==='ArrowRight')retroVai(1);else if(e.key==='ArrowLeft')retroVai(-1);else if(e.key==='Escape')retroFim()})}
 const CORES={laranja:['#F43A0F','#0A0A0A','papel','#0A0A0A'],preto:['#0A0A0A','#F6F4F0','laranja','#F6F4F0'],papel:['#F6F4F0','#0A0A0A','laranja','#0A0A0A']};
 function carga(src){return new Promise((ok,er)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=er;i.src=src})}
 async function mesArte(m,cor){const W=1080,H=1920,X=90,[bg,fg,o,pal]=CORES[cor],c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),SF="'Instrument Serif'",SA="'Instrument Sans'";
@@ -1976,7 +2012,7 @@ function enter(){
   if(entered)return;entered=true;
   const l=$('#landing');l.classList.add('gone');$('#app').classList.add('entering');
   setTimeout(()=>{shownMg=0;render()},250);
-  setTimeout(()=>{l.classList.add('hidden');$('#app').classList.remove('entering');if(!S.onboarded)openOnboard()},1150);
+  setTimeout(()=>{l.classList.add('hidden');$('#app').classList.remove('entering');if(!S.onboarded)openOnboard()},1150);setTimeout(retroAuto,2600);setTimeout(retroAuto,7000);
 }
 function showLanding(){const l=$('#landing');l.classList.remove('hidden');l.getBoundingClientRect();l.classList.remove('gone');entered=false;
   l.querySelectorAll('.l-logo .lamb,.l-word img,.l-sub,.l-line,.l-tag,.l-ital,.l-meta,.l-micro,.l-cue,.l-glow').forEach(el=>{el.style.animation='none';el.getBoundingClientRect();el.style.animation=''})}
@@ -2128,6 +2164,10 @@ document.addEventListener('click',e=>{
     case'emailLink':loginEmail();break;
     case'logout':logout();break;
     case'mes':{const [a,m]=id.split('-').map(Number);mesSheet(a,m);break}
+    case'retro':{const [a,m]=id.split('-').map(Number);retroAbrir(a,m);break}
+    case'retroVai':retroVai(+id);break;
+    case'retroFim':retroFim();break;
+    case'retroArte':{const {ano,mes}=RT;retroFim();mesSheet(ano,mes);break}
     case'mesCor':mesSheet(MES.ano,MES.mes,id);break;
     case'mesShare':mesShare();break;
     case'buscarVersao':verVersao(true);break;
