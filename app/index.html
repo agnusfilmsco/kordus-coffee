@@ -862,7 +862,7 @@ let CASA=null,lastCasaSnap='',casaT=0,casaCh=null,SB=null,USER=null,RADAR=[],MAR
 const KEY='agnus-coffee-v1';
 const DEF={onboarded:false,methods:['v60'],scale:'tem',palate:0,grinder:'comandante',grinders:[],grinderId:null,coffeeId:'dropit-allday',diary:[],waitlist:false,events:[],encontro:{r:null,em:0},favorites:['kasuya','hoffmann-press'],caffeine:[],name:'',stock:{},casaId:null,sound:'som',myRecipes:[],subscribed:false,myCoffees:[],profile:{weight:'',height:'',preg:false},locais:[{id:'casa',nome:'Casa'}],locAtivo:'casa',cafeNotas:{},compartilhar:false,preClube:false};
 let S;
-const APP_VERSION='1.22.0',BUILD=33,STATE_V=5;
+const APP_VERSION='1.23.0',BUILD=34,STATE_V=5;
 /* Migrações: quando um campo mudar de formato numa atualização, adicione um passo aqui.
    Nunca apague campos antigos sem converter: assim ninguém perde dados ao atualizar. */
 const GRINDER_PRESETS=[
@@ -1133,7 +1133,7 @@ const VIEWS={
     ${H?`<article class="hero">
       ${seal('h').replace('class="seal"','class="seal bigseal"')}
       <p class="label">Sua receita dos últimos dias</p>
-      <h2>${firstName()?firstName()+', quer':'Quer'} repetir a sua ${H.r.name}?</h2>
+      <h2>${firstName()?firstName()+', quer':'Quer'} repetir a receita ${H.r.name}?</h2>
       <p class="meta">Você fez ${H.n} vezes · nota média ${H.rate.toFixed(1).replace('.',',')} · ${SWEET[H.sweet+2].toLowerCase()} e ${BODY[H.body+2].toLowerCase()}</p>
       <div class="params">
         <div><b>${hp.dose}g</b><small>Café</small></div>
@@ -1235,7 +1235,7 @@ const VIEWS={
     const dlabel=diaDay===0?'Hoje':diaDay===-1?'Ontem':day.toLocaleDateString('pt-BR',{day:'numeric',month:'long'});
     return `
     <h1 class="page-title">Diário</h1>
-    <p class="lede">Cada xícara é um take. Anote, compare e repita o que deu certo.</p>
+    <p class="lede">Cada xícara é um take. Anote, compare e repita o que deu certo. <button class="link ver" data-act="guia" data-id="diario">Ver como funciona</button></p>
     ${mesCard(mesesProntos()[0])}
     ${real?'':'<button class="addbtn" data-act="demo">Ver o app com dados de exemplo</button>'}
     <div class="msum"><div class="msum-top"><p class="label">Em ${MESES[m]}</p><p class="big">${cur.length}<small> preparos</small></p>${real?`<span class="notes">${diff===0?'igual a '+MESES[pm]:(diff>0?'↗ '+diff+' a mais':'↘ '+(-diff)+' a menos')+' que em '+MESES[pm]}</span>`:''}</div>
@@ -1752,6 +1752,7 @@ const filmeArq=()=>'media/como-funciona-5'+(matchMedia('(min-width:900px) and (m
 /* guias curtos, um por assunto. Para incluir outro: media/guia-<id>-1.mp4 e .jpg e uma linha aqui */
 const GUIAS=[{id:'estoque',v:3,t:'Todo o seu café em uma foto',d:'Fotografe os pacotes, veja o melhor momento, congele e separe por lugar.',s:31,ok:'Fotografar meu estoque',go:()=>{go('cafes');setTimeout(shelfSheet,350)},alt:'Guia de meio minuto: fotografar os pacotes, ver o melhor momento, congelar uma parte e separar por lugar'},
   {id:'receitas',v:1,t:'A receita do seu jeito',d:'Escolha o método, mude a quantidade, ajuste o sabor, guarde na coleção ou crie a sua.',s:34,ok:'Escolher uma receita',go:()=>go('receitas'),alt:'Guia de meio minuto: escolher o método, mudar a quantidade, ajustar o sabor, guardar na coleção e criar uma receita'},
+  {id:'diario',v:1,t:'Cada xícara é um take',d:'Dê a nota, repita o que deu certo e veja a sua história no fim do mês.',s:31,ok:'Abrir o Diário',go:()=>go('diario'),alt:'Guia de meio minuto: dar nota à xícara, salvar no Diário, repetir uma receita, ver a retrospectiva do mês, ligar o aviso e compartilhar'},
   {id:'casa',v:1,t:'Dividir o estoque com a casa',d:'Crie a casa, mande o código e cada preparo desconta para todos.',s:31,ok:'Dividir o estoque',go:()=>{go('cafes');setTimeout(casaSheet,350)},alt:'Guia de meio minuto: criar uma casa, enviar o código e dividir o estoque'},
   {id:'comunidade',v:1,t:'Comunidade, amigos e clube',d:'Convide amigos, repita as receitas deles e guarde seu lugar no clube.',s:28,ok:'Abrir a Comunidade',go:()=>go('clube'),alt:'Guia de meio minuto: convidar amigos, ver as receitas deles e fazer o pré-cadastro do clube'}];
 let GA=null;const guiaArq=g=>`media/guia-${g.id}-${g.v}`,guiaVisto=g=>!!(S.guias||{})[g.id];
