@@ -727,6 +727,7 @@ nav.tabs button{font-size:10.5px;letter-spacing:-.01em}.est-total small{font-fam
 .rb li{display:grid;grid-template-columns:96px 1fr 26px;align-items:center;gap:10px;padding:5px 0;font-size:14px}.rb i{height:8px;border-radius:4px;background:var(--rl);overflow:hidden}.rb i b{display:block;height:100%;border-radius:4px;background:var(--rb)}.rb em{text-align:right}.rdica{margin-top:18px;border-top:1px solid var(--rl);padding-top:14px;font-size:15px;line-height:1.45}.rdica b{display:block;margin-bottom:3px}
 .rctrl{display:flex;gap:12px;padding:8px 20px calc(20px + env(safe-area-inset-bottom))}.rctrl .iconbtn{flex:0 0 56px;height:56px}.rctrl .play{flex:1;min-height:56px;background:var(--rf);color:var(--bone)}#retro[data-cor=preto] .rctrl .play{color:var(--ink)}
 @media (max-width:480px){html:has(#retro.open[data-cor=laranja]),html:has(#retro.open[data-cor=laranja]) body{background:var(--agnus)}html:has(#retro.open[data-cor=preto]),html:has(#retro.open[data-cor=preto]) body{background:#0A0A0A}}
+.avs{display:flex;align-items:center;justify-content:space-between;gap:14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;margin-top:18px;font-size:13px;color:#5E5E5E}.avs b{display:block;font-size:15px;font-weight:600;color:var(--ink);margin-bottom:2px}.avb{flex:0 0 auto;min-height:44px;padding:0 16px;border-radius:999px;background:var(--ink);color:var(--bone);font-size:13.5px;font-weight:600}.avb.lig{background:transparent;color:var(--ink);border:1px solid #BDBDBD}.avb:disabled{opacity:.5}#retro .avs{border-color:var(--rl);color:var(--rs);margin-top:32px}#retro .avb.lig{border-color:var(--rf)}
 .mom{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink)}.mom::before{content:"";flex:0 0 8px;height:8px;border-radius:50%;background:var(--agnus)}.mom.rest::before{background:transparent;border:1.5px solid #6B6B6B}.mom.logo::before{background:#633523}
 .mom-t{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.1;margin:8px 0 12px}.linha{position:relative;display:flex;gap:3px;height:8px;margin-bottom:12px}.linha i{background:#DCDAD6;border-radius:3px}.linha i.p{background:var(--agnus)}.linha b{position:absolute;top:-5px;width:4px;height:18px;margin-left:-2px;border-radius:2px;background:var(--ink);box-shadow:0 0 0 2px #fff}
 .mes-cta{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;background:var(--agnus);color:var(--ink);border-radius:var(--r);padding:18px;margin:12px 0 4px;font-size:14px}.mes-cta b{display:block;font-family:var(--serif);font-weight:400;font-size:27px;line-height:1.1;margin-bottom:3px}.mes-cta>span:last-child{font-size:20px}
@@ -846,7 +847,7 @@ let CASA=null,lastCasaSnap='',casaT=0,casaCh=null,SB=null,USER=null,RADAR=[],MAR
 const KEY='agnus-coffee-v1';
 const DEF={onboarded:false,methods:['v60'],scale:'tem',palate:0,grinder:'comandante',grinders:[],grinderId:null,coffeeId:'dropit-allday',diary:[],waitlist:false,events:[],encontro:{r:null,em:0},favorites:['kasuya','hoffmann-press'],caffeine:[],name:'',stock:{},casaId:null,sound:'som',myRecipes:[],subscribed:false,myCoffees:[],profile:{weight:'',height:'',preg:false},locais:[{id:'casa',nome:'Casa'}],locAtivo:'casa',cafeNotas:{},compartilhar:false,preClube:false};
 let S;
-const APP_VERSION='1.15.0',BUILD=21,STATE_V=5;
+const APP_VERSION='1.16.0',BUILD=22,STATE_V=5;
 /* Migrações: quando um campo mudar de formato numa atualização, adicione um passo aqui.
    Nunca apague campos antigos sem converter: assim ninguém perde dados ao atualizar. */
 const GRINDER_PRESETS=[
@@ -1738,6 +1739,31 @@ function mesesProntos(){const h=new Date(),o=[];for(let i=0;i<12;i++){const d=ne
 function mesVez(){const h=new Date(),d=h.getDate(),ult=new Date(h.getFullYear(),h.getMonth()+1,0).getDate(),ini=d<=7?new Date(h.getFullYear(),h.getMonth()-1,1):d>=ult-1?h:null;return ini?mesDados(ini.getFullYear(),ini.getMonth()):null}
 function mesCard(m){return m?`<button class="mes-cta" data-act="retro" data-id="${m.ano}-${m.mes}"><span><b>Seu ${MESES[m.mes]} em café</b><span>Veja como foi o seu mês</span></span><span aria-hidden="true">→</span></button>`:''}
 let RT=null;
+/* ---------- aviso no celular ---------- */
+const ehIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),instalado=()=>navigator.standalone===true||matchMedia('(display-mode:standalone)').matches;
+let AVB=false;
+function avisoEstado(){if(!SB)return'nao';if(!('serviceWorker'in navigator&&'PushManager'in window&&'Notification'in window))return ehIOS&&!instalado()?'instalar':'nao';if(Notification.permission==='denied')return'bloq';const a=ls.get('kordus-aviso');return USER&&a&&a.uid===USER.id&&Notification.permission==='granted'?'lig':'des'}
+function avisoHtml(){const e=avisoEstado(),t={des:['Aviso do seu mês','Uma mensagem no fim do mês, e só.'],lig:['Aviso ligado','Seu mês em café chega no penúltimo dia.'],bloq:['Avisos bloqueados','Libere as notificações do Kórdus nos ajustes do celular.'],instalar:['Aviso do seu mês','Para receber, coloque o Kórdus na tela de início: no Safari, Compartilhar, Adicionar à Tela de Início.']}[e];
+  return t?`<div class="avs"><span><b>${t[0]}</b><span>${t[1]}</span></span>${e==='des'||e==='lig'?`<button class="avb ${e}" data-act="aviso"${AVB?' disabled':''}>${AVB?'Um instante':e==='lig'?'Desligar':'Quero receber'}</button>`:''}</div>`:''}
+function avisoPinta(){document.querySelectorAll('[data-aviso]').forEach(e=>{e.innerHTML=avisoHtml()})}
+const b64u=t=>{const b=atob((t+'==='.slice((t.length+3)%4)).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(b,c=>c.charCodeAt(0))};
+async function avisoInscrever(){const cfg=window.AGNUS_CONFIG,k=(await (await fetch(cfg.SUPABASE_URL+'/functions/v1/avisos',{cache:'no-store'})).json()).chave;if(!k)throw new Error('chave');
+  const reg=await Promise.race([navigator.serviceWorker.ready,new Promise((_,n)=>setTimeout(()=>n(new Error('sw')),10000))]);let sub=await reg.pushManager.getSubscription();
+  if(sub){const a=sub.options&&sub.options.applicationServerKey,n=b64u(k);if(a){const v=new Uint8Array(a);if(v.length!==n.length||v.some((x,i)=>x!==n[i])){await sub.unsubscribe();sub=null}}}
+  if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(k)});const j=sub.toJSON();
+  const {error}=await SB.rpc('ligar_aviso',{p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth});if(error)throw error;ls.set('kordus-aviso',{uid:USER.id});return j.endpoint}
+async function avisoTocar(){if(AVB)return;if(!USER){if(RT)retroFim();loginSheet('Entre na sua conta para receber o aviso do seu mês.');return}
+  const lig=avisoEstado()==='lig';if(!lig){let p='denied';try{p=await Notification.requestPermission()}catch(e){}if(p!=='granted'){avisoPinta();toast(p==='denied'?'Sem permissão, sem avisos':'Tudo bem, fica para depois');return}}
+  AVB=true;avisoPinta();try{if(lig){await avisoTirar();ls.del('kordus-aviso');toast('Aviso desligado')}
+    else{const ep=await avisoInscrever();track('aviso_ligado');const {error}=await SB.functions.invoke('avisos',{body:{acao:'teste',endpoint:ep}});toast(error?'Aviso ligado':'Aviso ligado. Mandei um teste agora.')}}
+  catch(e){toast(lig?'Não consegui desligar. Tente de novo.':'Não consegui ligar o aviso. Tente de novo.')}AVB=false;avisoPinta()}
+async function avisoTirar(){const reg=await navigator.serviceWorker.getRegistration(),sub=reg&&reg.pushManager&&await reg.pushManager.getSubscription();if(!sub)return;const {error}=await SB.rpc('desligar_aviso',{p_endpoint:sub.endpoint});if(error)throw error}
+/* abrir pelo aviso: vai direto para a retrospectiva, assim que os dados da conta chegarem */
+let RPED=null;
+function retroPedir(v){const m=/^(\d{4})-(\d{2})$/.exec(v||'');if(!m)return;RPED={ano:+m[1],mes:+m[2]-1,ate:Date.now()+30000};if(!entered)enter();retroPedido()}
+function retroPedido(){if(!RPED)return;if(Date.now()>RPED.ate){RPED=null;return}if(entered&&S.onboarded&&livre()&&$('#landing').classList.contains('hidden')&&mesDados(RPED.ano,RPED.mes)){const {ano,mes}=RPED;RPED=null;retroAbrir(ano,mes);return}setTimeout(retroPedido,700)}
+if('serviceWorker'in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.retro)retroPedir(e.data.retro)});
+setTimeout(()=>{const v=new URLSearchParams(location.search).get('retro');if(v){history.replaceState(null,'',location.pathname);retroPedir(v)}},700);
 const n1=v=>v.toFixed(1).replace('.',','),pl=(n,a,b)=>n+' '+(n===1?a:b);
 function retroSlides(ano,mes){const m=mesDados(ano,mes);if(!m)return null;const nomeM=MESES[mes],d=S.diary.filter(x=>{const t=new Date(x.at);return t.getFullYear()===ano&&t.getMonth()===mes}),h=new Date(),pa=new Date(ano,mes-1,1),ant=S.diary.filter(x=>{const t=new Date(x.at);return t.getFullYear()===pa.getFullYear()&&t.getMonth()===pa.getMonth()}).length,o=[];
   const linha=(a,b,v)=>`<li><span><b>${escTxt(a)}</b>${b?`<small>${b}</small>`:''}</span><em class="num">${v}</em></li>`,barra=(a,v,max)=>`<li><span>${a}</span><i><b style="width:${max?v/max*100:0}%"></b></i><em class="num">${v}</em></li>`;
@@ -1752,14 +1778,14 @@ function retroSlides(ano,mes){const m=mesDados(ano,mes);if(!m)return null;const 
   else o.push(['preto',`<p class="rk">Suas extrações</p><h2>Você não marcou o que sentiu</h2><p class="rn">No fim do preparo, toque em Doce, Ácido, Amargo ou outro. No próximo mês, o app mostra o que ajustar.</p>`]);
   const rec=(h.getFullYear()*12+h.getMonth())-(ano*12+mes)<=1;if(rec){const st=stockList(),ab=st.filter(x=>x.si.left>0).sort((a,b)=>b.si.left-a.si.left),tot=ab.reduce((a,x)=>a+x.si.left,0),dm=d.reduce((a,x)=>a+(+x.dose||0),0)/d.length||20;
     o.push(['papel',ab.length?`<p class="rk">O que ainda tem em casa</p><p class="rbig num">${tot}<small> g</small></p><h2>dá para uns ${pl(Math.floor(tot/dm),'café','cafés')}</h2><ul class="rl">${ab.slice(0,4).map(x=>{const mo=momento(x.st,x.c);return linha(x.c.name,mo?(mo.fz?'Congelado, '+mo.nome.toLowerCase():mo.nome):frG(x.st)?'Com parte congelada':'',x.si.left+' g')}).join('')}</ul>${ab.length>4?`<p class="rn">E mais ${pl(ab.length-4,'café','cafés')} no estoque.</p>`:''}`:`<p class="rk">O que ainda tem em casa</p><h2>Estoque zerado</h2><p class="rn">Hora de escolher o próximo pacote.</p>`])}
-  o.push(['laranja',`<p class="rk">Esse foi o seu ${nomeM}</p><h2 class="rf">Café para quem cria o que fica.</h2><p class="rn">Leve o seu mês para os stories.</p>`]);return o}
+  o.push(['laranja',`<p class="rk">Esse foi o seu ${nomeM}</p><h2 class="rf">Café para quem cria o que fica.</h2><p class="rn">Leve o seu mês para os stories.</p><div data-aviso>${avisoHtml()}</div>`]);return o}
 function retroAbrir(ano,mes){const sl=retroSlides(ano,mes);if(!sl)return;RT={ano,mes,sl,i:0};const k=ano+'-'+mes,vez=mesVez();if(vez&&vez.ano===ano&&vez.mes===mes&&S.retro!==k){S.retro=k;save()}closeSheet();retroPinta();$('#retro').classList.add('open');$('#retro').focus({preventScroll:true});track('retrospectiva',{mes:ano+'-'+(mes+1)})}
 function retroPinta(){const {sl,i}=RT,[cor,html]=sl[i],ult=i===sl.length-1,e=$('#retro');e.dataset.cor=cor;
   e.innerHTML=`<div class="rprog" aria-hidden="true">${sl.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div>
   <div class="lhead"><img src="brand/kordus-palavra-${cor==='preto'?'papel':'preto'}.svg" alt="Kórdus" height="20"><button class="iconbtn" data-act="retroFim" aria-label="Fechar"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="rmain" aria-live="polite">${html}</div>
   <div class="rctrl">${i?`<button class="iconbtn" data-act="retroVai" data-id="-1" aria-label="Voltar"><svg class="ico" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>`:''}<button class="play" data-act="${ult?'retroArte':'retroVai'}" data-id="1">${ult?'Compartilhar meu mês':'Continuar'}</button></div>`}
-function retroVai(n){if(!RT)return;const k=RT.i+n;if(k<0||k>=RT.sl.length)return;RT.i=k;retroPinta()}
+function retroVai(n){if(!RT)return;const k=RT.i+n;if(k<0||k>=RT.sl.length)return;RT.i=k;retroPinta();avisoPinta()}
 function retroFim(){$('#retro').classList.remove('open');RT=null;render()}
 function retroAuto(){if(!entered||!S.onboarded||S._demo||!livre()||!$('#landing').classList.contains('hidden'))return;const m=mesVez();if(m&&S.retro!==m.ano+'-'+m.mes)retroAbrir(m.ano,m.mes)}
 {let x0=null,y0=0;document.addEventListener('touchstart',e=>{const t=e.target.closest&&e.target.closest('#retro');x0=t?e.touches[0].clientX:null;y0=t?e.touches[0].clientY:0},{passive:true});document.addEventListener('touchend',e=>{if(x0==null||!RT)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)retroVai(dx<0?1:-1)},{passive:true});
@@ -1953,6 +1979,7 @@ async function onLogin(){
     entrando=false;cloudReady=false;setSync('erro');clearTimeout(nuvemT);nuvemT=setTimeout(onLogin,10000);if(primeira&&!onLogin.avisou){onLogin.avisou=true;closeSheet();render();toast('Sem conexão com a nuvem. Vou tentar de novo sozinho.')}UID=null;return}
   entrando=false;onLogin.avisou=false;
   try{const {data:adm}=await SB.from('admins').select('user_id').eq('user_id',uid).maybeSingle();isTeam=!!adm;if(isTeam)loadRadar();registrarAcesso();if(S.casaId)loadCasa();pendingFriend().catch(()=>{}).then(()=>loadComunidade(true))}catch(e){}
+  if(avisoEstado()==='lig')avisoInscrever().catch(()=>{});
   closeSheet();render();toast('Conectado'+(firstName()?', '+firstName():''));
   let novo=null;try{novo=localStorage.getItem('agnus-novo');localStorage.removeItem('agnus-novo')}catch(e){}
   if(vazia&&!novo&&!ls.get('kordus-ok-'+uid)){enter();setTimeout(()=>{if(USER&&USER.id===uid)contaVaziaSheet(ult)},900);return}
@@ -1983,6 +2010,7 @@ function accountSheet(){const nm=(USER.user_metadata&&(USER.user_metadata.full_n
   <button class="cta dark" style="margin-top:18px" data-act="trocarConta">Usar outra conta Google</button>
   <button class="cta" style="margin-top:10px;border:1px solid var(--line)" data-act="logout">Sair da conta</button>
   <p class="disclaim">Ao sair, nada é apagado. Tudo volta quando você entrar com este mesmo e-mail.${isTeam?' Seu acesso é da equipe Kórdus.':''}</p>
+  <div data-aviso>${avisoHtml()}</div>
   <p class="disclaim">Versão ${APP_VERSION}. <button class="link" data-act="buscarVersao">Buscar atualização</button></p>`)}
 async function loginGoogle(hint){try{const {error}=await SB.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname,queryParams:hint?{login_hint:hint}:{prompt:'select_account'}}});if(error)throw error}catch(e){toast('Não consegui abrir o login do Google')}}
 async function loginEmail(){const em=($('#loginEmail').value||'').trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){toast('Digite um e-mail válido');return}
@@ -1991,7 +2019,7 @@ async function loginEmail(){const em=($('#loginEmail').value||'').trim();if(!/^[
 async function logout(trocar){if(SAINDO||!USER)return;SAINDO=true;toast('Salvando antes de sair');
   try{clearTimeout(cloudT);const esp=new Promise(r=>setTimeout(()=>r(false),8000));const y=ls.get('kordus-sync');const ok=(y&&y.uid===USER.id&&y.rev===(S._rev||0))||await Promise.race([pushCloud(),esp]);
     if(CASA&&casaSnap()!==lastCasaSnap)await Promise.race([pushCasa(),esp]).catch(()=>{});
-    if(!ok)guardarPendente();
+    if(!ok)guardarPendente();if(avisoEstado()==='lig')await Promise.race([avisoTirar().catch(()=>{}),new Promise(r=>setTimeout(r,3000))]);
     let falhou=false;try{const x=await Promise.race([SB.auth.signOut({scope:'local'}),esp]);falhou=!x||!!x.error}catch(e){falhou=true}
     S=estadoLimpo();ls.set(KEY,S);USER=null;
     if(falhou){try{Object.keys(localStorage).filter(k=>/^sb-.*-auth-token/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}if(!trocar){location.reload();return}}
@@ -2165,6 +2193,7 @@ document.addEventListener('click',e=>{
     case'logout':logout();break;
     case'mes':{const [a,m]=id.split('-').map(Number);mesSheet(a,m);break}
     case'retro':{const [a,m]=id.split('-').map(Number);retroAbrir(a,m);break}
+    case'aviso':avisoTocar();break;
     case'retroVai':retroVai(+id);break;
     case'retroFim':retroFim();break;
     case'retroArte':{const {ano,mes}=RT;retroFim();mesSheet(ano,mes);break}
