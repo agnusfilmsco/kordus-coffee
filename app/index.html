@@ -856,7 +856,7 @@ let CASA=null,lastCasaSnap='',casaT=0,casaCh=null,SB=null,USER=null,RADAR=[],MAR
 const KEY='agnus-coffee-v1';
 const DEF={onboarded:false,methods:['v60'],scale:'tem',palate:0,grinder:'comandante',grinders:[],grinderId:null,coffeeId:'dropit-allday',diary:[],waitlist:false,events:[],encontro:{r:null,em:0},favorites:['kasuya','hoffmann-press'],caffeine:[],name:'',stock:{},casaId:null,sound:'som',myRecipes:[],subscribed:false,myCoffees:[],profile:{weight:'',height:'',preg:false},locais:[{id:'casa',nome:'Casa'}],locAtivo:'casa',cafeNotas:{},compartilhar:false,preClube:false};
 let S;
-const APP_VERSION='1.19.0',BUILD=29,STATE_V=5;
+const APP_VERSION='1.20.0',BUILD=30,STATE_V=5;
 /* Migrações: quando um campo mudar de formato numa atualização, adicione um passo aqui.
    Nunca apague campos antigos sem converter: assim ninguém perde dados ao atualizar. */
 const GRINDER_PRESETS=[
@@ -1284,7 +1284,8 @@ function estoqueView(){
     <span class="sphoto">${x.st.photo?`<img src="${x.st.photo}" alt="Pacote de ${x.c.name}">`:bagFor(x.c)+'<span class="addph">+ Foto</span>'}<span class="wbadge ${x.si.left>0&&x.si.low?'warn':''}">${x.si.left>0&&x.si.low?'⚠ ':''}${x.si.left>0?x.si.left+'g':'Acabou'}</span>${frG(x.st)?`<span class="frz">${FLOCO}</span>`:''}</span>
     <span class="sinfo"><span class="cname">${x.c.name}</span><span class="label">${x.c.brand}</span>${momentoTag(x.st,x.c)}${frG(x.st)&&!soFrz(x.st)||!momento(x.st,x.c)?`<span class="notes">${ondeTxt(x.st)}</span>`:''}${cafeNota(x.id)?`<span class="mini-stars" aria-label="Nota ${cafeNota(x.id)} de 5">${'★'.repeat(cafeNota(x.id))}</span>`:''}${multi&&estLoc==='todos'?`<span class="loc-pill">${locNome(stLoc(x.st),x.st)}</span>`:''}</span></button>`).join('')}</div>`
   :`<div class="empty"><p>${items.length?'Nenhum café com esse filtro.':'Seu estoque está vazio. Cadastre o pacote que está na sua casa: foto, peso e data de torra.'}</p>${items.length?'':'<button class="pill-btn solid" data-act="addCoffee">+ Novo café</button>'}</div>`}
-  ${items.length?'':'<button class="link" style="display:block;margin:16px auto" data-act="demo">Ver com dados de exemplo</button>'}`;
+  ${items.length?'':'<button class="link" style="display:block;margin:16px auto" data-act="demo">Ver com dados de exemplo</button>'}
+  <button class="link" style="display:block;margin:20px auto 0" data-act="guia" data-id="estoque">Como funciona o estoque</button>`;
 }
 function coffeeList(){
   const q=cafeQ.trim().toLowerCase();
@@ -1670,7 +1671,7 @@ function fillFromAI(r){AI=r;
 }
 let SH=null;
 function shelfSheet(){SH={photo:null,items:[]};LOCPICK=S.locAtivo;
-  sheet(`<p class="label">Estoque em uma foto</p><h3>Fotografe todos os seus pacotes</h3><p class="notes">Coloque os pacotes lado a lado, com os rótulos virados para a câmera. O app identifica cada um.</p>
+  sheet(`<p class="label">Estoque em uma foto</p><h3>Fotografe todos os seus pacotes</h3><p class="notes">Coloque os pacotes lado a lado, com os rótulos virados para a câmera. O app identifica cada um. <button class="link" data-act="guia" data-id="estoque">Ver como funciona</button></p>
   <label class="photo-in shelf-in" for="shelfIn"><img id="shelfPrev" alt="" hidden><span id="shelfTxt">+ Tirar ou escolher foto do estoque</span></label><input type="file" id="shelfIn" accept="image/*" hidden>
   <div id="shelfBox"></div>`)}
 function cropBox(src,box){return new Promise(res=>{if(!box||box.length!==4)return res(null);const img=new Image();img.onload=()=>{let [x,y,w,h]=box.map(Number);if([x,y,w,h].some(isNaN)||w<=0||h<=0)return res(null);const pad=4;x=Math.max(0,x-pad);y=Math.max(0,y-pad);w=Math.min(100-x,w+pad*2);h=Math.min(100-y,h+pad*2);
@@ -1741,7 +1742,8 @@ function newRecipeSheet(){NR={m:S.methods[0]||'v60',g:6};const b=RECIPES.find(r=
 /* ---------- filme: como funciona ---------- */
 const filmeArq=()=>'media/como-funciona-5'+(matchMedia('(min-width:900px) and (min-aspect-ratio:5/4)').matches?'h':'');let FD=null;
 /* guias curtos, um por assunto. Para incluir outro: media/guia-<id>-1.mp4 e .jpg e uma linha aqui */
-const GUIAS=[{id:'casa',v:1,t:'Dividir o estoque com a casa',d:'Crie a casa, mande o código e cada preparo desconta para todos.',s:31,ok:'Dividir o estoque',go:()=>{go('cafes');setTimeout(casaSheet,350)},alt:'Guia de meio minuto: criar uma casa, enviar o código e dividir o estoque'},
+const GUIAS=[{id:'estoque',v:1,t:'Todo o seu café em uma foto',d:'Fotografe os pacotes, veja o melhor momento, congele e separe por lugar.',s:31,ok:'Fotografar meu estoque',go:()=>{go('cafes');setTimeout(shelfSheet,350)},alt:'Guia de meio minuto: fotografar os pacotes, ver o melhor momento, congelar uma parte e separar por lugar'},
+  {id:'casa',v:1,t:'Dividir o estoque com a casa',d:'Crie a casa, mande o código e cada preparo desconta para todos.',s:31,ok:'Dividir o estoque',go:()=>{go('cafes');setTimeout(casaSheet,350)},alt:'Guia de meio minuto: criar uma casa, enviar o código e dividir o estoque'},
   {id:'comunidade',v:1,t:'Comunidade, amigos e clube',d:'Convide amigos, repita as receitas deles e guarde seu lugar no clube.',s:28,ok:'Abrir a Comunidade',go:()=>go('clube'),alt:'Guia de meio minuto: convidar amigos, ver as receitas deles e fazer o pré-cadastro do clube'}];
 let GA=null;const guiaArq=g=>`media/guia-${g.id}-${g.v}`,guiaVisto=g=>!!(S.guias||{})[g.id];
 const guiaCapa=(g,x='')=>`<button class="guia" data-act="guia" data-id="${g.id}"><span class="gcapa"><img src="${guiaArq(g)}.jpg" alt="" loading="lazy"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg></i></span><span><b>${g.t}</b><small>${x||g.s+' segundos'}</small></span></button>`;
