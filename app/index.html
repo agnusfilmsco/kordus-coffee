@@ -728,6 +728,12 @@ nav.tabs button{font-size:10.5px;letter-spacing:-.01em}.est-total small{font-fam
 .rctrl{display:flex;gap:12px;padding:8px 20px calc(20px + env(safe-area-inset-bottom))}.rctrl .iconbtn{flex:0 0 56px;height:56px}.rctrl .play{flex:1;min-height:56px;background:var(--rf);color:var(--bone)}#retro[data-cor=preto] .rctrl .play{color:var(--ink)}
 @media (max-width:480px){html:has(#retro.open[data-cor=laranja]),html:has(#retro.open[data-cor=laranja]) body{background:var(--agnus)}html:has(#retro.open[data-cor=preto]),html:has(#retro.open[data-cor=preto]) body{background:#0A0A0A}}
 .avs{display:flex;align-items:center;justify-content:space-between;gap:14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;margin-top:18px;font-size:13px;color:#5E5E5E}.avs b{display:block;font-size:15px;font-weight:600;color:var(--ink);margin-bottom:2px}.avb{flex:0 0 auto;min-height:44px;padding:0 16px;border-radius:999px;background:var(--ink);color:var(--bone);font-size:13.5px;font-weight:600}.avb.lig{background:transparent;color:var(--ink);border:1px solid #BDBDBD}.avb:disabled{opacity:.5}#retro .avs{border-color:var(--rl);color:var(--rs);margin-top:32px}#retro .avb.lig{border-color:var(--rf)}
+.sheet a:not(.cta),.ob a:not(.cta){color:inherit;text-underline-offset:2px}
+.l-ver{display:inline-flex;align-items:center;gap:9px;min-height:44px;margin-top:22px;padding:0 20px;border-radius:999px;border:1px solid #4A4A4A;color:var(--bone);font-size:14px;font-weight:600;animation:softin 1.4s 4s ease both}
+@media (max-height:700px){.l-inner{margin-bottom:96px}.l-meta,.l-micro{display:none}.l-line{height:26px}.l-ver{margin-top:16px}}
+#filme{outline:none;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 0 calc(14px + env(safe-area-inset-bottom));z-index:52;visibility:hidden;transform:none;opacity:0;transition:opacity .45s,visibility .45s}#filme.open{opacity:1;visibility:visible}.fbar{height:3px;margin:0 20px;border-radius:3px;background:#2E2E2E;overflow:hidden}.fbar i{display:block;height:100%;background:var(--bone);transform:scaleX(0);transform-origin:0 50%}
+.fq{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center}.fq video{display:block;max-width:100%;max-height:100%;aspect-ratio:9/16;border-radius:18px;background:var(--bone)}.fplay{position:absolute;width:84px;height:84px;border-radius:50%;background:var(--agnus);color:var(--ink);display:grid;place-items:center}.fplay[hidden]{display:none}
+.fctl{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 20px}.fctl button{min-height:50px;border-radius:999px;border:1px solid #3A3A3A;font-size:15px;font-weight:600}.fctl button.ok{background:var(--agnus);border-color:var(--agnus);color:var(--ink)}
 .mom{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink)}.mom::before{content:"";flex:0 0 8px;height:8px;border-radius:50%;background:var(--agnus)}.mom.rest::before{background:transparent;border:1.5px solid #6B6B6B}.mom.logo::before{background:#633523}
 .mom-t{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.1;margin:8px 0 12px}.linha{position:relative;display:flex;gap:3px;height:8px;margin-bottom:12px}.linha i{background:#DCDAD6;border-radius:3px}.linha i.p{background:var(--agnus)}.linha b{position:absolute;top:-5px;width:4px;height:18px;margin-left:-2px;border-radius:2px;background:var(--ink);box-shadow:0 0 0 2px #fff}
 .mes-cta{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;background:var(--agnus);color:var(--ink);border-radius:var(--r);padding:18px;margin:12px 0 4px;font-size:14px}.mes-cta b{display:block;font-family:var(--serif);font-weight:400;font-size:27px;line-height:1.1;margin-bottom:3px}.mes-cta>span:last-child{font-size:20px}
@@ -765,6 +771,7 @@ nav.tabs button{font-size:10.5px;letter-spacing:-.01em}.est-total small{font-fam
   <section class="layer dark" id="timer" aria-label="Preparo"></section>
   <section class="layer ob" id="onboard" aria-label="Boas-vindas"></section>
   <section class="layer" id="caf" aria-label="Cafeína"></section>
+  <section class="layer dark" id="filme" aria-label="Como funciona o Kórdus" tabindex="-1"></section>
   <section class="layer" id="retro" aria-label="Retrospectiva do mês" tabindex="-1"></section>
 
   <section class="landing" id="landing" aria-label="Entrada">
@@ -774,6 +781,7 @@ nav.tabs button{font-size:10.5px;letter-spacing:-.01em}.est-total small{font-fam
       <span class="l-line"></span>
       <p class="l-tag">Café para quem cria<br>o que fica.</p>
       <div class="l-meta"><span>Receitas</span><span>Estoque</span><span>Clube</span></div>
+      <button class="l-ver" data-act="filme"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>Veja como funciona</button>
       <p class="l-micro">Kórdus, 2026. Uma marca Agnus. Brasília, Brasil.</p>
     </div>
     <button class="l-cue" data-act="enter"><i></i>Role para entrar</button>
@@ -847,7 +855,7 @@ let CASA=null,lastCasaSnap='',casaT=0,casaCh=null,SB=null,USER=null,RADAR=[],MAR
 const KEY='agnus-coffee-v1';
 const DEF={onboarded:false,methods:['v60'],scale:'tem',palate:0,grinder:'comandante',grinders:[],grinderId:null,coffeeId:'dropit-allday',diary:[],waitlist:false,events:[],encontro:{r:null,em:0},favorites:['kasuya','hoffmann-press'],caffeine:[],name:'',stock:{},casaId:null,sound:'som',myRecipes:[],subscribed:false,myCoffees:[],profile:{weight:'',height:'',preg:false},locais:[{id:'casa',nome:'Casa'}],locAtivo:'casa',cafeNotas:{},compartilhar:false,preClube:false};
 let S;
-const APP_VERSION='1.16.0',BUILD=22,STATE_V=5;
+const APP_VERSION='1.17.0',BUILD=23,STATE_V=5;
 /* Migrações: quando um campo mudar de formato numa atualização, adicione um passo aqui.
    Nunca apague campos antigos sem converter: assim ninguém perde dados ao atualizar. */
 const GRINDER_PRESETS=[
@@ -1516,7 +1524,7 @@ function openRate(){
   <div class="advice" id="advice"><p class="label">Para o próximo take</p><p style="margin-top:6px">Marque o que sentiu e o app sugere o ajuste.</p></div>
   <p class="label" style="margin:16px 0 4px">Quanto você bebeu?</p><p class="notes" style="margin-bottom:8px">Você preparou cerca de ${T.p.water} ${T.r.engine==='espresso'?'g':'ml'}. A cafeína conta só o que você tomou.</p>
   <div class="seg seg4" id="pctPick">${[25,50,75,100].map(n=>`<button class="${R.pct===n?'on':''}" data-act="rpct" data-id="${n}">${n}%</button>`).join('')}</div>
-  <div class="field" style="margin-top:14px"><label for="takeObs">Anotação (opcional)</label><input class="txt" id="takeObs" placeholder="Ex.: dividi com a Rebeca, ficou ótimo gelado" autocomplete="off"></div>
+  <div class="field" style="margin-top:14px"><label for="takeObs">Anotação (opcional)</label><input class="txt" id="takeObs" placeholder="Ex.: dividi com um amigo, ficou ótimo gelado" autocomplete="off"></div>
   <button class="cta dark" style="margin-top:16px" data-act="saveTake">Salvar no diário</button>`);
 }
 function coffeePicker(){
@@ -1728,6 +1736,20 @@ function newRecipeSheet(){NR={m:S.methods[0]||'v60',g:6};const b=RECIPES.find(r=
   <p class="disclaim">O passo a passo segue o método escolhido e continua ajustável por doçura, corpo e torra.</p>
   <button class="cta dark" style="margin-top:18px" data-act="saveRecipe">Salvar receita</button>`)}
 
+/* ---------- filme: como funciona ---------- */
+const FILME='media/como-funciona-1';let FD=null;
+function filmeAbrir(depois){FD=depois||null;if(USER&&!S.filme){S.filme=1;save()}closeSheet();const e=$('#filme');
+  e.innerHTML=`<div class="fbar" aria-hidden="true"><i></i></div><div class="fq"><video playsinline muted preload="auto" poster="${FILME}.jpg" src="${FILME}.mp4" aria-label="Filme de um minuto mostrando como entrar, guardar um café, escolher a receita e preparar"></video><button class="fplay" data-act="filmeToca" aria-label="Tocar" hidden><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg></button></div>
+  <div class="fctl"><button data-act="filmeSom" id="fSom">Ligar o som</button><button data-act="filmeFim" id="fFim">Pular</button></div>`;
+  e.classList.add('open');e.focus({preventScroll:true});const v=e.querySelector('video'),b=e.querySelector('.fbar i'),p=e.querySelector('.fplay');
+  v.ontimeupdate=()=>{if(v.duration)b.style.transform=`scaleX(${v.currentTime/v.duration})`};v.onplay=()=>{p.hidden=true};v.onpause=()=>{if(!v.ended)p.hidden=false};v.onclick=()=>v.paused?v.play().catch(()=>{}):v.pause();
+  v.onended=()=>{$('#fFim').textContent=USER?'Começar':'Entrar no Kórdus';$('#fFim').classList.add('ok');$('#fSom').textContent='Ver de novo';$('#fSom').dataset.act='filmeDeNovo';track('filme_completo')};
+  v.onerror=()=>{if(!navigator.onLine||v.error){toast('Não consegui carregar o filme agora');filmeFim()}};
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)p.hidden=false;else v.play().catch(()=>{p.hidden=false})}
+function filmeV(){return $('#filme video')}
+function filmeFim(){const e=$('#filme'),v=filmeV();if(!v)return;v.onpause=v.onerror=v.onended=null;v.pause();v.removeAttribute('src');v.load();e.classList.remove('open');setTimeout(()=>{if(!e.classList.contains('open'))e.innerHTML=''},500);const d=FD;FD=null;if(!entered)enter();if(d)setTimeout(d,700)}
+/* primeira vez de cada conta: o filme vem antes de tudo; quem já usa o app não é interrompido */
+function filmePrimeira(depois){if(S.filme||(S.diary||[]).length>=3||T||document.querySelector('.layer.open:not(#onboard)')){if(depois)depois();return}filmeAbrir(depois)}
 /* ---------- seu mês em café ---------- */
 let MES=null,MESB=null;
 function mesDados(ano,mes){const d=(S.diary||[]).filter(x=>{const t=new Date(x.at);return t.getFullYear()===ano&&t.getMonth()===mes});if(d.length<3)return null;
@@ -1983,7 +2005,9 @@ async function onLogin(){
   closeSheet();render();toast('Conectado'+(firstName()?', '+firstName():''));
   let novo=null;try{novo=localStorage.getItem('agnus-novo');localStorage.removeItem('agnus-novo')}catch(e){}
   if(vazia&&!novo&&!ls.get('kordus-ok-'+uid)){enter();setTimeout(()=>{if(USER&&USER.id===uid)contaVaziaSheet(ult)},900);return}
-  if(novo){ls.set('kordus-ok-'+uid,1);enter();if(!S.preClube)setTimeout(()=>{preClubeSheet().catch(()=>{})},1500)}
+  const pre=()=>{if(USER&&USER.id===uid&&!S.preClube&&!document.querySelector('.layer.open'))preClubeSheet().catch(()=>{})};
+  if(novo){ls.set('kordus-ok-'+uid,1);enter();setTimeout(()=>{if(USER&&USER.id===uid)filmePrimeira(pre)},1300);return}
+  if(primeira&&!S.filme&&(S.diary||[]).length<3)setTimeout(function vez(){if(!USER||USER.id!==uid||S.filme)return;if(entered&&S.onboarded&&livre()&&$('#landing').classList.contains('hidden'))filmePrimeira();else if(document.visibilityState==='visible')setTimeout(vez,1500)},1300);
 }
 function onLogout(){clearTimeout(cloudT);clearTimeout(casaT);clearTimeout(nuvemT);if(casaCh){SB.removeChannel(casaCh);casaCh=null}CASA=null;lastCasaSnap='';UID=null;cloudReady=false;isTeam=false;RADAR=[];MARCAS={};const b=$('#topLogin');b.textContent='Entrar';b.classList.remove('solid');delete b.dataset.sync;render()}
 function contaVaziaSheet(ult){const outra=ult&&ult.email&&ult.email!==USER.email?ult.email:'';
@@ -2011,6 +2035,7 @@ function accountSheet(){const nm=(USER.user_metadata&&(USER.user_metadata.full_n
   <button class="cta" style="margin-top:10px;border:1px solid var(--line)" data-act="logout">Sair da conta</button>
   <p class="disclaim">Ao sair, nada é apagado. Tudo volta quando você entrar com este mesmo e-mail.${isTeam?' Seu acesso é da equipe Kórdus.':''}</p>
   <div data-aviso>${avisoHtml()}</div>
+  <button class="link" style="margin-top:16px" data-act="filme">Ver como o app funciona</button>
   <p class="disclaim">Versão ${APP_VERSION}. <button class="link" data-act="buscarVersao">Buscar atualização</button></p>`)}
 async function loginGoogle(hint){try{const {error}=await SB.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname,queryParams:hint?{login_hint:hint}:{prompt:'select_account'}}});if(error)throw error}catch(e){toast('Não consegui abrir o login do Google')}}
 async function loginEmail(){const em=($('#loginEmail').value||'').trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){toast('Digite um e-mail válido');return}
@@ -2043,7 +2068,7 @@ function enter(){
   setTimeout(()=>{l.classList.add('hidden');$('#app').classList.remove('entering');if(!S.onboarded)openOnboard()},1150);setTimeout(retroAuto,2600);setTimeout(retroAuto,7000);
 }
 function showLanding(){const l=$('#landing');l.classList.remove('hidden');l.getBoundingClientRect();l.classList.remove('gone');entered=false;
-  l.querySelectorAll('.l-logo .lamb,.l-word img,.l-sub,.l-line,.l-tag,.l-ital,.l-meta,.l-micro,.l-cue,.l-glow').forEach(el=>{el.style.animation='none';el.getBoundingClientRect();el.style.animation=''})}
+  l.querySelectorAll('.l-logo .lamb,.l-word img,.l-sub,.l-line,.l-tag,.l-ital,.l-meta,.l-ver,.l-micro,.l-cue,.l-glow').forEach(el=>{el.style.animation='none';el.getBoundingClientRect();el.style.animation=''})}
 function initLanding(){
   const l=$('#landing');let y0=null;
   l.addEventListener('wheel',e=>{if(e.deltaY>8)enter()},{passive:true});
@@ -2194,6 +2219,11 @@ document.addEventListener('click',e=>{
     case'mes':{const [a,m]=id.split('-').map(Number);mesSheet(a,m);break}
     case'retro':{const [a,m]=id.split('-').map(Number);retroAbrir(a,m);break}
     case'aviso':avisoTocar();break;
+    case'filme':filmeAbrir();break;
+    case'filmeFim':filmeFim();break;
+    case'filmeToca':filmeV().play().catch(()=>{});break;
+    case'filmeSom':{const v=filmeV();v.muted=!v.muted;$('#fSom').textContent=v.muted?'Ligar o som':'Desligar o som';if(v.paused&&!v.ended)v.play().catch(()=>{});break}
+    case'filmeDeNovo':{const v=filmeV();v.currentTime=0;v.play().catch(()=>{});const b=$('#fSom');b.dataset.act='filmeSom';b.textContent=v.muted?'Ligar o som':'Desligar o som';$('#fFim').textContent='Pular';$('#fFim').classList.remove('ok');break}
     case'retroVai':retroVai(+id);break;
     case'retroFim':retroFim();break;
     case'retroArte':{const {ano,mes}=RT;retroFim();mesSheet(ano,mes);break}
@@ -2203,7 +2233,7 @@ document.addEventListener('click',e=>{
     case'trocarConta':logout(true);break;
     case'googleUltima':{const u=ls.get('kordus-ultima');loginGoogle(u&&u.email);break}
     case'esquecerConta':ls.del('kordus-ultima');loginSheet();break;
-    case'contaOk':if(USER)ls.set('kordus-ok-'+USER.id,1);closeSheet();break;
+    case'contaOk':if(USER)ls.set('kordus-ok-'+USER.id,1);closeSheet();setTimeout(()=>filmePrimeira(),500);break;
     case'soon':toast('Disponível na próxima versão');break;
     case'onboard':openOnboard();break;
     case'obM':{const i=O.methods.indexOf(id);i>=0?O.methods.splice(i,1):O.methods.push(id);el.classList.toggle('on');break}
@@ -2232,7 +2262,7 @@ document.addEventListener('input',e=>{
   if(e.target.id==='body'){B.body=Number(e.target.value);updateBrew()}
   if(e.target.id==='q'){cafeQ=e.target.value;$('#clist').innerHTML=coffeeList()}
 });
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#sheet').classList.contains('open'))closeSheet();else if($('#timer').classList.contains('open'))$('[data-act=closeTimer]').click();else if($('#brew').classList.contains('open'))$('[data-act=closeBrew]').click()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#sheet').classList.contains('open'))closeSheet();else if($('#filme').classList.contains('open'))filmeFim();else if($('#timer').classList.contains('open'))$('[data-act=closeTimer]').click();else if($('#brew').classList.contains('open'))$('[data-act=closeBrew]').click()}});
 window.addEventListener('hashchange',route);
 
 /* ---------- início ---------- */
