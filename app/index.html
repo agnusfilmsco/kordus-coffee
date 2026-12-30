@@ -163,6 +163,8 @@ main#view{flex:1;overflow-y:auto;overflow-x:hidden;padding:4px 20px calc(110px +
 .cgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .hot{flex:0 0 200px;display:flex;flex-direction:column;gap:12px;text-align:left;padding:16px;border-radius:18px;background:var(--ink);color:var(--bone)}
 .hot .label{color:#9B9B9B}
+.lcard{flex:0 0 200px;display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:18px;background:var(--paper);border:1px solid var(--line)}.lcard .cname{font-size:21px}.lcard .lorig{margin-top:auto;padding-top:6px}
+.lbtn{display:flex;align-items:center;justify-content:center;gap:7px;padding:11px;border-radius:999px;border:1px solid var(--line);font-size:13px;font-weight:600;color:#5E5E5E;text-decoration:none}.lbtn:disabled{cursor:not-allowed}.lbtn.on{background:var(--ink);border-color:var(--ink);color:var(--bone)}
 .hot .notes{color:#C8C8C8}
 .foot{font-size:12px;color:var(--muted);margin-top:18px}
 
@@ -845,12 +847,29 @@ const RECIPES=[
   {id:'melitta-casa',m:'melitta',name:'Coado de casa',author:'Tradição brasileira · medida ABIC',tag:'Dia a dia',desc:'80 g de pó por litro, como recomenda a ABIC. Pré-infusão, dois despejos grandes e o cone escorrendo devagar pelo furo pequeno da Melitta.',dose:32,ratio:12.5,temp:92,grind:5,engine:'melitta'},
   {id:'melitta-especial',m:'melitta',name:'Melitta especial',author:'Casa Kórdus',tag:'Café especial',desc:'Mesma técnica da Melitta, na proporção do café especial (1:16). Mais aroma e menos amargor.',dose:20,ratio:16,temp:93,grind:5.5,engine:'melitta'},
   {id:'hoffmann-press',m:'prensa',name:'Prensa sem borra',author:'James Hoffmann',tag:'Clássica',desc:'Quebre a crosta, tire a espuma e espere. Corpo sem lama no fundo.',dose:30,ratio:16.7,temp:96,grind:8.5,engine:'press'},
+  {id:'aero-mundial-26',m:'aeropress',name:'Campeã mundial',author:'Derlin Roa · Colômbia',tag:'Mundial 2026',desc:'A receita que venceu o mundial de AeroPress de 2026: concentrada, moagem grossa e água a 70 °C no fim, direto na xícara.',dose:19,ratio:9.47,temp:90,grind:10,engine:'aeromundial'},
   {id:'hoffmann-aero',m:'aeropress',name:'AeroPress definitiva',author:'James Hoffmann',tag:'Rápida',desc:'Moagem fina, dois minutos de infusão, prensa lenta.',dose:11,ratio:18,temp:98,grind:3.5,engine:'aero'},
   {id:'aero-invertida',m:'aeropress',name:'Invertida',author:'Estilo campeonato',tag:'Encorpada',desc:'De cabeça para baixo: nada pinga antes da hora.',dose:15,ratio:14.5,temp:88,grind:4,engine:'aeroinv'},
   {id:'moka-suave',m:'moka',name:'Moka sem amargor',author:'Casa Kórdus',tag:'Italiana',desc:'Água já quente e fogo baixo. Tire do fogo antes de borbulhar.',dose:16,ratio:7,temp:90,grind:3,engine:'moka'},
   {id:'espresso-12',m:'espresso',name:'Espresso 1:2',author:'Padrão de cafeteria',tag:'Base',desc:'18 g entram, 36 g saem, entre 25 e 30 segundos.',dose:18,ratio:2,temp:93,grind:1.2,engine:'espresso'},
   {id:'cold-14',m:'cold',name:'Cold brew 14 h',author:'Casa Kórdus',tag:'Verão',desc:'Concentrado de geladeira. Sirva com gelo e água ou leite.',dose:100,ratio:10,temp:null,grind:9.5,engine:'cold'}
 ];
+/* Cafés para comprar direto na loja da torrefação. Com LOJA_ABERTA=false aparecem com cadeado e sem link. Conferidos nas lojas em 30/12/2026. */
+const LOJA_ABERTA=false;
+const LOJA=[
+  {id:'muy-alvaro',brand:'Muy Café',name:'Grão do Álvaro',notes:['melaço','chocolate','mascavo'],origin:'Chapada dos Veadeiros, GO',g:250,url:'https://loja.muycafe.com.br/grao-do-alvaro-cafe-especial-cerrado-goiano-250g'},
+  {id:'studio-paulo',brand:'Studio Grão',name:'Paulo Henrique',notes:['doce','maçã verde'],origin:'Matas de Minas',g:200,url:'https://www.studiograo.com.br/product-page/catigu%C3%A1'},
+  {id:'muy-maristela',brand:'Muy Café',name:'Grão da Maristela',notes:['frutas tropicais','abacaxi','vinho'],origin:'Cerrado Mineiro',g:250,url:'https://loja.muycafe.com.br/gro-da-maristela-caf-especial-cerrado-mineiro-250g'},
+  {id:'cafetto-solaris',brand:'Cafetto',name:'Solaris',notes:['cajá-manga','laranja'],origin:'Muzambinho, MG',g:250,url:'https://cafettocompany.com.br/produtos/solaris/'},
+  {id:'cafetto-melaco',brand:'Cafetto',name:'Melaço',notes:['melaço','rapadura'],origin:'Processo natural',g:250,url:'https://cafettocompany.com.br/produtos/cafe-melaco-dos-chagas/'},
+  {id:'doko-amora',brand:'Doko',name:'Amora e Especiarias',notes:['morango','amora','especiarias'],origin:'Ibiraci, MG',g:250,url:'https://www.dokocafesespeciais.com.br/produtos/amora-e-especiarias-castillo-glp0e/'},
+  {id:'doko-baunilha',brand:'Doko',name:'Baunilha e Caramelo',notes:['caramelo','lichia','baunilha'],origin:'Muzambinho, MG',g:250,url:'https://www.dokocafesespeciais.com.br/produtos/baunilha-e-caramelo-catuai-vermelho-1mcyt/'}
+];
+function lojaUrl(c){const u=new URL(c.url);u.searchParams.set('utm_source','kordus');u.searchParams.set('utm_medium','app');return u.toString()}
+function lojaBlock(){return `<section class="loja"><div class="sec-h"><p class="label">Direto da torrefação</p>${LOJA_ABERTA?'':`<span class="tag">${lockIco()} Em breve</span>`}</div>
+    <p class="notes" style="margin:0 0 12px">${LOJA_ABERTA?'Toque e compre na loja de quem torrou.':'Cafés que você vai poder comprar na loja de quem torrou. O link ainda está fechado.'}</p>
+    <div class="hscroll">${LOJA.map(c=>`<div class="lcard"><span class="label">${c.brand}</span><span class="cname">${c.name}</span><span class="notes">${c.notes.join(' · ')}</span><span class="notes lorig">${c.origin} · ${c.g} g</span>${LOJA_ABERTA?`<a class="lbtn on" href="${lojaUrl(c)}" target="_blank" rel="noopener" data-act="buyClick" data-id="${slugify(c.brand)}" data-c="${c.id}">Ver na loja ↗</a>`:`<button class="lbtn" disabled>${lockIco()} Ver na loja</button>`}</div>`).join('')}</div>
+    <p class="disclaim" style="margin:8px 0 26px">Notas informadas pelas próprias lojas.</p></section>`}
 const byId=(arr,id)=>arr.find(x=>x.id===id);
 function allRecipes(){return [...((typeof S!=='undefined'&&S.myRecipes)||[]),...RECIPES]}
 function recipeById(id){return allRecipes().find(r=>r.id===id)}
@@ -863,7 +882,7 @@ let CASA=null,lastCasaSnap='',casaT=0,casaCh=null,SB=null,USER=null,RADAR=[],MAR
 const KEY='agnus-coffee-v1';
 const DEF={onboarded:false,methods:['v60'],scale:'tem',palate:0,grinder:'comandante',grinders:[],grinderId:null,coffeeId:'dropit-allday',diary:[],waitlist:false,events:[],encontro:{r:null,em:0},favorites:['kasuya','hoffmann-press'],caffeine:[],name:'',stock:{},casaId:null,sound:'som',myRecipes:[],subscribed:false,myCoffees:[],profile:{weight:'',height:'',preg:false},locais:[{id:'casa',nome:'Casa'}],locAtivo:'casa',cafeNotas:{},compartilhar:false,preClube:false};
 let S;
-const APP_VERSION='1.24.0',BUILD=35,STATE_V=5;
+const APP_VERSION='1.25.0',BUILD=36,STATE_V=5;
 /* Migrações: quando um campo mudar de formato numa atualização, adicione um passo aqui.
    Nunca apague campos antigos sem converter: assim ninguém perde dados ao atualizar. */
 const GRINDER_PRESETS=[
@@ -992,6 +1011,12 @@ const ENG={
     {at:0,title:`Invertido: despeje ${bl} g`,target:bl,dur:8,note:'Bloom de 30 segundos'},
     {at:30,title:`Complete até ${w} g`,target:w,dur:15,note:'Mexa três vezes'},
     {at:fl,title:'Tampe, vire e prense',target:null,note:'Pressão constante por 30 s'}],end:fl+35,extra:{sp:fl}}},
+  aeromundial(d,w){const p=Math.round(w/3),f=w-p*2;return{steps:[
+    {at:0,title:`Despeje ${p} g`,target:p,dur:15,note:'AeroPress em pé, do centro para fora. O original usa a tampa Flow Control; na comum, um pouco escorre antes da hora'},
+    {at:30,title:`Despeje até ${p*2} g`,target:p*2,dur:15,note:'Do mesmo jeito, do centro para fora'},
+    {at:90,title:'Gire o AeroPress',target:null,note:'Uma volta suave'},
+    {at:105,title:'Prense por 10 segundos',target:null,note:'Pressão leve'},
+    {at:115,title:`Junte ${f} g de água a 70 °C`,target:null,note:'Direto na xícara, sem passar pelo pó'}],end:130}},
   moka(d){return{steps:[
     {at:0,title:'Água quente até a válvula',target:null,note:`Cesta cheia sem compactar (≈ ${d} g). Fogo baixo, tampa aberta`},
     {at:150,title:'Observe a subida',target:null,note:'O café deve sair cor de mel, devagar'},
@@ -1014,6 +1039,7 @@ function compute(r,c){
   if(r.engine==='espresso')ratio=2-b*.25;
   else if(r.engine==='cold')ratio=r.ratio-b;
   else if(r.engine==='moka')ratio=r.ratio;
+  else if(r.engine==='aeromundial')ratio=r.ratio-b*.5;
   else ratio=Math.max(12,r.ratio-b*.6);
   const dose=c.dose,water=Math.round(dose*ratio);
   const out=ENG[r.engine](dose,water,s,b,r);
@@ -1213,6 +1239,7 @@ const VIEWS={
     <p class="lede">As torrefações mais comentadas do Brasil, por torra e por perfil. Escolha um e a receita se ajusta.</p>
     <p class="label" style="margin-bottom:10px">Em alta</p>
     <div class="hscroll" style="margin-bottom:24px">${hot.map(c=>`<button class="hot" data-act="coffee" data-id="${c.id}"><span class="label">${c.brand}</span><span class="cname">${c.name}</span><span class="notes">${c.notes.join(' · ')}</span><span class="tag" style="align-self:flex-start">Torra ${c.roastLabel||ROAST[c.roast].toLowerCase()}</span></button>`).join('')}</div>
+    ${lojaBlock()}
     <button class="addbtn" data-act="addCoffee">+ Adicionar o meu café</button>
     <label class="search" for="q"><svg class="ico" viewBox="0 0 32 32" width="18" height="18" aria-hidden="true"><circle cx="14" cy="14" r="8"/><path d="m20 20 7 7"/></svg><input id="q" type="search" placeholder="Buscar marca ou nota (ex.: caramelo)" value="${cafeQ}" autocomplete="off"></label>
     <div class="filters">${['todas','clara','media','escura'].map(r=>`<button class="f ${cafeRoast===r?'on':''}" data-act="croast" data-id="${r}">${r==='todas'?'Toda torra':'Torra '+ROAST[r].toLowerCase()}</button>`).join('')}</div>
