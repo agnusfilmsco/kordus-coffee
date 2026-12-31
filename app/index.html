@@ -727,6 +727,7 @@ nav.tabs button{letter-spacing:.04em;font-size:9.5px}
 nav.tabs button{font-size:10.5px;letter-spacing:-.01em}.est-total small{font-family:var(--sans);font-size:20px}
 .club-lock .it,.club-hero .it{color:#F6F4F0;font-size:19px}
 .divi-bar{display:flex;gap:3px;height:12px;margin:12px 0 14px}.divi-bar[hidden]{display:none}.divi-bar i{display:block;min-width:0;background:#633523;border-radius:4px;transition:flex .35s}.divi-bar i.fz{background:#C9C9C7}
+.mixl{display:flex;flex-direction:column}.mixr{display:flex;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}.mixr>.mn{flex:1;min-width:0}.mixr .cname{display:block;font-size:19px;line-height:1.15}.mixr .notes{display:block;font-size:13px}.mixr button.q{flex:0 0 40px;height:44px;border-radius:999px;border:1px solid var(--line);font-size:19px;line-height:1}.mixr input{width:46px;height:44px;border:0;background:none;text-align:center;font:inherit;font-size:20px;font-weight:600;font-variant-numeric:tabular-nums;padding:0;-moz-appearance:textfield}.mixr input::-webkit-inner-spin-button{appearance:none}.mixr .x{flex:0 0 32px;height:44px;font-size:19px;color:var(--muted)}.mixb{display:flex;height:8px;gap:2px;margin:14px 0 4px;border-radius:99px;overflow:hidden}.mixb i{background:var(--ink);transition:flex .25s}.mixb i:nth-child(2){background:var(--agnus)}.mixb i:nth-child(3){background:#633523}.mixb i:nth-child(4){background:#9A9A9A}.mixf{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.mixf .mini-btn{margin:0;min-height:38px;padding:8px 14px;font-size:13px}
 #divSave[hidden]{display:none}#segOnde{grid-template-columns:1fr 1fr}#segOnde button{white-space:nowrap}.divi .f2{align-items:end}.divi label{display:flex;align-items:center;gap:5px;min-height:20px}.divi input{width:100%;min-height:48px;font-size:20px}.divi #divTot{margin-top:10px}.divi .gchips button{min-height:38px}
 .salvo{display:flex;flex-direction:column;gap:2px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 14px;font-size:13px;color:var(--ink);overflow-wrap:anywhere}.salvo span{color:#5E5E5E;font-size:12.5px}.salvo b{font-weight:600}.salvo b.al{color:#B52A08}button.salvo{margin-top:10px;min-height:44px}
 #retro{overflow:hidden;transition:transform .45s cubic-bezier(.2,.75,.2,1),visibility .45s;outline:none;--rf:var(--ink);--rs:#5E5E5E;--rl:rgba(10,10,10,.18);--rb:var(--agnus)}#retro[data-cor=laranja]{background:var(--agnus);--rs:var(--ink);--rl:rgba(10,10,10,.3);--rb:var(--ink)}#retro[data-cor=preto]{background:var(--ink);--rf:var(--bone);--rs:#B5B5B5;--rl:#2E2E2E}#retro{color:var(--rf)}
@@ -882,7 +883,7 @@ let CASA=null,lastCasaSnap='',casaT=0,casaCh=null,SB=null,USER=null,RADAR=[],MAR
 const KEY='agnus-coffee-v1';
 const DEF={onboarded:false,methods:['v60'],scale:'tem',palate:0,grinder:'comandante',grinders:[],grinderId:null,coffeeId:'dropit-allday',diary:[],waitlist:false,events:[],encontro:{r:null,em:0},favorites:['kasuya','hoffmann-press'],caffeine:[],name:'',stock:{},casaId:null,sound:'som',myRecipes:[],subscribed:false,myCoffees:[],profile:{weight:'',height:'',preg:false},locais:[{id:'casa',nome:'Casa'}],locAtivo:'casa',cafeNotas:{},compartilhar:false,preClube:false};
 let S;
-const APP_VERSION='1.26.1',BUILD=39,STATE_V=5;
+const APP_VERSION='1.27.0',BUILD=40,STATE_V=5;
 /* Migrações: quando um campo mudar de formato numa atualização, adicione um passo aqui.
    Nunca apague campos antigos sem converter: assim ninguém perde dados ao atualizar. */
 const GRINDER_PRESETS=[
@@ -1136,9 +1137,10 @@ function cafeNota(id){return (S.cafeNotas||{})[id]||0}
 function notaPick(id){const n=cafeNota(id);return `<div class="nota-pick" role="group" aria-label="Sua nota para este café">${[1,2,3,4,5].map(k=>`<button class="${k<=n?'on':''}" data-act="cafeNota" data-id="${id}" data-n="${k}" aria-label="${k} de 5: ${NOTA_TXT[k]}">★</button>`).join('')}<span>${n?NOTA_TXT[n]:'Toque para dar nota'}</span></div>`}
 function firstName(){return (S.name||'').trim().split(' ')[0]}
 function lastHero(L,c){const r=recipeById(L.r);if(!r)return'';const p=compute(r,{dose:L.dose,roast:L.roast||'media',sweet:L.sweet||0,body:L.body||0});const lc=coffeeById(L.c)||c;
+  const nomeC=L.mix?takeCafe(L):lc.brand+' '+lc.name;
   return `<article class="hero">${seal('h').replace('class="seal"','class="seal bigseal"')}
     <p class="label">Repetir último preparo</p><h2>${METHODS[r.m]} · ${r.name}</h2>
-    <p class="meta">${lc.brand} ${lc.name} · ${L.grindUsed!=null?(L.grinder||'Moagem')+' '+fmtG(L.grindUsed):grindClicks(p.grind)}</p>
+    <p class="meta">${nomeC} · ${L.grindUsed!=null?(L.grinder||'Moagem')+' '+fmtG(L.grindUsed):grindClicks(p.grind)}</p>
     <div class="params"><div><b>${p.dose}g</b><small>Café</small></div><div><b>${p.water}</b><small>${r.engine==='espresso'?'g na xícara':'ml água'}</small></div><div><b>${p.temp!=null?p.temp+'°':'Fria'}</b><small>Água</small></div><div><b>${mmss(p.end)}</b><small>Tempo</small></div></div>
     <button class="cta" data-act="repeatGo" data-id="${S.diary.length-1}">Repetir receita <span aria-hidden="true">→</span></button></article>`}
 function suggestion(){const m=S.methods[0]||'v60';return RECIPES.find(r=>r.m===m)||RECIPES[0]}
@@ -1250,13 +1252,13 @@ const VIEWS={
   diario(){
     const real=S.diary.length>0;
     const brands=[...new Set(allCoffees().map(c=>c.brand))];
-    const tried=new Set(S.diary.map(x=>(coffeeById(x.c)||{}).brand));
+    const tried=new Set(S.diary.flatMap(x=>mixDe(x).map(m=>(coffeeById(m.c)||{}).brand)));
     const avg=real?(S.diary.reduce((a,b)=>a+b.rate,0)/S.diary.length).toFixed(1).replace('.',','):'—';
     const now=new Date(),m=now.getMonth(),y=now.getFullYear(),inM=(x,mm,yy)=>{const d=new Date(x.at);return d.getMonth()===mm&&d.getFullYear()===yy};
     const pm=m?m-1:11,py=m?y:y-1,cur=S.diary.filter(x=>inM(x,m,y)),prev=S.diary.filter(x=>inM(x,pm,py)),diff=cur.length-prev.length;
     const mc={};cur.forEach(x=>{const r=recipeById(x.r);if(r)mc[r.m]=(mc[r.m]||0)+1});const top=Object.entries(mc).sort((a,b)=>b[1]-a[1])[0];
     const best=cur.length?Math.max(...cur.map(x=>x.rate)):null;
-    const row=(x,i)=>{const r=recipeById(x.r),c=coffeeById(x.c)||{brand:'',name:'Café'};if(!r)return'';const t=new Date(x.at);return `<div class="take"><div class="tk">Take<b>${String(x.n).padStart(2,'0')}</b></div><div><h4>${METHODS[r.m]} · ${r.name}</h4><p>${c.name} · ${diaMode==='dia'?t.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):t.toLocaleDateString('pt-BR',{day:'2-digit',month:'short'})} · ${x.dose} g${x.grindUsed!=null?' · '+(x.grinder||'moagem')+' '+fmtG(x.grindUsed):''}${x.pct&&x.pct<100?' · bebeu '+x.pct+'%':''}${x.tags&&x.tags.length?' · '+x.tags.join(', '):''}${x.obs?'<br><i>'+x.obs.replace(/[<>&]/g,'')+'</i>':''}</p></div><div style="text-align:right">${stars(x.rate)}<button class="link" style="display:block;margin-top:6px;margin-left:auto" data-act="repeatTake" data-id="${i}">↻ Repetir</button></div></div>`};
+    const row=(x,i)=>{const r=recipeById(x.r),c=coffeeById(x.c)||{brand:'',name:'Café'};if(!r)return'';const t=new Date(x.at);return `<div class="take"><div class="tk">Take<b>${String(x.n).padStart(2,'0')}</b></div><div><h4>${METHODS[r.m]} · ${r.name}</h4><p>${x.mix?takeCafe(x):c.name} · ${diaMode==='dia'?t.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):t.toLocaleDateString('pt-BR',{day:'2-digit',month:'short'})} · ${x.dose} g${x.grindUsed!=null?' · '+(x.grinder||'moagem')+' '+fmtG(x.grindUsed):''}${x.pct&&x.pct<100?' · bebeu '+x.pct+'%':''}${x.tags&&x.tags.length?' · '+x.tags.join(', '):''}${x.obs?'<br><i>'+x.obs.replace(/[<>&]/g,'')+'</i>':''}</p></div><div style="text-align:right">${stars(x.rate)}<button class="link" style="display:block;margin-top:6px;margin-left:auto" data-act="repeatTake" data-id="${i}">↻ Repetir</button></div></div>`};
     const day=new Date();day.setDate(day.getDate()+diaDay);const dk=day.toDateString();
     const dayItems=S.diary.map((x,i)=>[x,i]).filter(([x])=>dayKey(x.at)===dk).reverse();
     const dayMg=S.caffeine.filter(x=>dayKey(x.t)===dk).reduce((a,b)=>a+b.mg,0);
@@ -1338,7 +1340,7 @@ function lockIco(){return '<svg class="ico lock" viewBox="0 0 24 24" width="12" 
 function myCode(){return USER?USER.id.replace(/-/g,'').slice(0,6).toUpperCase():''}
 function vitrineDados(){const notas=S.cafeNotas||{};
   const fav=Object.entries(notas).filter(e=>e[1]>=3).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([id,n])=>{const c=coffeeById(id);return c?{id:id.split('--')[0],brand:c.brand,name:c.name,notes:(c.notes||[]).slice(0,3),roast:c.roast,nota:n}:null}).filter(Boolean);
-  const takes=S.diary.slice(-12).reverse().map(x=>{const r=recipeById(x.r),c=coffeeById(x.c);if(!r)return null;const std=RECIPES.some(q=>q.id===r.id);return{rid:r.id,rn:r.name,m:r.m,au:r.author,rec:std?null:r,cafe:c?c.brand+' '+c.name:null,dose:x.dose,water:x.water,ratio:x.ratio,temp:x.temp,rate:x.rate,sweet:x.sweet||0,body:x.body||0,roast:x.roast||'media',grinder:x.grinder||null,grindUsed:x.grindUsed!=null?x.grindUsed:null,at:x.at}}).filter(Boolean);
+  const takes=S.diary.slice(-12).reverse().map(x=>{const r=recipeById(x.r),c=coffeeById(x.c);if(!r)return null;const std=RECIPES.some(q=>q.id===r.id);return{rid:r.id,rn:r.name,m:r.m,au:r.author,rec:std?null:r,cafe:x.mix?'Blend: '+x.mix.map(m=>cafeN(m.c)).join(' + '):c?c.brand+' '+c.name:null,dose:x.dose,water:x.water,ratio:x.ratio,temp:x.temp,rate:x.rate,sweet:x.sweet||0,body:x.body||0,roast:x.roast||'media',grinder:x.grinder||null,grindUsed:x.grindUsed!=null?x.grindUsed:null,at:x.at}}).filter(Boolean);
   const mc={};S.diary.forEach(x=>{const r=recipeById(x.r);if(r)mc[r.m]=(mc[r.m]||0)+1});
   return{fav,takes,n:S.diary.length,metodos:Object.entries(mc).sort((a,b)=>b[1]-a[1]).slice(0,3).map(e=>e[0])}}
 async function pushVitrine(){if(!SB||!USER)return;const nm=firstName()||((USER.user_metadata&&(USER.user_metadata.full_name||USER.user_metadata.name))||'').split(' ')[0]||'Cafezeiro';
@@ -1430,8 +1432,8 @@ function renderBrew(){
     <h1 class="page-title" style="margin-top:4px">${r.name}</h1>
     <p class="notes" style="margin:0 0 4px">${r.author}</p>
 
-    <div class="block"><button class="coffee-pick" data-act="pickCoffee">${bagFor(c)}<span style="flex:1;min-width:0"><span class="cname" style="display:block;font-size:20px">${c.name}</span><span class="notes">${c.brand}${(si=>si?` · <span style="color:${si.low?'#B52A08':'inherit'}">restam ${si.left} g</span>`:'')(stockInfo(c.id))}</span></span><span class="link">Trocar</span></button>
-      ${(st=>st&&frG(st)&&pacG(st)?`<div class="seg" id="segOnde" style="margin-top:14px" role="group" aria-label="De onde sai este café">${[['pac','Do pacote'],['frz','Congelado']].map(([k,n])=>`<button class="${(B.frz?'frz':'pac')===k?'on':''}" data-act="deOnde" data-id="${k}">${n}</button>`).join('')}</div>`:'')((S.stock||{})[c.id])}</div>
+    <div class="block">${B.mix?mixBloco():`<button class="coffee-pick" data-act="pickCoffee">${bagFor(c)}<span style="flex:1;min-width:0"><span class="cname" style="display:block;font-size:20px">${c.name}</span><span class="notes">${c.brand}${(si=>si?` · <span style="color:${si.low?'#B52A08':'inherit'}">restam ${si.left} g</span>`:'')(stockInfo(c.id))}</span></span><span class="link">Trocar</span></button><button class="mini-btn" style="margin-top:14px;min-height:38px;padding:8px 14px;font-size:13px" data-act="mixAdd">+ Misturar com outro café</button>
+      ${(st=>st&&frG(st)&&pacG(st)?`<div class="seg" id="segOnde" style="margin-top:14px" role="group" aria-label="De onde sai este café">${[['pac','Do pacote'],['frz','Congelado']].map(([k,n])=>`<button class="${(B.frz?'frz':'pac')===k?'on':''}" data-act="deOnde" data-id="${k}">${n}</button>`).join('')}</div>`:'')((S.stock||{})[c.id])}`}</div>
 
     <div class="block dose-b"><div class="stepper"><button data-act="dose" data-id="-1" aria-label="Menos café">−</button><div><div class="v" id="doseV"></div><p class="notes" id="waterV"></p></div><button data-act="dose" data-id="1" aria-label="Mais café">+</button></div>
       <div class="trio" id="pgrid"></div></div>
@@ -1462,7 +1464,7 @@ function renderBrew(){
 let lastP=null;
 function updateBrew(first){
   const p=compute(B.r,B),scaleless=S.scale==='nao',r=B.r;
-  B.p=p;
+  B.p=p;if(B.mix)mixPinta();
   $('#doseV').innerHTML=scaleless&&r.engine!=='espresso'?`${(Math.round(p.dose/6*2)/2).toString().replace('.',',')}<small> colh.</small>`:`${p.dose}<small> g</small>`;
   $('#waterV').textContent=`${p.water} ${r.engine==='espresso'||!scaleless?'g':'ml'} ${r.engine==='espresso'?'na xícara':'de água'}`;
   $('#sweetL').textContent=SWEET[B.sweet+2];
@@ -1473,7 +1475,7 @@ function updateBrew(first){
   $('#pgrid').innerHTML=cells.map(([k,v],i)=>`<div><p class="label">${k}</p><b class="${!first&&lastP&&lastP[i]!==v?'flash':''}">${v}</b></div>`).join('');
   lastP=cells.map(c=>c[1]);
   setTimeout(()=>document.querySelectorAll('#pgrid b.flash').forEach(e=>e.classList.remove('flash')),600);
-  {const c=coffeeById(S.coffeeId),mg=cafFor(r,p.dose,c),lim=cafLimit(),now=caffeineToday(),dl=cafDoseLimit();
+  {const mg=mgPreparo(r,p.dose),lim=cafLimit(),now=caffeineToday(),dl=cafDoseLimit();
    const al=now+mg>lim?'Passa do seu limite':mg>dl?'Acima da dose única':'';$('#dvCaf').textContent=al||mg+' mg';$('#dvCaf').classList.toggle('al',!!al);
    $('#cafNote').innerHTML=`<div class="meter" style="margin-top:0"><i class="${al?'warn':''}" style="width:${Math.min(100,(now+mg)/lim*100)}%"></i></div><p class="notes">Esta xícara tem cerca de ${mg} mg. Com ela, seu dia fica em ${now+mg} de ${lim} mg.</p>`}
   {const g=curGrinder();if(g&&$('#grindSug')){const [a,b2]=gRange(p.grind,g);$('#grindSug').innerHTML=`Sugestão para esta receita: <b>${fmtG(a)}–${fmtG(b2)}</b> ${g.unit} · ${grindText(p.grind).toLowerCase()}`;
@@ -1485,6 +1487,32 @@ function updateBrew(first){
 }
 
 document.addEventListener('toggle',e=>{const d=e.target;if(!d.dataset||!d.dataset.dob||!B)return;if(d.open){B.ab=d.dataset.dob;document.querySelectorAll('#brew .dob[open]').forEach(x=>{if(x!==d)x.open=false})}else if(B.ab===d.dataset.dob)B.ab=null},true);
+/* ---------- blend: vários cafés no mesmo preparo, cada um sai do seu pacote ---------- */
+const MIXMAX=4,doseMax=()=>B.r.engine==='cold'?200:60,doseMin=()=>B.r.engine==='cold'?50:6;
+const mixSoma=()=>B.mix.reduce((a,m)=>a+m.g,0);
+function mixEscala(tot){const W=B.mix.reduce((a,m)=>a+m.w,0)||1,q=B.mix.map(m=>m.w/W*tot);B.mix.forEach((m,i)=>m.g=Math.max(1,Math.floor(q[i])));
+  let f=tot-mixSoma();const o=q.map((v,i)=>[v-Math.floor(v),i]).sort((a,b)=>b[0]-a[0]);for(let k=0;f>0;k++,f--)B.mix[o[k%o.length][1]].g++;
+  while(f<0){const m=B.mix.reduce((a,b)=>b.g>a.g?b:a);if(m.g<=1)break;m.g--;f++}B.dose=mixSoma()}
+function mixPeso(){B.mix.forEach(m=>m.w=m.g);B.dose=mixSoma()}
+function mixVale(l){const v=(l||[]).filter(m=>coffeeById(m.c)&&m.g>0);return v.length>1?v.map(m=>({c:m.c,g:m.g,w:m.g,frz:false})):null}
+function mgPreparo(r,dose){return B&&B.mix?B.mix.reduce((a,m)=>a+cafFor(r,m.g,coffeeById(m.c)),0):cafFor(r,dose,coffeeById(S.coffeeId))}
+const mixDe=x=>x.mix&&x.mix.length?x.mix:[{c:x.c,g:x.dose}];
+const cafeN=id=>(coffeeById(id)||{name:'Café'}).name;
+function takeCafe(x){return x.mix?(x.blend?escTxt(x.blend):'Blend')+' · '+x.mix.map(m=>m.g+' g '+cafeN(m.c)).join(' + '):cafeN(x.c)}
+function mixInfo(m){const st=(S.stock||{})[m.c];if(!st)return'Fora do estoque: não desconta';const l=Math.max(0,Math.round(st.left));if(l<m.g)return`<span style="color:#B52A08">Só tem ${l} g</span>`;
+  return frG(st)&&pacG(st)?`restam ${l} g · <button class="link" data-act="mixFrz" data-id="${m.c}">${m.frz?'do congelado':'do pacote'}</button>`:`restam ${l} g${soFrz(st)?' · congelado':''}`}
+function mixBloco(){return `<p class="label" style="color:var(--ink)">Blend · <span id="mixT">${mixSoma()} g</span></p><div class="mixb" id="mixB" aria-hidden="true">${B.mix.map(m=>`<i style="flex:${m.g}"></i>`).join('')}</div>
+  <div class="mixl">${B.mix.map((m,i)=>`<div class="mixr"><span class="mn"><span class="cname">${cafeN(m.c)}</span><span class="notes" data-mixi="${i}">${mixInfo(m)}</span></span><button class="q" data-act="mixG" data-id="${i}" data-d="-1" aria-label="Menos ${cafeN(m.c)}">−</button><input type="number" inputmode="numeric" min="1" data-mixg="${i}" value="${m.g}" aria-label="Gramas de ${cafeN(m.c)}"><button class="q" data-act="mixG" data-id="${i}" data-d="1" aria-label="Mais ${cafeN(m.c)}">+</button><button class="x" data-act="mixTira" data-id="${i}" aria-label="Tirar ${cafeN(m.c)} do blend">×</button></div>`).join('')}</div>
+  ${new Set(B.mix.map(m=>(coffeeById(m.c)||{}).roast)).size>1?'<p class="notes" style="margin-top:10px">Torras diferentes extraem em ritmos diferentes. Prove antes de mexer na moagem.</p>':''}
+  <div class="mixf">${B.mix.length<MIXMAX?'<button class="mini-btn" data-act="mixAdd">+ Outro café</button>':''}<button class="mini-btn" data-act="mixFim">Desfazer blend</button></div>`}
+function mixPinta(){B.mix.forEach((m,i)=>{const e=document.querySelector(`[data-mixg="${i}"]`),n=document.querySelector(`[data-mixi="${i}"]`);if(e&&document.activeElement!==e)e.value=m.g;if(n)n.innerHTML=mixInfo(m);if($('#mixB'))$('#mixB').children[i].style.flex=m.g});if($('#mixT'))$('#mixT').textContent=mixSoma()+' g'}
+function mixFeitos(){const v={};S.diary.forEach((x,i)=>{if(!mixVale(x.mix)||mixVale(x.mix).length!==x.mix.length)return;const k=x.mix.map(m=>m.c+':'+m.g).sort().join('|');if(!v[k]||x.rate>=v[k].x.rate)v[k]={x,i}});return Object.values(v).sort((a,b)=>b.x.rate-a.x.rate||b.x.at-a.x.at).slice(0,3)}
+function mixSheet(){const usa=B.mix?B.mix.map(m=>m.c):[S.coffeeId],l=stockList().filter(x=>x.si.left>0&&!usa.includes(x.id)).sort((a,b)=>(stLoc(b.st)===S.locAtivo)-(stLoc(a.st)===S.locAtivo)),f=B.mix?[]:mixFeitos();
+  sheet(`<p class="label">Blend</p><h3>Misturar com qual café?</h3><p class="notes">Você escolhe as gramas de cada um. O estoque desconta de cada pacote.</p>
+  ${f.length?`<p class="label" style="margin-top:16px">Blends que você já fez</p><div class="picklist">${f.map(({x,i})=>`<button class="ccard" style="flex-direction:row;align-items:center;gap:14px" data-act="mixUsa" data-id="${i}"><span style="flex:1"><span class="cname" style="display:block;font-size:19px">${x.blend?escTxt(x.blend):'Blend'}</span><span class="notes">${x.mix.map(m=>m.g+' g '+cafeN(m.c)).join(' + ')}</span></span>${stars(x.rate)}</button>`).join('')}</div>`:''}
+  <p class="label" style="margin-top:16px">Do seu estoque</p>${l.length?`<div class="picklist">${l.map(({id,c,st,si})=>`<button class="ccard" style="flex-direction:row;align-items:center;gap:14px" data-act="mixPoe" data-id="${id}">${bagFor(c).replace('class="bag','style="flex-basis:40px;height:52px" class="bag')}<span style="flex:1"><span class="label">${c.brand}</span><span class="cname" style="display:block;font-size:19px">${c.name}</span><span class="notes">${c.notes.join(' · ')}</span></span><span class="tag ${si.low?'red':''}">${si.left} g${locs().length>1&&stLoc(st)!==S.locAtivo?' · '+locNome(stLoc(st),st):''}</span></button>`).join('')}</div>`:'<p class="notes" style="margin-top:8px">Você precisa de mais um café com gramas no estoque.</p><button class="addbtn" style="margin-top:12px" data-act="addCoffee">+ Adicionar café</button>'}`)}
+document.addEventListener('input',e=>{const i=e.target.dataset&&e.target.dataset.mixg;if(i==null||!B||!B.mix)return;const m=B.mix[+i],v=Math.round(+e.target.value);if(!(v>0))return;m.g=Math.min(v,doseMax()-(mixSoma()-m.g));mixPeso();updateBrew()});
+document.addEventListener('focusout',e=>{const i=e.target.dataset&&e.target.dataset.mixg;if(i==null||!B||!B.mix||!B.mix[+i])return;if(mixSoma()<doseMin()){B.mix[+i].g+=doseMin()-mixSoma();mixPeso();updateBrew()}e.target.value=B.mix[+i].g});
 /* ---------- timer: uma ação, um número, o que vem depois ---------- */
 let T=null,raf=0;
 /* tela sempre acesa durante o preparo; o sistema solta a trava quando o app sai da frente, por isso ela é pedida de novo na volta */
@@ -1522,7 +1550,7 @@ function tick(){
     set('#tBig',zero?'':q<60?String(q):mmss(q));$('#tBig').classList.toggle('seg-u',q<60);
     set('#stT',zero?(PAPEL.includes(T.r.m)?(T.r.engine==='aeroinv'?'Escalde o filtro':'Escalde o filtro e zere a balança'):'Separe tudo e zere a balança'):espera?'Depois, '+minu(nx.title):s.title);
     const prox=zero?p.steps[0]:nx,feito=zero?0:[...p.steps].slice(0,i+1).reverse().map(x=>x.target).find(x=>x!=null)||0,mais=prox&&prox.target!=null&&!prox.extract&&feito&&prox.target>feito?`Mais ${prox.target-feito} g de água`:'';
-    set('#stN',zero?`${p.dose} g de café, moagem ${grindText(p.grind).split(',')[0].toLowerCase()}`:espera?mais:s.note||'');
+    set('#stN',zero?`${B.mix?B.mix.map(m=>m.g+' g de '+cafeN(m.c)).join(' + '):p.dose+' g de café'}, moagem ${grindText(p.grind).split(',')[0].toLowerCase()}`:espera?mais:s.note||'');
     $('#nx').hidden=!!espera;
     set('#nxK',zero?'Primeiro':nx?'Próximo, em '+mmss(Math.max(0,nx.at-el)):'Próximo');
     set('#nxT',prox?prox.title:'Provar o café');set('#nxM',espera?'':mais);
@@ -1564,6 +1592,7 @@ function openRate(){
   <p class="label" style="margin:16px 0 4px">Quanto você bebeu?</p><p class="notes" style="margin-bottom:8px">Você preparou cerca de ${T.p.water} ${T.r.engine==='espresso'?'g':'ml'}. A cafeína conta só o que você tomou.</p>
   <div class="seg seg4" id="pctPick">${[25,50,75,100].map(n=>`<button class="${R.pct===n?'on':''}" data-act="rpct" data-id="${n}">${n}%</button>`).join('')}</div>
   <div class="field" style="margin-top:14px"><label for="takeObs">Anotação (opcional)</label><input class="txt" id="takeObs" placeholder="Ex.: dividi com um amigo, ficou ótimo gelado" autocomplete="off"></div>
+  ${B.mix?`<div class="field" style="margin-top:14px"><label for="blendN">Nome do blend (opcional)</label><input class="txt" id="blendN" maxlength="30" value="${B.blend?escTxt(B.blend):''}" placeholder="Ex.: Blend de domingo" autocomplete="off"></div>`:''}
   <button class="cta dark" style="margin-top:16px" data-act="saveTake">Salvar no diário</button>`);
 }
 function coffeePicker(){
@@ -1807,7 +1836,7 @@ let MES=null,MESB=null;
 function mesDados(ano,mes){const d=(S.diary||[]).filter(x=>{const t=new Date(x.at);return t.getFullYear()===ano&&t.getMonth()===mes});if(d.length<3)return null;
   const top=k=>{const c={},n={};d.forEach(x=>{const v=k(x);if(v==null)return;c[v]=(c[v]||0)+1;n[v]=(n[v]||0)+(+x.rate||0)});return Object.keys(c).sort((a,b)=>c[b]-c[a]||n[b]-n[a])[0]};
   const caf=coffeeById(top(x=>coffeeById(x.c)?x.c:null)),met=top(x=>{const r=recipeById(x.r);return r?r.m:null}),agua=d.reduce((a,x)=>a+(+x.water||0),0),hs=d.map(x=>new Date(x.at).getHours()),man=hs.filter(h=>h<12).length,tar=hs.filter(h=>h>=12&&h<18).length,noi=d.length-man-tar;
-  return{ano,mes,n:d.length,cafe:caf,metodo:met?METHODS[met]:null,cafes:new Set(d.map(x=>x.c)).size,gramas:Math.round(d.reduce((a,x)=>a+(+x.dose||0),0)),litros:agua/1000,turno:man>=tar&&man>=noi?'manhã':tar>=noi?'tarde':'noite'}}
+  return{ano,mes,n:d.length,cafe:caf,metodo:met?METHODS[met]:null,cafes:new Set(d.flatMap(x=>mixDe(x).map(m=>m.c))).size,gramas:Math.round(d.reduce((a,x)=>a+(+x.dose||0),0)),litros:agua/1000,turno:man>=tar&&man>=noi?'manhã':tar>=noi?'tarde':'noite'}}
 function mesesProntos(){const h=new Date(),o=[];for(let i=0;i<12;i++){const d=new Date(h.getFullYear(),h.getMonth()-i,1),m=mesDados(d.getFullYear(),d.getMonth());if(m)o.push(m)}return o}
 /* a retrospectiva fica pronta no penúltimo dia do mês e continua em destaque até o dia 7 */
 function mesVez(){const h=new Date(),d=h.getDate(),ult=new Date(h.getFullYear(),h.getMonth()+1,0).getDate(),ini=d<=7?new Date(h.getFullYear(),h.getMonth()-1,1):d>=ult-1?h:null;return ini?mesDados(ini.getFullYear(),ini.getMonth()):null}
@@ -1903,7 +1932,7 @@ function divLe(k){return Math.min(5000,Math.max(0,Math.round(+(($('#'+k)||{}).va
 function divPinta(){const P=divLe('adjP'),F=divLe('adjF'),b=$('#divBar');b.hidden=!(P+F);b.children[0].style.flex=P;b.children[1].style.flex=F;$('#divTot').textContent=divTxt(P,F);$('#divSave').hidden=false}
 document.addEventListener('input',e=>{if(e.target.id==='adjP'||e.target.id==='adjF')divPinta()});
 function stockDetail(id){
-  const c=coffeeById(id),st=S.stock[id],si=stockInfo(id),ex=S.diary.map((x,i)=>[x,i]).filter(([x])=>x.c===id).reverse();
+  const c=coffeeById(id),st=S.stock[id],si=stockInfo(id),gd=x=>(mixDe(x).find(m=>m.c===id)||{}).g,ex=S.diary.map((x,i)=>[x,i]).filter(([x])=>gd(x)!=null).reverse();
   const n=ex.length,av=k=>n?ex.reduce((a,[x])=>a+(+x[k]||0),0)/n:0;
   sheet(`<div class="sd-head"><label class="sd-photo" for="photoEdit">${st.photo?`<img src="${st.photo}" alt="">`:bagFor(c)}<span>${st.photo?'Alterar foto':'Adicionar foto'}</span></label><div><p class="label">${c.brand}</p><h3 style="margin:2px 0">${c.name}</h3><p class="notes">${si.left>0?si.left+' de '+si.total+' g':'Pacote finalizado'} · ${torradoHa(st.roastDate)}</p>${frG(st)?`<p class="notes sd-frz">${FLOCO}${soFrz(st)?frG(st)+' g, todo congelado':frG(st)+' g congelados · '+pacG(st)+' g no pacote'}</p>`:''}</div></div>
   ${momentoBloco(id)}
@@ -1911,8 +1940,8 @@ function stockDetail(id){
   <div class="block"><p class="label" style="color:var(--ink)">Sua nota para este café</p>${notaPick(id)}</div>
   <div class="block"><p class="label" style="color:var(--ink)">Onde está</p><div class="gchips" style="margin-top:8px">${locs().map(l=>`<button class="${stLoc(st)===l.id?'on':''}" data-act="moveLoc" data-id="${id}" data-loc="${l.id}">${l.nome}</button>`).join('')}<button data-act="locSheet">+ Novo local</button></div></div>
   <div class="block"><div class="sec-h" style="margin:0"><p class="label" style="color:var(--ink)">Extrações com este café</p><span>${n?stars(av('rate'))+' <b class="num">'+av('rate').toFixed(1).replace('.',',')+'</b>':''}</span></div>
-    <div class="pgrid"><div><p class="label">Extrações</p><b>${n}</b></div><div><p class="label">Dose média</p><b>${n?Math.round(av('dose'))+' g':'—'}</b></div><div><p class="label">Sabor médio</p><b style="font-size:17px">${n?SWEET[Math.round(av('sweet'))+2]:'—'}</b></div><div><p class="label">Corpo médio</p><b style="font-size:17px">${n?BODY[Math.round(av('body'))+2]:'—'}</b></div></div>
-    <div style="margin-top:8px">${n?ex.slice(0,6).map(([x,i])=>{const r=recipeById(x.r);return r?`<div class="take"><span class="mi" style="width:40px;height:40px;border-radius:10px;background:var(--bone);display:flex;align-items:center;justify-content:center">${icon(r.m).replace('class="ico"','class="ico" width="22" height="22"')}</span><div><h4>${r.name}</h4><p class="num">${x.dose} g · 1:${fmtRatio(x.ratio||x.water/x.dose)}${x.grindUsed!=null?' · Moagem '+fmtG(x.grindUsed):''} · ${new Date(x.at).toLocaleDateString('pt-BR',{day:'2-digit',month:'short'})}</p></div><div style="text-align:right">${stars(x.rate)}<button class="link" style="display:block;margin:6px 0 0 auto" data-act="repeatTake" data-id="${i}">↻ Repetir</button></div></div>`:''}).join(''):'<p class="notes" style="padding:10px 0">Nenhuma extração ainda. Use este café no moedor e prepare.</p>'}</div></div>
+    <div class="pgrid"><div><p class="label">Extrações</p><b>${n}</b></div><div><p class="label">Dose média</p><b>${n?Math.round(ex.reduce((a,[x])=>a+(+gd(x)||0),0)/n)+' g':'—'}</b></div><div><p class="label">Sabor médio</p><b style="font-size:17px">${n?SWEET[Math.round(av('sweet'))+2]:'—'}</b></div><div><p class="label">Corpo médio</p><b style="font-size:17px">${n?BODY[Math.round(av('body'))+2]:'—'}</b></div></div>
+    <div style="margin-top:8px">${n?ex.slice(0,6).map(([x,i])=>{const r=recipeById(x.r);return r?`<div class="take"><span class="mi" style="width:40px;height:40px;border-radius:10px;background:var(--bone);display:flex;align-items:center;justify-content:center">${icon(r.m).replace('class="ico"','class="ico" width="22" height="22"')}</span><div><h4>${r.name}</h4><p class="num">${x.mix?gd(x)+' g no blend':x.dose+' g'} · 1:${fmtRatio(x.ratio||x.water/x.dose)}${x.grindUsed!=null?' · Moagem '+fmtG(x.grindUsed):''} · ${new Date(x.at).toLocaleDateString('pt-BR',{day:'2-digit',month:'short'})}</p></div><div style="text-align:right">${stars(x.rate)}<button class="link" style="display:block;margin:6px 0 0 auto" data-act="repeatTake" data-id="${i}">↻ Repetir</button></div></div>`:''}).join(''):'<p class="notes" style="padding:10px 0">Nenhuma extração ainda. Use este café no moedor e prepare.</p>'}</div></div>
   <div class="gchips" style="margin-top:14px"><button data-act="useStock" data-id="${id}">Usar no moedor</button><button data-act="renew" data-id="${id}">Renovar</button><label class="gbtn" for="photoEdit">${st.photo?'Alterar foto':'Adicionar foto'}</label>${st.photo?`<button data-act="rmPhoto" data-id="${id}">Remover foto</button>`:''}<input type="file" id="photoEdit" data-id="${id}" accept="image/*" hidden></div>
   <button class="del-btn" data-act="askDel" data-id="${id}">Excluir do estoque</button>`)}
 function askDelete(id){const c=coffeeById(id);sheet(`<p class="label" style="color:var(--agnus)">Excluir</p><h3>Excluir ${c.name}?</h3><p class="notes">O pacote e a foto saem do seu estoque. Os preparos já salvos no diário continuam.</p>
@@ -2186,7 +2215,7 @@ document.addEventListener('click',e=>{
     case'shToggle':SH.items[+id].on=!SH.items[+id].on;SH.items.forEach((q,i)=>{const w=$('#shw'+i);if(w)q.weight=+w.value||q.weight});renderShelf();break;
     case'shSave':saveShelf();break;
     case'doDel':{const c=coffeeById(id);delete S.stock[id];
-      if(c&&c.mine&&!S.diary.some(x=>x.c===id)){S.myCoffees=S.myCoffees.filter(x=>x.id!==id);S.radar=(S.radar||[]).filter(r=>!String(r.id).endsWith('--'+id));if(SB&&USER){SB.from('radar_pacotes').delete().eq('user_id',USER.id).eq('coffee_id',id).then(()=>{},()=>{});SB.storage.from('pacotes').remove([USER.id+'/'+id+'.jpg']).then(()=>{},()=>{})}}
+      if(c&&c.mine&&!S.diary.some(x=>mixDe(x).some(m=>m.c===id)||x.c===id)){S.myCoffees=S.myCoffees.filter(x=>x.id!==id);S.radar=(S.radar||[]).filter(r=>!String(r.id).endsWith('--'+id));if(SB&&USER){SB.from('radar_pacotes').delete().eq('user_id',USER.id).eq('coffee_id',id).then(()=>{},()=>{});SB.storage.from('pacotes').remove([USER.id+'/'+id+'.jpg']).then(()=>{},()=>{})}}
       if(S.coffeeId===id){const nx=stockList().find(x=>x.si.left>0);S.coffeeId=nx?nx.id:'dropit-allday'}
       save();closeSheet();render();toast((c?c.name:'Café')+' excluído do estoque');break}
     case'adjStock':{const P=divLe('adjP'),F=divLe('adjF'),st=S.stock[id];const era=frG(st);st.left=P+F;st.frozenG=era;if(st.left>st.total)st.total=st.left;setFrz(st,F);save();stockDetail(id);render();toast(F?`${P} g no pacote, ${F} g no congelador`:`${P} g no pacote`);break}
@@ -2194,17 +2223,23 @@ document.addEventListener('click',e=>{
     case'deOnde':B.frz=id==='frz';segOn('#segOnde',id);break;
     case'mstatus':{const [k,st]=id.split(':');if(SB&&isTeam){SB.from('marcas').upsert({slug:k,status:st,updated_by:USER.id,updated_at:new Date().toISOString()}).then(({error})=>{if(error)toast('Não consegui salvar o status');else{MARCAS[k]={status:st};render()}})}else{S.marcas=S.marcas||{};S.marcas[k]={status:st};save();render()}toast(st==='fechada'?'Parceria marcada como fechada':'Marcada como em conversa');break}
     case'useStock':S.coffeeId=id;save();closeSheet();render();toast('Café no moedor');break;
-    case'repeatTake':case'repeatGo':{const e=S.diary[+id];if(!e)break;closeSheet();if(coffeeById(e.c))S.coffeeId=e.c;if(e.grinder){const gg=(S.grinders||[]).find(g=>g.name===e.grinder);if(gg)S.grinderId=gg.id}openBrew(e.r,{dose:e.dose,roast:e.roast||(coffeeById(e.c)||{}).roast||'media',sweet:e.sweet||0,body:e.body||0,grindUsed:e.grindUsed,grindTouched:e.grindUsed!=null});if(a==='repeatGo')setTimeout(openTimer,450);break}
+    case'repeatTake':case'repeatGo':{const e=S.diary[+id];if(!e)break;closeSheet();if(coffeeById(e.c))S.coffeeId=e.c;if(e.grinder){const gg=(S.grinders||[]).find(g=>g.name===e.grinder);if(gg)S.grinderId=gg.id}openBrew(e.r,{dose:e.dose,roast:e.roast||(coffeeById(e.c)||{}).roast||'media',sweet:e.sweet||0,body:e.body||0,grindUsed:e.grindUsed,grindTouched:e.grindUsed!=null,...(m=>m?{mix:m,dose:m.reduce((q,y)=>q+y.g,0),blend:e.blend||null}:{})(mixVale(e.mix))});if(e.mix&&(!B.mix||B.mix.length<e.mix.length))toast('Um café deste blend não está mais no app');if(a==='repeatGo')setTimeout(openTimer,450);break}
     case'croast':cafeRoast=id;render();break;
     case'cprof':cafeProf=id;render();break;
     case'coffee':coffeeSheet(id);break;
     case'useCoffee':S.coffeeId=id;save();closeSheet();openBrew(el.dataset.r);if(tab==='cafes'||tab==='inicio')render();break;
     case'pickCoffee':coffeePicker();break;
-    case'setCoffee':S.coffeeId=id;B.frz=false;save();B.roast=coffeeById(id).roast;closeSheet();renderBrew();toast('Café trocado. Torra ajustada.');break;
+    case'setCoffee':S.coffeeId=id;B.frz=false;B.mix=null;B.blend=null;save();B.roast=coffeeById(id).roast;closeSheet();renderBrew();toast('Café trocado. Torra ajustada.');break;
     case'closeBrew':$('#brew').classList.remove('open');render();break;
     case'fav':{const i=S.favorites.indexOf(B.r.id);i>=0?S.favorites.splice(i,1):S.favorites.push(B.r.id);save();renderBrew();toast(i>=0?'Removida das favoritas':'Salva nas favoritas');break}
     case'roast':B.roast=id;segOn('#segRoast',id);updateBrew();break;
-    case'dose':{const st=B.r.engine==='cold'?10:1;B.dose=Math.max(B.r.engine==='cold'?50:6,Math.min(B.r.engine==='cold'?200:60,B.dose+Number(id)*st));updateBrew();break}
+    case'dose':{const st=B.r.engine==='cold'?10:1;B.dose=Math.max(doseMin(),Math.min(doseMax(),B.dose+Number(id)*st));if(B.mix)mixEscala(B.dose);updateBrew();break}
+    case'mixAdd':mixSheet();break;
+    case'mixPoe':{if(!B)break;if(!B.mix)B.mix=[{c:S.coffeeId,g:B.dose,w:3,frz:!!B.frz},{c:id,g:0,w:2,frz:false}];else if(B.mix.length<MIXMAX&&!B.mix.some(m=>m.c===id))B.mix.push({c:id,g:0,w:B.mix.reduce((q,m)=>q+m.w,0)/B.mix.length,frz:false});mixEscala(B.dose);mixPeso();closeSheet();renderBrew();break}
+    case'mixUsa':{const e=S.diary[+id],m=e&&mixVale(e.mix);if(!m)break;B.mix=m;B.blend=e.blend||null;S.coffeeId=m[0].c;mixPeso();if(B.dose<doseMin()||B.dose>doseMax()){mixEscala(Math.max(doseMin(),Math.min(doseMax(),B.dose)))}save();closeSheet();renderBrew();break}
+    case'mixG':{const m=B.mix[+id],d=+el.dataset.d,t=mixSoma()+d;if(m.g+d<1||t<doseMin()||t>doseMax()){toast(t>doseMax()?`O preparo vai até ${doseMax()} g`:t<doseMin()?`O preparo começa em ${doseMin()} g`:'Use o × para tirar este café');break}m.g+=d;mixPeso();updateBrew();break}
+    case'mixFrz':{const m=B.mix.find(x=>x.c===id);if(m){m.frz=!m.frz;mixPinta()}break}
+    case'mixTira':case'mixFim':{const t=B.dose;if(a==='mixFim')B.mix=B.mix.slice(0,1);else B.mix.splice(+id,1);S.coffeeId=B.mix[0].c;if(B.mix.length<2){B.frz=B.mix[0].frz;B.mix=null;B.blend=null;B.dose=t;B.roast=(coffeeById(S.coffeeId)||{}).roast||B.roast}else mixEscala(t);save();renderBrew();break}
     case'scale':S.scale=id;save();renderBrew();break;
     case'buyClick':track('clique_compra',{parceiro:id,cafe:el.dataset.c,cupom:(PARC[id]||{}).cupom||null});return;
     case'copyCupom':{const cp=(PARC[id]||{}).cupom;try{navigator.clipboard.writeText(cp).then(()=>toast('Cupom '+cp+' copiado'),()=>toast('Cupom: '+cp))}catch(e){toast('Cupom: '+cp)}track('cupom_copiado',{parceiro:id,cupom:cp});break}
@@ -2233,10 +2268,11 @@ document.addEventListener('click',e=>{
     case'rate':R.rate=Number(id);segOn('#cups',id);break;
     case'rtag':{const i=R.tags.indexOf(id);i>=0?R.tags.splice(i,1):R.tags.push(id);el.classList.toggle('on');
       $('#advice').innerHTML=`<p class="label">Para o próximo take</p>${R.tags.length?R.tags.map(t=>`<p style="margin-top:6px">${adviceFor(t)}</p>`).join(''):'<p style="margin-top:6px">Marque o que sentiu e o app sugere o ajuste.</p>'}`;break}
-    case'saveTake':{const p=T.p,obs=(($('#takeObs')||{}).value||'').trim()||null;S.diary.push({n:S.diary.length+1,r:T.r.id,c:S.coffeeId,dose:p.dose,water:p.water,temp:p.temp,ratio:p.ratio,rate:R.rate,tags:R.tags,pct:R.pct||100,obs,loc:S.locAtivo,at:Date.now(),roast:B.roast,sweet:B.sweet,body:B.body,grinder:curGrinder()?curGrinder().name:null,grindUsed:curGrinder()&&B.grindUsed!=null?+B.grindUsed:null});track('preparo',{receita:T.r.id,receita_nome:T.r.name,cafe_nome:(c=>c?c.brand+' · '+c.name:null)(coffeeById(S.coffeeId)),metodo:T.r.m,cafe:S.coffeeId,dose:p.dose,nota:R.rate,moedor:curGrinder()?curGrinder().name:null,moagem:B.grindUsed,moagem_nivel:Math.round(p.grind*10)/10,torra:B.roast,doce:B.sweet,corpo:B.body});
-      const st=(S.stock||{})[S.coffeeId];if(st&&T.r.engine!=='cold'){const F0=frG(st),cid=S.coffeeId;descontar(st,p.dose,B.frz);const F1=frG(st);if(CASA){lastCasaSnap=casaSnap();const c1=coffeeById(S.coffeeId);SB.rpc('casa_descontar',{p_casa:CASA.id,p_cafe:S.coffeeId,p_gramas:p.dose,p_texto:`usou ${p.dose} g de ${c1?c1.name:'café'} · ${METHODS[T.r.m]}`,p_meu_nome:firstName()||'Alguém'}).then(()=>{if(F1!==F0&&S.stock[cid]){setFrz(S.stock[cid],F1);lastCasaSnap='';pushCasa()}},()=>{})}B.frz=false}
-      S.caffeine.push({t:Date.now(),mg:Math.round(cafFor(T.r,p.dose,coffeeById(S.coffeeId))*(R.pct||100)/100),label:METHODS[T.r.m]+' · '+T.r.name+((R.pct||100)<100?' · '+R.pct+'%':'')});save();
-      const n=S.diary.length,T0=T.r;closeSheet();cancelAnimationFrame(raf);T=null;apagar();$('#timer').classList.remove('open');$('#brew').classList.remove('open');go('inicio');{const c0=coffeeById(S.coffeeId),s0=(S.stock||{})[S.coffeeId];toast(s0&&T0.engine!=='cold'?`−${p.dose} g de ${c0.name} · ${frG(s0)?ondeTxt(s0):'restam '+Math.round(s0.left)+' g'}`:`Take ${String(n).padStart(2,'0')} salvo`)}{const si=stockInfo(S.coffeeId);if(si&&si.low)setTimeout(()=>renewSheet(S.coffeeId),900)}break}
+    case'saveTake':{const p=T.p,obs=(($('#takeObs')||{}).value||'').trim()||null;S.diary.push({n:S.diary.length+1,r:T.r.id,c:S.coffeeId,dose:p.dose,water:p.water,temp:p.temp,ratio:p.ratio,rate:R.rate,tags:R.tags,pct:R.pct||100,obs,...(B.mix?{mix:B.mix.map(m=>({c:m.c,g:m.g})),blend:((($('#blendN')||{}).value||'').trim().slice(0,30))||null}:{}),loc:S.locAtivo,at:Date.now(),roast:B.roast,sweet:B.sweet,body:B.body,grinder:curGrinder()?curGrinder().name:null,grindUsed:curGrinder()&&B.grindUsed!=null?+B.grindUsed:null});track('preparo',{receita:T.r.id,receita_nome:T.r.name,cafe_nome:B.mix?'Blend · '+B.mix.map(m=>cafeN(m.c)).join(' + '):(c=>c?c.brand+' · '+c.name:null)(coffeeById(S.coffeeId)),metodo:T.r.m,cafe:S.coffeeId,...(B.mix?{blend:B.mix.map(m=>({cafe:m.c,nome:cafeN(m.c),g:m.g}))}:{}),dose:p.dose,nota:R.rate,moedor:curGrinder()?curGrinder().name:null,moagem:B.grindUsed,moagem_nivel:Math.round(p.grind*10)/10,torra:B.roast,doce:B.sweet,corpo:B.body});
+      const usou=(B.mix||[{c:S.coffeeId,g:p.dose,frz:B.frz}]).filter(m=>(S.stock||{})[m.c]&&(B.mix||T.r.engine!=='cold')).map(m=>{const st=S.stock[m.c],F0=frG(st);descontar(st,m.g,m.frz);return{...m,F0,F1:frG(st)}});
+      if(usou.length&&CASA){lastCasaSnap=casaSnap();const casa=CASA.id,met=METHODS[T.r.m],mix=!!B.mix;(async()=>{for(const m of usou)await SB.rpc('casa_descontar',{p_casa:casa,p_cafe:m.c,p_gramas:m.g,p_texto:`usou ${m.g} g de ${cafeN(m.c)}${mix?' num blend':''} · ${met}`,p_meu_nome:firstName()||'Alguém'});let mudou=false;usou.forEach(m=>{if(m.F1!==m.F0&&S.stock[m.c]){setFrz(S.stock[m.c],m.F1);mudou=true}});if(mudou){lastCasaSnap='';pushCasa()}})().catch(()=>{})}B.frz=false;
+      S.caffeine.push({t:Date.now(),mg:Math.round(mgPreparo(T.r,p.dose)*(R.pct||100)/100),label:METHODS[T.r.m]+' · '+T.r.name+((R.pct||100)<100?' · '+R.pct+'%':'')});save();
+      const n=S.diary.length,T0=T.r;closeSheet();cancelAnimationFrame(raf);T=null;apagar();$('#timer').classList.remove('open');$('#brew').classList.remove('open');go('inicio');{const c0=coffeeById(S.coffeeId),s0=(S.stock||{})[S.coffeeId];toast(B.mix&&usou.length?usou.map(m=>`−${m.g} g de ${cafeN(m.c)}`).join(' · '):s0&&T0.engine!=='cold'?`−${p.dose} g de ${c0.name} · ${frG(s0)?ondeTxt(s0):'restam '+Math.round(s0.left)+' g'}`:`Take ${String(n).padStart(2,'0')} salvo`)}{const bx=usou.map(m=>m.c).concat(B.mix?[]:[S.coffeeId]).find(k=>{const si=stockInfo(k);return si&&si.low});if(bx)setTimeout(()=>renewSheet(bx),900)}break}
     case'closeSheet':closeSheet();break;
     case'addcaf':{const mg=cafFor(recipeById('espresso-12'),18,coffeeById(S.coffeeId));S.caffeine.push({t:Date.now(),mg,label:'Espresso'});save();if($('#caf').classList.contains('open'))renderCaf();render();toast('+'+mg+' mg de cafeína');break}
     case'quick':{const [rid,dose]=id.split(':'),r=recipeById(rid),mg=cafFor(r,+dose,coffeeById(S.coffeeId));S.caffeine.push({t:Date.now(),mg,label:METHODS[r.m]+' · '+dose+' g'});save();renderCaf();render();toast('+'+mg+' mg de cafeína');break}
