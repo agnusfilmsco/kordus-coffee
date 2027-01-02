@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kórdus</title>
-<meta name="theme-color" content="#0A0A0A">
+<meta name="theme-color" content="#F6F4F0">
 <meta name="description" content="Receitas, timer, estoque e clube de cafés especiais. Kórdus, uma marca Agnus.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -762,7 +762,18 @@ nav.tabs button{font-size:10.5px;letter-spacing:-.01em}.est-total small{font-fam
 #timer.agua{background:var(--agnus);color:var(--ink)}#timer.agua .tk,#timer.agua .tn,#timer.agua .tnext,#timer.agua .tt,#timer.agua .tt b{color:var(--ink)}#timer.agua .iconbtn{border-color:rgba(10,10,10,.45)}#timer.agua .prog i{background:rgba(10,10,10,.25)}#timer.agua .prog i b{background:var(--ink)}#timer.agua .play.pause{background:var(--ink);color:var(--bone)}
 @media (max-height:600px){.tnext{padding-top:8px;margin-bottom:10px}.tnext .nx-t{font-size:22px}.tbig{font-size:min(38vw,18vh)}.tmain h2{font-size:27px}.tbig{margin:2px 0 8px}}
 /* sem faixa clara: o fundo da página acompanha a tela aberta, e o app instalado ocupa a altura toda */
-@media (max-width:480px){html,body{background:var(--bone)}html:has(.layer.dark.open),html:has(.layer.dark.open) body,html:has(.ob.open),html:has(.ob.open) body,html:has(.landing:not(.gone)),html:has(.landing:not(.gone)) body{background:#0A0A0A}html:has(#timer.agua.open),html:has(#timer.agua.open) body{background:var(--agnus)}#app{box-shadow:none}}
+/* v1.28 · entrada clara: só o nome, em laranja sobre papel */
+.landing{background:var(--bone);color:var(--ink)}
+.l-word{margin-top:0}.l-word img{width:min(84vw,380px);animation:emerge 1.5s .25s cubic-bezier(.25,.6,.2,1) both}
+.l-line{animation-delay:1.3s}.l-tag{color:var(--ink);animation-delay:1.6s}.l-meta{animation-delay:2.1s}.l-ver{color:var(--ink);border-color:#BDB9B2;animation-delay:2.4s}.l-micro{color:var(--muted);bottom:calc(106px + env(safe-area-inset-bottom));animation-delay:2.6s}.l-cue{color:#4A4A4A;animation-delay:2.8s}.l-cue i{border-color:#9B9B9B}.l-meta span{color:#4A4A4A}
+.ob{background:var(--bone);color:var(--ink)}
+.ob .lede-d{color:#3A3A3A}.ob .hint,.ob .field label,.ob-count,.ob-top .link,.ob-steps span{color:#5F5B55}.ob-k{color:var(--agnus-deep)!important}
+.ob-prog{background:var(--line)}.ob-steps li{border-top-color:var(--line)}.ob-save,.ob .pill-btn,.ob .gchips button,.ob .cta.ghost,.ob .txt{border-color:#C9C5BD}
+.ob .pill-btn,.ob .cta.ghost,.ob .txt,.ob .gchips button{color:var(--ink)}.ob .field input{border-bottom-color:#9B9B9B}
+.ob .seg{background:#E9E6E0}.ob .seg button{color:#4A4A4A}.ob .seg button.on{background:var(--ink);color:var(--bone)}
+.ob .mgrid button{background:#fff;border-color:var(--line);color:var(--ink)}.ob .mgrid button.on,.ob .gchips button.on{background:var(--agnus);border-color:var(--agnus);color:var(--ink)}
+.ob .lfoot{background:linear-gradient(rgba(246,244,240,0),var(--bone) 30%)}.ob-w{width:min(78vw,340px)}
+@media (max-width:480px){html,body{background:var(--bone)}html:has(.layer.dark.open),html:has(.layer.dark.open) body{background:#0A0A0A}html:has(.landing:not(.gone)),html:has(.landing:not(.gone)) body{background:var(--bone)}html:has(#timer.agua.open),html:has(#timer.agua.open) body{background:var(--agnus)}#app{box-shadow:none}}
 @media (display-mode:standalone){html,body,#app{height:var(--tela,100vh)}html,body{overflow:hidden;overscroll-behavior:none}}
 #app{overflow:clip}.lbody,.sheet,main#view{scrollbar-width:none}.lbody::-webkit-scrollbar,.sheet::-webkit-scrollbar,main#view::-webkit-scrollbar{display:none}
 .mail,.sheet h3.mail{overflow-wrap:anywhere}.sheet h3.mail{font-size:27px}.cta.mail{text-transform:none;height:auto;min-height:52px;padding:12px 16px;line-height:1.25}
@@ -786,9 +797,8 @@ nav.tabs button{font-size:10.5px;letter-spacing:-.01em}.est-total small{font-fam
   <section class="layer" id="retro" aria-label="Retrospectiva do mês" tabindex="-1"></section>
 
   <section class="landing" id="landing" aria-label="Entrada">
-    <div class="l-glow"></div><div class="l-grain"></div>
     <div class="l-inner">
-      <button class="l-logo" data-act="enter" aria-label="Entrar no Kórdus"><span id="lseal"></span><span class="l-word"><img src="brand/kordus-palavra-papel.svg" alt="Kórdus"></span></button>
+      <button class="l-logo" data-act="enter" aria-label="Entrar no Kórdus"><span class="l-word"><img src="brand/kordus-palavra-laranja.svg" alt="Kórdus"></span></button>
       <span class="l-line"></span>
       <p class="l-tag">Café para quem cria<br>o que fica.</p>
       <div class="l-meta"><span>Receitas</span><span>Estoque</span><span>Clube</span></div>
@@ -883,7 +893,7 @@ let CASA=null,lastCasaSnap='',casaT=0,casaCh=null,SB=null,USER=null,RADAR=[],MAR
 const KEY='agnus-coffee-v1';
 const DEF={onboarded:false,methods:['v60'],scale:'tem',palate:0,grinder:'comandante',grinders:[],grinderId:null,coffeeId:'dropit-allday',diary:[],waitlist:false,events:[],encontro:{r:null,em:0},favorites:['kasuya','hoffmann-press'],caffeine:[],name:'',stock:{},casaId:null,sound:'som',myRecipes:[],subscribed:false,myCoffees:[],profile:{weight:'',height:'',preg:false},locais:[{id:'casa',nome:'Casa'}],locAtivo:'casa',cafeNotas:{},compartilhar:false,preClube:false};
 let S;
-const APP_VERSION='1.27.0',BUILD=40,STATE_V=5;
+const APP_VERSION='1.28.0',BUILD=41,STATE_V=5;
 /* Migrações: quando um campo mudar de formato numa atualização, adicione um passo aqui.
    Nunca apague campos antigos sem converter: assim ninguém perde dados ao atualizar. */
 const GRINDER_PRESETS=[
@@ -1625,7 +1635,7 @@ function obRender(){
   const st=obSteps(),k=st[O.i],n=st.length-2,pos=O.i;const sub='Responda o que quiser. Dá para mudar tudo depois.';
   const head=k==='boas'?'':`<div class="ob-top"><button class="link" data-act="obBack" aria-label="Voltar">← Voltar</button><span class="ob-count">${String(Math.min(pos,n)).padStart(2,'0')} / ${String(n).padStart(2,'0')}</span><button class="link" data-act="obSkip">Pular</button></div><div class="ob-prog"><i style="width:${Math.min(100,pos/n*100)}%"></i></div>`;
   const B={
-    boas:`<div class="ob-hero">${seal('o')}<p class="label" style="color:var(--agnus);margin-top:28px">Bem-vindo ao</p><h1><img src="brand/kordus-palavra-papel.svg" alt="Kórdus" class="ob-w"></h1><p class="it">Café para quem cria o que fica.</p><p class="lede-d">Seu café de todo dia mais gostoso: receita ajustada ao seu gosto, timer guiado por voz e o seu estoque sempre em dia.</p></div><ol class="ob-steps"><li><b>Use o app de graça</b><span>Receitas, timer e controle dos cafés que você tem em casa.</span></li><li><b>Conte o que você gosta</b><span>Seus preparos ajudam a escolher os cafés que vamos indicar.</span></li><li><b>Entre na lista do clube</b><span>Três cafés diferentes por mês. Ainda não abriu, e a lista não tem cobrança.</span></li></ol>`,
+    boas:`<div class="ob-hero"><p class="label" style="color:var(--agnus-deep)">Bem-vindo ao</p><h1><img src="brand/kordus-palavra-laranja.svg" alt="Kórdus" class="ob-w"></h1><p class="it">Café para quem cria o que fica.</p><p class="lede-d">Seu café de todo dia mais gostoso: receita ajustada ao seu gosto, timer guiado por voz e o seu estoque sempre em dia.</p></div><ol class="ob-steps"><li><b>Use o app de graça</b><span>Receitas, timer e controle dos cafés que você tem em casa.</span></li><li><b>Conte o que você gosta</b><span>Seus preparos ajudam a escolher os cafés que vamos indicar.</span></li><li><b>Entre na lista do clube</b><span>Três cafés diferentes por mês. Ainda não abriu, e a lista não tem cobrança.</span></li></ol>`,
     nome:`<p class="label ob-k">Vamos começar</p><h2>Como podemos te chamar?</h2><p class="hint">${sub}</p><div class="field"><label for="obName">Seu nome</label><input class="txt" id="obName" placeholder="Seu nome" value="${esc(O.name)}" autocomplete="given-name"></div>`,
     metodos:`<p class="label ob-k">Seus métodos</p><h2>Como você faz seu café?</h2><p class="hint">Marque tudo que você usa. Vale o formato, não a marca: Origami conta como V60.</p><div class="mgrid" id="obM">${Object.keys(METHODS).map(m=>`<button class="${O.methods.includes(m)?'on':''}" data-act="obM" data-id="${m}">${icon(m)}${METHODS[m]}</button>`).join('')}</div>`,
     equip:`<p class="label ob-k">Seu equipamento</p><h2>Tem balança?</h2><p class="hint">Sem balança também funciona: a receita vira colheres e marcas na garrafa.</p><div class="seg" id="obS">${[['nao','Não tenho'],['tem','Tenho'],['bt','Bluetooth']].map(([k,n])=>`<button class="${O.scale===k?'on':''}" data-act="obS" data-id="${k}">${n}</button>`).join('')}</div>
@@ -1633,7 +1643,7 @@ function obRender(){
     locais:`<p class="label ob-k">Seu estoque</p><h2>Onde ficam seus cafés?</h2><p class="hint">Cada pacote fica num local. Quando você muda de lugar, o app usa o café que está ali.</p><div class="gchips ob-chips" id="obL">${[...new Set(['Casa','Trabalho','Escritório','Produtora',...O.locs])].map(n=>`<button class="${O.locs.includes(n)?'on':''}" data-act="obL" data-id="${esc(n)}">${esc(n)}</button>`).join('')}</div><div style="display:flex;gap:10px;align-items:flex-end;margin-top:16px"><div class="field" style="flex:1"><label for="obNewL">Outro local</label><input class="txt" id="obNewL" placeholder="Ex.: Casa da praia" autocomplete="off"></div><button class="pill-btn" data-act="obAddL">Adicionar</button></div>`,
     corpo:`<p class="label ob-k">Sua cafeína</p><h2>Quanto café cabe no seu dia?</h2><p class="hint">Opcional. Com peso e altura o app calcula seu limite diário de cafeína e mostra quanto você já tomou.</p><div class="f2"><div class="field"><label for="obW">Peso (kg)</label><input class="txt" id="obW" type="number" inputmode="decimal" min="30" max="250" placeholder="70" value="${esc(O.w)}"></div><div class="field"><label for="obH">Altura (cm)</label><input class="txt" id="obH" type="number" inputmode="numeric" min="120" max="230" placeholder="175" value="${esc(O.h)}"></div></div><label class="chk"><input type="checkbox" id="obPreg" ${O.preg?'checked':''}> Gestante ou amamentando</label>`,
     instalar:`<p class="label ob-k">Tenha na tela inicial</p><h2>Instale o app no seu celular</h2><p class="hint">Fica com ícone, abre em tela cheia e funciona sem internet. Leva 10 segundos.</p>${plat()==='android'?`<ol class="ob-steps"><li><b>Toque no menu ⋮</b><span>No canto de cima do Chrome.</span></li><li><b>Toque em "Instalar app"</b><span>Ou "Adicionar à tela inicial".</span></li><li><b>Confirme</b><span>O ícone laranja com o grão aparece junto dos seus apps.</span></li></ol>${DEFER?'<button class="cta" style="margin-top:14px" data-act="obInstall">Instalar agora</button>':''}`:`<ol class="ob-steps"><li><b>Abra no Safari</b><span>Se abriu pelo WhatsApp ou Instagram, toque nos três pontinhos e escolha "Abrir no Safari".</span></li><li><b>Toque em Compartilhar</b><span>O quadrado com a seta para cima, na barra de baixo.</span></li><li><b>"Adicionar à Tela de Início"</b><span>Role a lista até achar. Depois toque em "Adicionar".</span></li></ol>`}<p class="hint" style="margin-top:14px">Pode fazer isso depois também.</p>`,
-    pronto:`<div class="ob-hero" style="padding-top:20px">${seal('o')}<h2 style="margin-top:22px;font-size:34px">Tudo pronto${O.name?', '+esc(O.name.split(' ')[0]):''}.</h2><p class="lede-d">${SB&&!USER?'Suas respostas já ajustaram as receitas.':'Por onde começar: fotografe o pacote de café que você tem aí. O app lê o rótulo e já monta seu estoque.'}</p></div>
+    pronto:`<div class="ob-hero" style="padding-top:20px"><h2 style="font-size:34px">Tudo pronto${O.name?', '+esc(O.name.split(' ')[0]):''}.</h2><p class="lede-d">${SB&&!USER?'Suas respostas já ajustaram as receitas.':'Por onde começar: fotografe o pacote de café que você tem aí. O app lê o rótulo e já monta seu estoque.'}</p></div>
       ${SB&&!USER?`<div class="ob-save"><p class="label">Falta só a sua conta</p><p class="hint" style="margin:4px 0 0">É ela que guarda o que você registra e coloca você na lista do clube.</p><p class="hint" style="margin:10px 0 0">Ao entrar, você concorda com os <a href="termos.html" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Termos de Uso</a> e a <a href="privacidade.html" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Política de Privacidade</a>.</p></div>`:''}`
   };
   const foot=k==='boas'?`<button class="cta" data-act="obNext">Primeira vez aqui</button>${SB?`<button class="cta ghost" style="margin-top:10px" data-act="obHave">Já tenho uma conta</button>`:''}`
@@ -2363,7 +2373,6 @@ window.addEventListener('hashchange',route);
 /* ---------- início ---------- */
 $('#brandmark').innerHTML=lamb()+'<div class="word"><img class="wm" src="brand/kordus-palavra-preto.svg" alt="Kórdus"></div>';
 $('#brandmark').dataset.act='landing';$('#brandmark').setAttribute('role','button');$('#brandmark').setAttribute('aria-label','Voltar para a entrada');$('#brandmark').tabIndex=0;
-$('#lseal').innerHTML=lamb();
 route();
 initLanding();
 initCloud();

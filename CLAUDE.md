@@ -7,6 +7,7 @@ Fonte: Kordus Brandbook.pdf (dez/2026). O Kórdus tem identidade própria: não 
 - **Ícone:** o Ó que é um grão, `app/brand/kordus-o-*.svg` (laranja, preto, papel). Não redesenhar, girar, esticar nem trocar a cor.
 - **Cores:** laranja `#F43A0F`, marrom `#633523`, preto `#0A0A0A`, papel `#F6F4F0`, mais branco e cinzas neutros. Sem outros tons.
 - **Tipografia:** Instrument Serif em títulos e frases (sem negrito, sem caixa alta) e Instrument Sans na informação. Arquivos em `app/fonts/`.
+- **Fundo:** preferir papel ou branco, com o nome em laranja. Evitar telas pretas. Na entrada do app, só o nome, sem o ícone do grão.
 - **Tom:** curto, calmo, humor seco. Frase da marca: "Café para quem cria o que fica." Assinatura: "Uma marca Agnus".
 - O painel ainda usa Helvetica nos títulos; só o logo e o nome mudaram.
 - A Agnus continua responsável pelo app (termos, privacidade, ofertas). O código `agnus-coffee` do café da casa continua no banco, e a chave `agnus-coffee-v1` guarda os dados no aparelho: não trocar.
