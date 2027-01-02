@@ -754,12 +754,16 @@ nav.tabs button{font-size:10.5px;letter-spacing:-.01em}.est-total small{font-fam
 .dob{border-bottom:1px solid var(--line)}.dose-b+.dob{margin-top:10px}.dob summary{display:flex;align-items:center;gap:12px;min-height:54px;cursor:pointer;list-style:none;font-weight:600}.dob summary::-webkit-details-marker{display:none}.dob summary::after{content:"";flex:0 0 8px;height:8px;border-right:1.5px solid #6B6B6B;border-bottom:1.5px solid #6B6B6B;transform:rotate(45deg) translate(-2px,-2px);transition:transform .25s}.dob[open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}
 .dob .dv{margin-left:auto;font-weight:400;font-size:13.5px;color:#5E5E5E;text-align:right}.dob .dv.al{color:#B52A08;font-weight:600}.dob-c{padding:2px 0 18px}.dob .slider{margin-top:18px}.dob .slider .ends{align-items:baseline}.dob .slider .now{font-size:20px;color:var(--ink)}.dob .changes:empty{display:none}.dob .changes{margin-top:14px}
 #timer{transition:transform .45s cubic-bezier(.2,.75,.2,1),background .35s,color .35s}
-#timer .tt{font-size:15px;color:#A8A8A8}#timer .tt b{color:var(--bone);font-weight:600}#timer .prog{margin:10px 20px 0}#timer .prog span{flex:1;min-width:0;text-align:center}#timer .prog i{display:block}#timer .prog em{display:block;font-style:normal;font-size:12.5px;margin-top:7px;color:#9A9A9A;white-space:nowrap}#timer .prog .on em{color:var(--bone);font-weight:700}#timer.agua .prog em,#timer.agua .prog .on em{color:var(--ink)}
+/* uma cor por momento: branco no começo e no fim, laranja com água, cinza na espera, marrom com o café */
+#timer{--tf:var(--ink);--ts:#5F5B55;--tl:rgba(10,10,10,.2);--tb:var(--agnus);--tbf:var(--ink);background:#fff;color:var(--tf)}
+#timer.agua{--ts:var(--ink);--tl:rgba(10,10,10,.28);--tb:#fff;background:var(--agnus)}
+#timer.resta{--ts:#3A3835;--tl:rgba(10,10,10,.22);--tb:#fff;background:#CFCCC7}
+#timer.cafe{--tf:var(--bone);--ts:#E4D8D2;--tl:rgba(246,244,240,.34);--tb:var(--bone);background:var(--agnus-deep)}
+#timer .iconbtn{border-color:var(--tl)}#timer .tt{font-size:15px;color:var(--ts)}#timer .tt b{color:var(--tf);font-weight:600}#timer .prog{margin:10px 20px 0}#timer .prog span{flex:1;min-width:0;text-align:center}#timer .prog i{display:block;background:var(--tl)}#timer .prog i b{background:var(--tf)}#timer .prog em{display:block;font-style:normal;font-size:12.5px;margin-top:7px;color:var(--ts);white-space:nowrap}#timer .prog .on em{color:var(--tf);font-weight:700}
 .tmain{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px 28px}.tmain [hidden],.tnext[hidden]{display:none}
-.tk{font-size:17px;font-weight:600;color:#C8C8C8}.tbig{font-size:min(46vw,23vh,190px);line-height:.95;font-weight:500;letter-spacing:-.055em;margin:6px 0 14px}.tbig.seg-u::after{content:'s';font-size:.26em;letter-spacing:0;font-weight:500;margin-left:.12em}.tmain h2{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.08;letter-spacing:-.01em}.tn{font-size:15px;color:#B5B5B5;margin-top:10px;max-width:30ch}
-.tnext{text-align:center;color:#A8A8A8;font-size:14px;margin:0 20px 18px;padding-top:14px;border-top:1px solid #2E2E2E}.tnext [hidden]{display:none}.tnext .nx-t{font-family:var(--serif);font-size:27px;line-height:1.15;color:var(--bone);margin:2px 0}#timer.agua .tnext{border-color:rgba(10,10,10,.3)}#timer.agua .nx-t{color:var(--ink)}
-#timer .tctrl{grid-template-columns:52px 1fr 52px;gap:14px;padding:0 20px calc(20px + env(safe-area-inset-bottom))}#timer .tctrl .iconbtn{width:52px;height:52px}#timer .play{min-height:58px}#timer .play.pause{background:#242424;color:var(--bone)}
-#timer.agua{background:var(--agnus);color:var(--ink)}#timer.agua .tk,#timer.agua .tn,#timer.agua .tnext,#timer.agua .tt,#timer.agua .tt b{color:var(--ink)}#timer.agua .iconbtn{border-color:rgba(10,10,10,.45)}#timer.agua .prog i{background:rgba(10,10,10,.25)}#timer.agua .prog i b{background:var(--ink)}#timer.agua .play.pause{background:var(--ink);color:var(--bone)}
+.tk{font-size:17px;font-weight:600;color:var(--ts)}.tbig{font-size:min(46vw,23vh,190px);line-height:.95;font-weight:500;letter-spacing:-.055em;margin:6px 0 14px}.tbig.seg-u::after{content:'s';font-size:.26em;letter-spacing:0;font-weight:500;margin-left:.12em}.tmain h2{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.08;letter-spacing:-.01em}.tn{font-size:15px;color:var(--ts);margin-top:10px;max-width:30ch}
+.tnext{text-align:center;color:var(--ts);font-size:14px;margin:0 20px 18px;padding-top:14px;border-top:1px solid var(--tl)}.tnext [hidden]{display:none}.tnext .nx-t{font-family:var(--serif);font-size:27px;line-height:1.15;color:var(--tf);margin:2px 0}
+#timer .tctrl{grid-template-columns:52px 1fr 52px;gap:14px;padding:0 20px calc(20px + env(safe-area-inset-bottom))}#timer .tctrl .iconbtn{width:52px;height:52px}#timer .play{min-height:58px;background:var(--tb);color:var(--tbf);transition:background .35s}
 @media (max-height:600px){.tnext{padding-top:8px;margin-bottom:10px}.tnext .nx-t{font-size:22px}.tbig{font-size:min(38vw,18vh)}.tmain h2{font-size:27px}.tbig{margin:2px 0 8px}}
 /* sem faixa clara: o fundo da página acompanha a tela aberta, e o app instalado ocupa a altura toda */
 /* v1.28 · entrada clara: só o nome, em laranja sobre papel */
@@ -773,7 +777,7 @@ nav.tabs button{font-size:10.5px;letter-spacing:-.01em}.est-total small{font-fam
 .ob .seg{background:#E9E6E0}.ob .seg button{color:#4A4A4A}.ob .seg button.on{background:var(--ink);color:var(--bone)}
 .ob .mgrid button{background:#fff;border-color:var(--line);color:var(--ink)}.ob .mgrid button.on,.ob .gchips button.on{background:var(--agnus);border-color:var(--agnus);color:var(--ink)}
 .ob .lfoot{background:linear-gradient(rgba(246,244,240,0),var(--bone) 30%)}.ob-w{width:min(78vw,340px)}
-@media (max-width:480px){html,body{background:var(--bone)}html:has(.layer.dark.open),html:has(.layer.dark.open) body{background:#0A0A0A}html:has(.landing:not(.gone)),html:has(.landing:not(.gone)) body{background:var(--bone)}html:has(#timer.agua.open),html:has(#timer.agua.open) body{background:var(--agnus)}#app{box-shadow:none}}
+@media (max-width:480px){html,body{background:var(--bone)}html:has(.layer.dark.open),html:has(.layer.dark.open) body{background:#0A0A0A}html:has(.landing:not(.gone)),html:has(.landing:not(.gone)) body{background:var(--bone)}html:has(#timer.open),html:has(#timer.open) body{background:#fff}html:has(#timer.agua.open),html:has(#timer.agua.open) body{background:var(--agnus)}html:has(#timer.resta.open),html:has(#timer.resta.open) body{background:#CFCCC7}html:has(#timer.cafe.open),html:has(#timer.cafe.open) body{background:var(--agnus-deep)}#app{box-shadow:none}}
 @media (display-mode:standalone){html,body,#app{height:var(--tela,100vh)}html,body{overflow:hidden;overscroll-behavior:none}}
 #app{overflow:clip}.lbody,.sheet,main#view{scrollbar-width:none}.lbody::-webkit-scrollbar,.sheet::-webkit-scrollbar,main#view::-webkit-scrollbar{display:none}
 .mail,.sheet h3.mail{overflow-wrap:anywhere}.sheet h3.mail{font-size:27px}.cta.mail{text-transform:none;height:auto;min-height:52px;padding:12px 16px;line-height:1.25}
@@ -790,7 +794,7 @@ nav.tabs button{font-size:10.5px;letter-spacing:-.01em}.est-total small{font-fam
   <nav class="tabs" id="tabs" aria-label="Navegação principal"></nav>
 
   <section class="layer" id="brew" aria-label="Ajustar receita"></section>
-  <section class="layer dark" id="timer" aria-label="Preparo"></section>
+  <section class="layer" id="timer" aria-label="Preparo"></section>
   <section class="layer ob" id="onboard" aria-label="Boas-vindas"></section>
   <section class="layer" id="caf" aria-label="Cafeína"></section>
   <section class="layer dark" id="filme" aria-label="Como funciona o Kórdus" tabindex="-1"></section>
@@ -893,7 +897,7 @@ let CASA=null,lastCasaSnap='',casaT=0,casaCh=null,SB=null,USER=null,RADAR=[],MAR
 const KEY='agnus-coffee-v1';
 const DEF={onboarded:false,methods:['v60'],scale:'tem',palate:0,grinder:'comandante',grinders:[],grinderId:null,coffeeId:'dropit-allday',diary:[],waitlist:false,events:[],encontro:{r:null,em:0},favorites:['kasuya','hoffmann-press'],caffeine:[],name:'',stock:{},casaId:null,sound:'som',myRecipes:[],subscribed:false,myCoffees:[],profile:{weight:'',height:'',preg:false},locais:[{id:'casa',nome:'Casa'}],locAtivo:'casa',cafeNotas:{},compartilhar:false,preClube:false};
 let S;
-const APP_VERSION='1.28.0',BUILD=41,STATE_V=5;
+const APP_VERSION='1.29.0',BUILD=42,STATE_V=5;
 /* Migrações: quando um campo mudar de formato numa atualização, adicione um passo aqui.
    Nunca apague campos antigos sem converter: assim ninguém perde dados ao atualizar. */
 const GRINDER_PRESETS=[
@@ -1554,7 +1558,7 @@ function tick(){
     if(s.dur&&!s.extract){const pe=s.at+s.dur,left=Math.ceil(pe-el),gap=(nx?nx.at:p.end)-pe;if(left>=1&&left<=3&&T.pourBeep!==left+'-'+i){T.pourBeep=left+'-'+i;cue('lo')}if(el>=pe&&T.pourEnd!==i&&gap>=3){T.pourEnd=i;cue('hi');speak('Pare. Aguarde.')}}}
   $('#tc').textContent=mmss(el);
   {const zero=T.el===0&&!T.run,acao=s.dur&&el<s.at+s.dur,agua=acao&&!s.extract,espera=!zero&&s.dur&&!acao&&nx,fim=acao?s.at+s.dur:nx?nx.at:p.end,left=Math.max(0,fim-el),q=Math.ceil(left);
-    $('#timer').classList.toggle('agua',!zero&&!!agua);
+    const cor=zero||T.done?'':agua?'agua':espera?'resta':'cafe';['agua','resta','cafe'].forEach(k=>$('#timer').classList.toggle(k,k===cor));
     const set=(id,t)=>{const e=$(id);if(e.textContent!==t)e.textContent=t;e.hidden=!t};
     set('#tK',zero?'Antes de começar':!T.run&&!T.done?'Pausado':agua?'Despeje agora':acao?'Extraindo':espera?'Aguarde':'Agora');
     set('#tBig',zero?'':q<60?String(q):mmss(q));$('#tBig').classList.toggle('seg-u',q<60);
@@ -1566,7 +1570,7 @@ function tick(){
     set('#nxT',prox?prox.title:'Provar o café');set('#nxM',espera?'':mais);
     const vez=espera?i+1:i;document.querySelectorAll('#prog span').forEach((e,k)=>e.classList.toggle('on',!zero&&k===vez))}
   document.querySelectorAll('#prog b').forEach((b,k)=>{const st=p.steps[k],en=p.steps[k+1]?p.steps[k+1].at:p.end;b.style.width=Math.max(0,Math.min(1,(el-st.at)/(en-st.at)))*100+'%'});
-  if(T.el>=p.end&&!T.done){cue('end');speak('Pronto. Hora de provar.');T.done=true;T.run=false;$('#play').textContent='Avaliar';$('#play').classList.remove('pause');openRate();return}
+  if(T.el>=p.end&&!T.done){cue('end');speak('Pronto. Hora de provar.');T.done=true;T.run=false;$('#timer').classList.remove('agua','resta','cafe');$('#play').textContent='Avaliar';$('#play').classList.remove('pause');openRate();return}
   if(T.run)raf=requestAnimationFrame(tick);
 }
 /* ---------- som do timer ---------- */
